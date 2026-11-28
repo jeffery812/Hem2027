@@ -2,7 +2,8 @@
 <html lang="zh-CN">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- 手机上使用和电脑相同的排版：固定 1240px 布局宽度，可双指缩放、横向和纵向自由滚动 -->
+<meta name="viewport" content="width=1240">
 <title>Hem 2027 · 公寓横向比较</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -19,7 +20,8 @@
 }
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
-body{margin:0;background:var(--paper);color:var(--ink);font:15px/1.65 var(--sans);-webkit-font-smoothing:antialiased}
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+body{min-width:1240px;margin:0;background:var(--paper);color:var(--ink);font:15px/1.65 var(--sans);-webkit-font-smoothing:antialiased}
 body::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:0;opacity:.35;mix-blend-mode:multiply;
   background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .35 0 0 0 0 .3 0 0 0 0 .22 0 0 0 .18 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
 main{position:relative;z-index:1;max-width:1180px;margin:0 auto;padding:0 28px 120px}
@@ -173,12 +175,7 @@ tbody tr:hover td,tbody tr:hover th{background-color:rgba(255,255,255,.5)}
 .fd.good i{color:var(--pine-2)} .fd.warn i{color:var(--sun)} .fd.bad i{color:#fff;background:var(--clay)} .fd.info i{color:var(--ink-3)}
 footer{margin-top:80px;padding-top:16px;border-top:1px solid var(--ink);font:12px/1.7 var(--mono);color:var(--ink-3)}
 
-@media (max-width:860px){
-  .verdict,.calc{grid-template-columns:1fr}
-  .verdict .lead,.calc .ctrl{border-right:0;border-bottom:1px solid var(--ink)}
-  .mast{grid-template-columns:1fr}.mast .meta{text-align:left}
-  .sec-h{flex-wrap:wrap}.sec-h p{margin-left:0;text-align:left}
-}
+
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.home{opacity:1;transform:none}}
 @media print{body::before{display:none}.home{opacity:1;transform:none;animation:none}}
 </style>
