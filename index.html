@@ -124,6 +124,15 @@ tbody tr:hover td,tbody tr:hover th{background-color:rgba(255,255,255,.5)}
 .col dt{color:var(--ink-2)}
 .col dd{margin:0;font-family:var(--mono);text-align:right}
 .col dd.sep,.col dt.sep{border-top:1px solid var(--rule);padding-top:6px;margin-top:4px}
+.price-in{display:flex;align-items:center;gap:8px;margin:12px 0 0;padding:8px 10px;background:var(--paper-2);border:1px solid var(--rule)}
+.price-in:focus-within{border-color:var(--pine)}
+.price-in span{font-size:12px;color:var(--ink-2);white-space:nowrap}
+.price-in input{flex:1;min-width:0;border:0;background:transparent;font:500 16px var(--mono);color:var(--ink);text-align:right;outline:none}
+.price-in em{font:normal 12px var(--mono);color:var(--ink-3)}
+.price-meta{display:flex;justify-content:space-between;font:11.5px var(--mono);color:var(--ink-3);margin-top:4px;min-height:17px}
+.price-meta button{border:0;background:none;padding:0;font:inherit;color:var(--clay);cursor:pointer;text-decoration:underline}
+.price-meta .custom{color:var(--pine-2)}
+.down-warn{margin-top:10px;padding:8px 12px;background:var(--clay);color:#fff;font-size:12.5px}
 .col .stress{margin-top:14px;padding:10px 12px;background:var(--clay-soft);border-left:3px solid var(--clay);font-size:12.5px}
 .foot{font-size:12px;color:var(--ink-3);margin-top:12px;line-height:1.6}
 
@@ -140,11 +149,8 @@ tbody tr:hover td,tbody tr:hover th{background-color:rgba(255,255,255,.5)}
 .verify li::before{content:"?";color:var(--sun)}
 .pc-card .lbl{font:500 11px var(--mono);letter-spacing:.16em;text-transform:uppercase;color:var(--ink-3);margin:6px 0 2px}
 
-.analysis{columns:2 380px;column-gap:44px;font-size:14.5px}
-.analysis p{margin:0 0 14px;break-inside:avoid}
-.analysis p strong{font-family:var(--serif);font-weight:700;color:var(--pine)}
-.analysis p:first-child::first-letter{font:700 52px/.8 var(--serif);float:left;margin:6px 8px 0 0;color:var(--clay)}
-
+.analysis .pc-card p{margin:0 0 12px;font-size:14.5px}
+.analysis .pc-card p strong{display:block;font:700 13px var(--mono);letter-spacing:.06em;color:var(--clay);margin-bottom:2px}
 .sub-h{font:500 19px var(--serif);margin:40px 0 4px}
 .sub-p{font-size:12.5px;color:var(--ink-3);margin:0 0 14px;max-width:760px}
 .tl{display:grid;grid-template-columns:150px 1fr;gap:12px;align-items:end;margin:0 0 10px}
@@ -227,15 +233,16 @@ footer{margin-top:80px;padding-top:16px;border-top:1px solid var(--ink);font:12p
   </section>
 
   <section id="calc">
-    <div class="sec-h"><span class="no">06</span><h2>月供计算</h2><p>拖动滑块，所有房源同时重算。</p></div>
+    <div class="sec-h"><span class="no">06</span><h2>月供计算</h2><p>默认按 Hemnet 起拍价计算；可以给每套房输入自己的成交价，也可以拖动滑块统一调整。设置会保存在本机浏览器里。</p></div>
     <div class="calc">
       <div class="ctrl">
-        <label>成交价相对起拍价 <b id="o-bid"></b>
-          <input type="range" id="bid" min="-5" max="20" step="1" value="5">
-          <div class="hint">起拍价（utgångspris）通常不是成交价。</div></label>
-        <label>首付比例 <b id="o-down"></b>
-          <input type="range" id="down" min="10" max="60" step="1" value="15">
-          <div class="hint">2026-04-01 起最低首付为 10%（Hemnet 也按 10% 计算）。</div></label>
+        <label>统一加价（相对起拍价） <b id="o-bid"></b>
+          <input type="range" id="bid" min="-5" max="20" step="1" value="0">
+          <div class="hint">默认按 Hemnet 起拍价计算。也可以在右边每套房的「成交价」框里直接输入价格，输入后该房不再跟随这个滑块。</div></label>
+        <label>首付款
+          <span class="price-in" style="margin-top:8px"><input id="downAmt" inputmode="numeric" aria-label="首付款"><em>kr</em></span>
+          <input type="range" id="down" min="300000" max="4000000" step="25000" value="1000000">
+          <div class="hint">两套房用同一笔首付，所以贷款额和贷款比例因房价不同而不同。2026-04-01 起最低首付为房价的 10%。</div></label>
         <label>房贷利率 <b id="o-rate"></b>
           <input type="range" id="rate" min="1.5" max="6" step="0.05" value="3.0"></label>
         <label>压力测试：协会贷款利率上升 <b id="o-shock"></b>
@@ -253,17 +260,8 @@ footer{margin-top:80px;padding-top:16px;border-top:1px solid var(--ink);font:12p
   </section>
 
   <section id="notes">
-    <div class="sec-h"><span class="no">08</span><h2>分析</h2></div>
-    <div class="analysis">
-      <p><strong>挂牌价不是全部价格。</strong>买 bostadsrätt，实际上同时接手了协会贷款里属于这套房的一份。Våtmarksvägen 的分摊约 112 万，Fridensborgsvägen 约 218 万。加进去之后，两套的价差从 150 万扩大到约 256 万；实际单价分别约 68,300 和 78,300 kr/m²。</p>
-      <p><strong>利率风险主要在 Fridensborgsvägen。</strong>协会贷款利率每上升 1 个百分点，Fridensborgsvägen 每月多出约 1,800 kr 利息，Våtmarksvägen 约 930 kr。<b>年报纠正了我之前的担心：</b>Strandviolen 的贷款都是 2.85–2.96% 的市场利率，没有开发商人为压低月费的迹象。真正的风险是负债规模本身：利率敏感度 20.5%，加上现金只有 105 万，抗冲击能力弱。</p>
-      <p><strong>运营费要再核实。</strong>两个协会的电和热水都是按户计量（IMD），跟月费一起另收。按年报里的计量总额和面积估算，Våtmarksvägen 这一户约 9,000 kr/年，Fridensborgsvägen 约 8,200 kr/年。经纪人写的运营费分别是 5,000 和 13,200，A 很可能偏低，B 可能包含了别的项目。两套的真实差距可能比广告上小。</p>
-      <p><strong>利率周期对两套方向相反。</strong>Liljekonvaljen 最便宜的贷款已经在 2026 年到期，剩下的 3.6% 贷款 2027–28 年到期后，如果利率在 3% 左右，利息还会下降。Strandviolen 的贷款都在 2.9% 左右，利率不涨就没什么变化，利率上涨则全部承担。</p>
-      <p><strong>多出的面积贵不贵？</strong>Fridensborgsvägen 多 18.5 m²，挂牌价多 150 万，相当于每 m² 约 81,000 kr；算上债务分摊，每 m² 约 138,000 kr。如果多出来的 18.5 m² 正好解决家里空间不够的问题，可以考虑；只是想住得宽敞一点的话，这个价格偏高。</p>
-      <p><strong>竞价热度。</strong>Fridensborgsvägen 浏览量 1,985，Våtmarksvägen 429（两者上架天数可能不同，PDF 里没有上架日期）。高浏览量通常意味着竞价人更多，成交溢价更高。月供计算里可以把溢价分别调到 10% 和 3% 来比较。</p>
-      <p><strong>生活方面两套差不多。</strong>都在 Järvastaden 的 Brotorp，距 Råstasjön 约 950 m。Våtmarksvägen 的广告写得详细：两个卫生间、储藏室、车库、学校、自然保护区都有。Fridensborgsvägen 的广告几乎没有具体信息，卫生间、储藏室、车位都要问经纪人。</p>
-      <p><strong>下一步。</strong>看房时问经纪人两件事：一是两个协会 2026 年重新定息的新利率，二是 2027 年的月费计划。再要能源申报和平面图（Fridensborgsvägen 还要问清卫生间和储藏室），补齐后更新这一页。</p>
-    </div>
+    <div class="sec-h"><span class="no">08</span><h2>分析</h2><p>每套房一栏，内容来自 <span class="mono">data/homes.js</span> 的 analysis 字段。</p></div>
+    <div class="pc analysis" id="analysis"></div>
   </section>
 
   <footer>
@@ -484,37 +482,85 @@ document.getElementById('bars').innerHTML = [
 // 月供计算
 const $ = id => document.getElementById(id);
 function amortRate(ltv) { return ltv > .7 ? .02 : ltv > .5 ? .01 : 0; }
+// 设置保存在浏览器本地（localStorage），刷新后保留
+const STORE = 'hem2027-calc';
+const saved = JSON.parse(localStorage.getItem(STORE) || '{}');
+const custom = saved.custom || {};          // { 房源 id: 自定成交价 }
+if (saved.down != null && +saved.down < 1000) delete saved.down;   // 旧版本保存的是首付比例
+['bid','down','rate','shock'].forEach(id => { if (saved[id] != null) $(id).value = saved[id]; });
+if (saved.down != null) $('down').dataset.exact = saved.down;
+$('downAmt').value = nf(+$('down').dataset.exact || +$('down').value);
+$('downAmt').addEventListener('input', () => { const v = parseKr($('downAmt').value); if (v) { $('down').value = v; $('down').dataset.exact = v; calc(); save(); } });
+$('downAmt').addEventListener('blur', () => { $('downAmt').value = nf(downAmt()); });
+$('downAmt').addEventListener('focus', () => $('downAmt').select());
+$('down').addEventListener('input', () => { delete $('down').dataset.exact; $('downAmt').value = nf(+$('down').value); });
+function downAmt() { return +($('down').dataset.exact || $('down').value); }
+const parseKr = t => { const n = +String(t).replace(/[^\d]/g, ''); return n > 0 ? n : null; };
+const priceOf = h => custom[h.id] ?? Math.round(h.price * (1 + $('bid').value/100));
+function save() {
+  const o = { custom }; ['bid','down','rate','shock'].forEach(id => o[id] = $(id).value); o.down = downAmt();
+  localStorage.setItem(STORE, JSON.stringify(o));
+}
+
+// 先搭好每套房的栏位，之后只更新数字，避免输入框失去焦点
+$('calcOut').innerHTML = H.map((h,i) => `<div class="col" data-id="${h.id}"><h4>${L(i)} · ${h.short}</h4>
+  <label class="price-in"><span>成交价</span><input inputmode="numeric" aria-label="${h.short} 成交价"><em>kr</em></label>
+  <div class="price-meta"><span class="pm-diff"></span><span class="pm-act"></span></div>
+  <div class="tot"></div><dl></dl><div class="stress"></div></div>`).join('');
+$('calcOut').querySelectorAll('.col').forEach(col => {
+  const h = H.find(x => x.id === col.dataset.id), inp = col.querySelector('input');
+  inp.addEventListener('input', () => { const v = parseKr(inp.value); if (v) { custom[h.id] = v; } else delete custom[h.id]; calc(); save(); });
+  inp.addEventListener('blur', () => { inp.value = nf(priceOf(h)); });
+  inp.addEventListener('focus', () => inp.select());
+  col.querySelector('.pm-act').addEventListener('click', e => {
+    if (e.target.tagName !== 'BUTTON') return;
+    delete custom[h.id]; inp.value = nf(priceOf(h)); calc(); save();
+  });
+});
+
 function calc() {
-  const bid = +$('bid').value/100, down = +$('down').value/100, rate = +$('rate').value/100, shock = +$('shock').value/100;
+  const bid = +$('bid').value/100, down = downAmt(), rate = +$('rate').value/100, shock = +$('shock').value/100;
   $('o-bid').textContent = (bid>=0?'+':'') + Math.round(bid*100) + '%';
-  $('o-down').textContent = Math.round(down*100) + '%';
   $('o-rate').textContent = (rate*100).toFixed(2) + '%';
   $('o-shock').textContent = '+' + (shock*100).toFixed(1) + '%';
-  $('calcOut').innerHTML = H.map((h,i) => {
-    const P = h.price * (1+bid), cash = P*down, loan = P - cash, ltv = loan/P;
+  $('calcOut').querySelectorAll('.col').forEach(col => {
+    const h = H.find(x => x.id === col.dataset.id), inp = col.querySelector('input');
+    const P = priceOf(h), cash = Math.min(down, P), loan = P - cash, ltv = loan/P;
     const intr = loan*rate/12, intrNet = intr*0.7, am = loan*amortRate(ltv)/12;
     const total = intrNet + am + h.fee + h.opMonth;
     const stress = h.debtShare*shock/12;
-    return `<div class="col"><h4>${L(i)} · ${h.short}</h4>
-      <div class="tot">${nf(total)} <small>kr/月 · 税后</small></div>
-      <dl>
-        <dt>预计成交价</dt><dd>${kr(P)}</dd>
-        <dt>首付</dt><dd>${kr(cash)}</dd>
+    const diff = (P/h.price - 1)*100;
+    if (document.activeElement !== inp) inp.value = nf(P);
+    col.querySelector('.pm-diff').textContent = `起拍 ${nf(h.price)} · ${diff>=0?'+':''}${nf(diff,1)}%`;
+    col.querySelector('.pm-act').innerHTML = custom[h.id] != null
+      ? `<span class="custom">自定价格</span> · <button type="button">恢复</button>` : (bid ? '跟随滑块' : '起拍价');
+    col.querySelector('.tot').innerHTML = `${nf(total)} <small>kr/月 · 税后</small>`;
+    col.querySelector('dl').innerHTML = `
+        <dt>首付（${nf(cash/P*100,1)}%）</dt><dd>${kr(cash)}</dd>
         <dt>贷款（${Math.round(ltv*100)}%）</dt><dd>${kr(loan)}</dd>
+        <dt>实际单价（含协会债务）</dt><dd>${nf((P + h.debtShare)/h.size)} kr/m²</dd>
         <dt class="sep">利息（税前）</dt><dd class="sep">${kr(intr)}</dd>
         <dt>利息（抵税后）</dt><dd>${kr(intrNet)}</dd>
         <dt>摊还 ${amortRate(ltv)*100}%</dt><dd>${kr(am)}</dd>
         <dt>月费</dt><dd>${kr(h.fee)}</dd>
         <dt>运营费</dt><dd>${kr(h.opMonth)}</dd>
-        <dt class="sep">其中真正的成本*</dt><dd class="sep">${kr(intrNet + h.fee + h.opMonth)}</dd>
-      </dl>
-      <div class="stress">协会贷款利率 +${(shock*100).toFixed(1)}% → 月费可能增加 <b class="mono">${kr(stress)}</b>，合计约 <b class="mono">${nf(total+stress)} kr/月</b></div>
-    </div>`;
-  }).join('') ;
+        <dt class="sep">其中真正的成本*</dt><dd class="sep">${kr(intrNet + h.fee + h.opMonth)}</dd>`;
+    let warn = col.querySelector('.down-warn');
+    if (cash < P*0.1) { if (!warn) { warn = document.createElement('div'); warn.className = 'down-warn'; col.querySelector('dl').after(warn); }
+      warn.textContent = `首付不足房价的 10%：这套至少需要 ${kr(Math.ceil(P*0.1))}，还差 ${kr(P*0.1 - cash)}。银行不会按这个比例放贷。`; }
+    else if (warn) warn.remove();
+    col.querySelector('.stress').innerHTML = `协会贷款利率 +${(shock*100).toFixed(1)}% → 月费可能增加 <b class="mono">${kr(stress)}</b>，合计约 <b class="mono">${nf(total+stress)} kr/月</b>`;
+  });
 }
-['bid','down','rate','shock'].forEach(id => $(id).addEventListener('input', calc));
+['bid','down','rate','shock'].forEach(id => $(id).addEventListener('input', () => { calc(); save(); }));
 calc();
 document.querySelector('.calc + .foot').insertAdjacentHTML('beforeend',' *「真正的成本」不含摊还，因为摊还是在还本金，相当于强制储蓄。');
+
+// 分析（每套房一栏）
+document.getElementById('analysis').innerHTML = H.map((h,i) => `
+  <div class="pc-card"><h3><span class="l">${L(i)}</span>${h.address}</h3>
+    ${(h.analysis || []).map(([t,x]) => `<p><strong>${t}</strong>${x}</p>`).join('') || '<p class="na">待补充</p>'}
+  </div>`).join('');
 
 // 优缺点
 document.getElementById('pcCards').innerHTML = H.map((h,i) => `
