@@ -15,6 +15,9 @@
 
 - Hemnet 会拒绝自动抓取（WebFetch 返回 403，curl 被拦）。不要绕过，请用户在浏览器里把房源页存成 PDF 放进 `docs/`。
 - 协会年报也请用户下载到 `docs/`，文件名用 `<协会名>-<年份>.pdf`。年报可以在 Hemnet 房源页的协会部分（Årsredovisning）或 Bolagsverket 找到。
+- 资料也可以来自 Booli 页面（有成交历史和估价）。照片集 PDF 通常没有文字层，用 `pdftoppm` 渲染后看图，或用 `tesseract -l swe+eng` OCR。
+- 已售房源可以作为成交参考加入：`status: "sold"`，`price` 填实际成交价；页面会标「已售 · 参考」，价格标「成交」。
+- 月费如果是推算的（比如旧数据加上年报里的调价），要填 `feeNote` 说明来源。
 - Hemnet 英文页会机翻协会名（例如把 Strandviolen 译成「Beachviolet」），以年报上的名称为准。
 
 ### 2. 提取数据

@@ -2,6 +2,8 @@
  * 房源数据 —— 新增房子：复制一个对象，追加到 HOMES 数组末尾即可，页面会自动生成卡片、对比表和月供计算。
  * 不知道的字段填 null，页面会显示「待补充」。report 字段可省略（没有年报时）。
  * analysis 是第 08 节「分析」里这套房自己那一栏的段落：[标题, 正文]。
+ * status: "sold" 表示已售，price 是实际成交价。feeNote 说明月费是怎么得来的（推算时必填）。
+ * bathrooms 用 1.5 表示「1 个完整卫生间 + 1 个 WC」。
  * 金额单位：kr；面积：m²。
  */
 window.HOMES = [
@@ -223,6 +225,116 @@ window.HOMES = [
       "能源申报；卫生间数量、储藏室、平面图",
       "运营费 13,200/年包含哪些项目（按年报估算，这户按户计量的电费和热水约 8,200 kr/年）",
       "看房时间；问经纪人现在的竞价情况"
+    ]
+  },
+  {
+    id: "brotorps-alle-3",
+    short: "Brotorps allé",
+    address: "Brotorps allé 3（1302）",
+    area: "Järvastaden（Brotorp），Sundbyberg",
+    status: "sold",                 // 已售：price 是实际成交价
+    url: null,
+    source: "docs/4 rooms, 102 m² at Brotorps allé 3 is valued at SEK 6,370,000 – Booli.pdf",
+    photo: "assets/brotorps-alle-3.jpg",
+    tenure: "Bostadsrätt（äkta förening）",
+    rooms: 4,
+    size: 102,
+    price: 6500000,
+    priceHistory: "2021-01 成交 630 万；2024-07 成交 607.5 万；Booli 估价 637 万（606–667 万）",
+    fee: 6336,
+    feeNote: "推算：Booli 上 2024 年的 6,034 kr，加上 2025 年上调 5%；2026 年的数字未知",
+    opCostYear: null,
+    floor: 3, floors: null, elevator: true,
+    balconies: "阳台 + 露台（terrass）",
+    orientation: null,
+    bathrooms: 1.5,
+    storage: null,
+    parking: "车库（协会，25 个带充电的车位）",
+    energyClass: null,
+    built: "2011–2012（värdeår 2012）",
+    brf: { name: "BRF Silverlönnen", units: 84, registered: 2011, ownsLand: true, feePerSqmYear: 823, debtPerSqm: 7399, report: "2024" },
+    visits: null,
+    viewing: "已售",
+    broker: "Länsförsäkringar Fastighetsförmedling",
+
+    report: {
+      year: 2024,
+      file: "docs/A_rsredovisning_2024_BRF_Silverlo_nnen.pdf",
+      orgnr: "769622-5817",
+      builder: null,
+      buildings: "3 栋，2011–2012 年建成",
+      resArea: 6178, localArea: 0, totalArea: 7526,
+      locals: "无商铺（只有车库）",
+      debt: 45709600, bank: "Handelsbanken（Stadshypotek）",
+      avgRate: 1.45,
+      rateSensitivity: 8.99,
+      savingsPerSqm: 234,
+      savingsHistory: [[2021, 226], [2022, 245], [2023, 175], [2024, 234]],
+      feeHistory: [[2023, 781], [2024, 823]],
+      feeChanges: "2024-01 +5%，2025-01 +5%",
+      solidity: 80,
+      liquidity: 924742,
+      maintFund: 1318869,
+      maintAlloc: 154450,
+      maintPlan: "2018 年制定，2021 年更新，到 2070 年",
+      amortYear: 1450000,
+      debtIn5y: 38659600,
+      result: 217957,
+      opCashFlow: 1464516,
+      energyCost: 190,
+      feeShareRevenue: 81.7,
+      propertyTaxFree: "约到 2027 年（värdeår 2012，免 15 年）",
+      audit: "无保留意见（Rävisor AB）",
+      transfers: 10,
+      loans: [
+        { due: "2025-03-03", amount: 14479000, rate: 3.34 },
+        { due: "2025-03-03", amount: 6968500, rate: 3.34 },
+        { due: "2025-03-03", amount: 7668500, rate: 3.34 },
+        { due: "2025-12-01", amount: 9543600, rate: 0.66 },
+        { due: "2026-03-01", amount: 7050000, rate: 3.92 }
+      ],
+      findings: [
+        ["good", "三个协会里负债最低：7,399 kr/m²，并且下降很快（2021 年为 8,250）。协会规定每年至少摊还年初贷款的 3%，2024 年还了 145 万。"],
+        ["good", "利率敏感度 9.0%，是三个协会里最低的。本户分摊约 75 万，协会利率每涨 1%，每月约多 630 kr。"],
+        ["good", "每 m² 储蓄 234 kr，年报写明高于维修计划的需要；协会有 5 年经济计划，月费按通胀上调。"],
+        ["good", "没有商铺，收入不依赖商业租约；车库租金占一部分收入。"],
+        ["bad", "2024 年平均利率只有 1.45%，低息贷款在 2025–2026 年全部到期：其中一笔 954 万的贷款利率 0.66%，2025-12 到期。如果全部按 3% 左右重新定息，利息每年约多 70 万，相当于月费约 +14% 的压力；2024、2025 年各上调了 5%，还没有完全覆盖。"],
+        ["warn", "流动资金薄：年底现金约 92 万，折合每 m² 总面积约 123 kr，是三个协会里最低的；维修基金 132 万。"],
+        ["warn", "房产费免征期约在 2027 年结束，之后每户每年约多 1,700 kr（以届时的上限为准）。"],
+        ["warn", "手上的是 2024 年报。2025 年的重新定息结果、2026 年月费都要看 2025 年报。"],
+        ["info", "家庭用电不在月费里，要自己签电费合约；热水按户计量，含在月费里。"],
+        ["info", "签字的是外部审计师（Rävisor AB），不是授权会计师（auktoriserad revisor）；另外两个协会都是授权会计师。"]
+      ]
+    },
+
+    analysis: [
+      ["这是一笔已成交的参考", "650 万成交，单价约 63,700 kr/m²；加上本户分摊的协会贷款约 75 万，实际约 725 万，实际单价约 71,100 kr/m²。同一套房 2024-07 成交 607.5 万，两年多涨了约 7%；Booli 估价 637 万，这次成交略高于估价。"],
+      ["用它来估 A 和 B", "如果按同样的实际单价（约 71,100 kr/m²）倒推：Våtmarksvägen 合理成交价约 680 万（起拍 649.5 万），Fridensborgsvägen 约 706 万（起拍 799.5 万）。这只是粗略参考：这套少一个房间，建成更早，属于 Sundbyberg，协会也不同。"],
+      ["利率风险", "协会负债低，利率敏感度 9%，长期看最稳。但短期有压力：2024 年平均利率只有 1.45%，2025–2026 年所有贷款重新定息，月费很可能还要再上调。"],
+      ["月费和运营费", "Booli 上的月费 6,034 kr 是 2024 年的数字，2025 年上调 5% 后约 6,336 kr。家庭用电要自己付，运营费的数字缺失。"],
+      ["房子本身", "4 室（3 间卧室加客厅），102 m²，开放式厨房；一个带浴缸的卫生间，另有一个带洗衣机的 WC；阳台加露台，从照片看视野开阔，正对内院。"],
+      ["要补的资料", "2025 年报（重新定息后的利率、2026 年月费）、成交日期、楼层总数、阳台朝向、能源等级。"]
+    ],
+
+    pros: [
+      "三个协会里负债最低（7,399 kr/m²），下降很快，每年至少摊还 3%",
+      "利率敏感度 9.0%，长期抗利率风险最好",
+      "每 m² 储蓄 234 kr，高于维修计划的需要",
+      "阳台加露台，从照片看视野开阔，正对内院",
+      "成交价 650 万，加上债务分摊后约 725 万，总价最低"
+    ],
+    cons: [
+      "只有 4 室、102 m²，比另外两套少一个房间",
+      "低息贷款 2025–26 年全部到期（其中一笔 0.66%），月费还有上调压力",
+      "协会现金只有约 92 万，缓冲小",
+      "房产费免征约 2027 年结束",
+      "只有一个完整卫生间，另一个是 WC",
+      "已售，只能作参考"
+    ],
+    verify: [
+      "协会 2025 年报：重新定息后的利率、2026 年月费",
+      "成交日期；楼层总数；阳台和露台朝向",
+      "能源等级；家庭用电每年多少"
     ]
   }
 ];
