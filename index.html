@@ -24,7 +24,12 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
 body{min-width:1240px;margin:0;background:var(--paper);color:var(--ink);font:15px/1.65 var(--sans);-webkit-font-smoothing:antialiased}
 body::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:0;opacity:.35;mix-blend-mode:multiply;
   background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .35 0 0 0 0 .3 0 0 0 0 .22 0 0 0 .18 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
-main{position:relative;z-index:1;max-width:1180px;margin:0 auto;padding:0 28px 120px}
+/* 列对齐：房源卡片、对比表、年报表、月供、优缺点、分析都用同一套列——左边标题列 + 每套房一列。
+   房源多到放不下时，整页变宽、横向滚动（整页一起滚，列才能保持对齐）。--n 由 JS 设为房源数。 */
+:root{--lab:280px;--n:3;--colw:max(220px, calc((1124px - var(--lab)) / var(--n)));--grid:var(--lab) repeat(var(--n), var(--colw))}
+main{position:relative;z-index:1;width:max(1180px, calc(var(--lab) + var(--n) * var(--colw) + 56px));margin:0 auto;padding:0 28px 120px}
+.aligned{display:grid;grid-template-columns:var(--grid);gap:0}
+.aligned::before{content:attr(data-lab);font:12px/1.6 var(--mono);color:var(--ink-3);padding:16px 28px 0 0}
 .num,.mono{font-family:var(--mono);font-variant-numeric:tabular-nums}
 
 /* ---------- masthead ---------- */
@@ -58,18 +63,18 @@ section{margin-top:72px}
 .fact .s{font:12px var(--mono);color:var(--ink-2);margin-top:4px}
 
 /* ---------- home cards ---------- */
-.homes{display:grid;grid-template-columns:repeat(auto-fit,minmax(340px,1fr));gap:28px}
+.homes .home{margin:0 6px}
 .home{background:var(--card);border:1px solid var(--rule);position:relative;opacity:0;transform:translateY(18px);animation:rise .8s cubic-bezier(.2,.7,.2,1) forwards}
 .home:nth-child(2){animation-delay:.12s}.home:nth-child(3){animation-delay:.24s}.home:nth-child(4){animation-delay:.36s}
 @keyframes rise{to{opacity:1;transform:none}}
 .home .ph{aspect-ratio:3/2;overflow:hidden;position:relative;background:var(--paper-2)}
 .home .ph img{width:100%;height:100%;object-fit:cover;display:block;transition:transform 1.2s cubic-bezier(.2,.7,.2,1)}
 .home:hover .ph img{transform:scale(1.04)}
-.home .letter{position:absolute;left:18px;top:14px;font:700 64px/1 var(--serif);color:var(--paper);text-shadow:0 2px 18px rgba(0,0,0,.35)}
-.home .price{position:absolute;right:0;bottom:0;background:var(--ink);color:var(--paper);padding:10px 16px;font:500 22px var(--mono)}
+.home .letter{position:absolute;left:14px;top:10px;font:700 48px/1 var(--serif);color:var(--paper);text-shadow:0 2px 18px rgba(0,0,0,.35)}
+.home .price{position:absolute;right:0;bottom:0;background:var(--ink);color:var(--paper);padding:8px 12px;font:500 17px var(--mono);white-space:nowrap}
 .home .price small{font-size:11px;opacity:.7;margin-left:6px}
-.home .body{padding:20px 22px 22px}
-.home h3{font:500 24px/1.2 var(--serif);margin:0}
+.home .body{padding:16px 16px 18px}
+.home h3{font:500 20px/1.25 var(--serif);margin:0}
 .home .where{color:var(--ink-3);font-size:13px}
 .home .chips{display:flex;flex-wrap:wrap;gap:6px;margin:14px 0 0}
 .chip{font:12px var(--mono);border:1px solid var(--rule);padding:3px 8px;color:var(--ink-2)}
@@ -78,19 +83,33 @@ section{margin-top:72px}
 .home .links a{color:var(--pine-2)}
 
 /* ---------- table ---------- */
-.tbl-wrap{overflow-x:auto;border-top:2px solid var(--ink);border-bottom:2px solid var(--ink)}
-table{border-collapse:collapse;width:100%;min-width:720px}
+.tbl-wrap{border-top:2px solid var(--ink);border-bottom:2px solid var(--ink)}
+table{border-collapse:collapse;table-layout:fixed;width:calc(var(--lab) + var(--n) * var(--colw))}
+thead th:first-child{width:var(--lab)}thead th{width:var(--colw)}
 th,td{padding:11px 14px;text-align:left;vertical-align:top;border-bottom:1px solid var(--rule)}
 thead th{font:500 13px var(--serif);font-size:17px;padding-top:16px;padding-bottom:14px;border-bottom:1px solid var(--ink)}
 thead th .l{font:700 13px var(--mono);color:var(--clay);margin-right:8px}
-tbody th{font-weight:500;color:var(--ink-2);font-size:13px;width:26%}
+tbody th{font-weight:500;color:var(--ink-2);font-size:13px}
 tbody th small{display:block;color:var(--ink-3);font-weight:400;font-size:11.5px;line-height:1.4}
 tr.grp td{background:var(--paper-2);font:500 11px var(--mono);letter-spacing:.16em;text-transform:uppercase;color:var(--ink-2);padding:7px 14px}
 td.v{font-family:var(--mono);font-size:14px}
 td.win{background:linear-gradient(90deg,rgba(143,174,143,.28),transparent 80%)}
 td.win::after{content:" ●";color:var(--pine-2);font-size:10px;vertical-align:2px}
 td.na{color:var(--clay);font-family:var(--sans);font-size:13px;font-style:italic}
+.est-tg{display:flex;width:fit-content;align-items:center;gap:6px;margin-top:7px;padding:3px 9px 3px 8px;border:1px solid var(--rule);background:transparent;font:500 11.5px var(--sans);color:var(--clay);cursor:pointer}
+.est-tg:hover{border-color:var(--clay);background:rgba(181,83,47,.06)}
+.est-tg .ar{display:inline-block;font-size:9px;transition:transform .2s}
+.est-tg[aria-expanded="true"] .ar{transform:rotate(90deg)}
+tr.est-row>td{padding:0 14px 16px;background:transparent!important}
+.est-note{padding:16px 20px;border-left:3px solid var(--clay);background:var(--paper-2);font-size:13px;color:var(--ink-2);animation:estIn .25s ease-out}
+@keyframes estIn{from{opacity:0;transform:translateY(-4px)}to{opacity:1;transform:none}}
+.est-note h4{margin:0 0 8px;font:500 16px var(--serif);color:var(--ink)}
+.est-note ol{margin:6px 0 10px;padding-left:20px}.est-note li{margin:3px 0}
+.est-note .mono{font-family:var(--mono);font-size:12.5px}
+.est-note p{margin:6px 0 0}
 tbody tr:hover td,tbody tr:hover th{background-color:rgba(255,255,255,.5)}
+a.gl{display:inline-grid;place-items:center;width:15px;height:15px;margin-left:6px;border:1px solid var(--rule);border-radius:50%;font:500 10px/1 var(--mono);color:var(--ink-3);text-decoration:none;vertical-align:1px}
+a.gl:hover{border-color:var(--clay);color:var(--clay);background:var(--card)}
 
 /* ---------- bars ---------- */
 .bars{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:22px 40px}
@@ -110,17 +129,17 @@ tbody tr:hover td,tbody tr:hover th{background-color:rgba(255,255,255,.5)}
 .bar .ref::after{content:attr(data-l);position:absolute;top:-18px;left:-30px;font:10.5px var(--mono);color:var(--ink-2);white-space:nowrap}
 
 /* ---------- calculator ---------- */
-.calc{display:grid;grid-template-columns:320px 1fr;gap:0;border:1px solid var(--ink);background:var(--card)}
+.calc{display:grid;grid-template-columns:var(--grid);gap:0;outline:1px solid var(--ink);background:var(--card)}
 .calc .ctrl{padding:26px;border-right:1px solid var(--ink);background:var(--paper-2)}
 .ctrl label{display:block;margin-bottom:22px;font-size:13px;color:var(--ink-2)}
 .ctrl label b{float:right;font:500 14px var(--mono);color:var(--ink)}
 .ctrl input[type=range]{width:100%;margin-top:10px;accent-color:var(--pine)}
 .ctrl .hint{font-size:11.5px;color:var(--ink-3);line-height:1.5;margin-top:4px}
-.calc .out{padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr))}
-.col{padding:24px 26px;border-right:1px solid var(--rule)}
+.calc .out{display:contents}
+.col{padding:22px 18px;min-width:0;border-right:1px solid var(--rule)}
 .col:last-child{border-right:0}
 .col h4{font:500 19px var(--serif);margin:0 0 2px}
-.col .tot{font:500 34px/1.1 var(--mono);margin:14px 0 2px;color:var(--pine)}
+.col .tot{font:500 30px/1.1 var(--mono);margin:14px 0 2px;color:var(--pine)}
 .col .tot small{display:block;font-size:12px;color:var(--ink-3);margin-top:4px}
 .col dl{display:grid;grid-template-columns:1fr auto;gap:5px 12px;margin:16px 0 0;font-size:13px}
 .col dt{color:var(--ink-2)}
@@ -139,9 +158,9 @@ tbody tr:hover td,tbody tr:hover th{background-color:rgba(255,255,255,.5)}
 .foot{font-size:12px;color:var(--ink-3);margin-top:12px;line-height:1.6}
 
 /* ---------- pros / cons ---------- */
-.pc{display:grid;grid-template-columns:repeat(auto-fit,minmax(340px,1fr));gap:28px}
+.pc>.pc-card{margin:0 10px;min-width:0}
 .pc-card{border-top:2px solid var(--ink);padding-top:14px}
-.pc-card h3{font:500 22px var(--serif);margin:0 0 14px}
+.pc-card h3{font:500 19px/1.3 var(--serif);margin:0 0 14px;overflow-wrap:anywhere}
 .pc-card h3 .l{font:700 14px var(--mono);color:var(--clay);margin-right:8px}
 .pc-card ul{list-style:none;margin:0 0 18px;padding:0}
 .pc-card li{position:relative;padding:7px 0 7px 26px;border-bottom:1px dotted var(--rule);font-size:14px}
@@ -153,6 +172,7 @@ tbody tr:hover td,tbody tr:hover th{background-color:rgba(255,255,255,.5)}
 
 .analysis .pc-card p{margin:0 0 12px;font-size:14.5px}
 .analysis .pc-card p strong{display:block;font:700 13px var(--mono);letter-spacing:.06em;color:var(--clay);margin-bottom:2px}
+.tl-empty{position:absolute;left:8px;top:50%;transform:translateY(-50%);font:12.5px var(--sans);color:var(--ink-3);font-style:italic;max-width:70%}
 .sub-h{font:500 19px var(--serif);margin:40px 0 4px}
 .sub-p{font-size:12.5px;color:var(--ink-3);margin:0 0 14px;max-width:760px}
 .tl{display:grid;grid-template-columns:150px 1fr;gap:12px;align-items:end;margin:0 0 10px}
@@ -167,8 +187,9 @@ tbody tr:hover td,tbody tr:hover th{background-color:rgba(255,255,255,.5)}
 .tl-axis span{padding-left:2px}
 .tl-now{position:absolute;top:-8px;bottom:-4px;border-left:2px dashed var(--ink);z-index:2}
 .tl-now::after{content:"今天";white-space:nowrap;position:absolute;top:-16px;left:-12px;font:10.5px var(--mono);color:var(--ink)}
-.findings{display:grid;grid-template-columns:repeat(auto-fit,minmax(340px,1fr));gap:28px;margin-top:36px}
-.findings h3{font:500 20px var(--serif);margin:0 0 10px;border-top:2px solid var(--ink);padding-top:12px}
+.findings{margin-top:36px}
+.findings>div{margin:0 10px;min-width:0}
+.findings h3{font:500 18px/1.3 var(--serif);overflow-wrap:anywhere;margin:0 0 10px;border-top:2px solid var(--ink);padding-top:12px}
 .findings h3 .l{font:700 14px var(--mono);color:var(--clay);margin-right:8px}
 .fd{display:grid;grid-template-columns:22px 1fr;gap:6px;padding:8px 0;border-bottom:1px dotted var(--rule);font-size:14px}
 .fd i{font-style:normal;font:700 13px var(--mono);text-align:center;line-height:22px;height:22px}
@@ -191,15 +212,16 @@ footer{margin-top:80px;padding-top:16px;border-top:1px solid var(--ink);font:12p
   </header>
   <nav class="subnav">
     <a href="#verdict">01 结论</a><a href="#homes">02 房源</a><a href="#table">03 指标对比</a>
-    <a href="#visual">04 图示</a><a href="#brf">05 协会年报</a><a href="#calc">06 月供计算</a><a href="#pc">07 优缺点</a><a href="#notes">08 分析</a>
+    <a href="#visual">04 图示</a><a href="#brf">05 协会年报</a><a href="#calc">06 月供计算</a><a href="#pc">07 优缺点</a><a href="#notes">08 分析</a><a href="glossary.html" style="margin-left:auto;color:var(--clay)">术语表 →</a>
   </nav>
 
   <section id="verdict" style="margin-top:0">
     <div class="verdict">
       <div class="lead">
         <span class="tag">当前判断</span>
-        <h3>在售的两套里，<b>Våtmarksvägen 33</b> 仍然占优；<br>已售的 Brotorps allé 3 给了一个实际成交参考。</h3>
-        <p>三套都在 Järvastaden 的 Brotorp，协会都拥有土地，审计意见都无保留。Brotorps allé 3 以 650 万成交，加上协会债务分摊后的实际单价约 71,100 kr/m²。按这个水平倒推，Våtmarksvägen 的合理成交价约 680 万（起拍 649.5 万），Fridensborgsvägen 约 706 万，<strong>远低于它 799.5 万的起拍价</strong>。协会方面：Silverlönnen 负债最低、利率敏感度最低（9%），但低息贷款刚刚到期，月费还有上调压力；Liljekonvaljen 稳健；Strandviolen 的利率敏感度最高（20.5%）。</p>
+        <h3>在售的三套里，<b>Våtmarksvägen 33</b> 仍然占优；<br>新加入的 Lekparksgatan 13 实际单价最高，协会还在建设期。</h3>
+        <p>四套都在 Järvastaden 一带，协会都拥有土地，审计都无保留。加上协会债务分摊后的实际单价：Våtmarksvägen 68,308、Brotorps allé（已售）71,124、Fridensborgsvägen 78,290、Lekparksgatan 99,709 kr/m²。Lekparksgatan 13 是 JM 新建的顶层，有约 29 m² 的露台、两个卫生间，月费四套里最低；但 99 m² 起拍 829 万，还要分摊约 158 万的协会计划贷款，而且协会（Kungsliljan）还没有运营数据和维修计划，目前是 oäkta förening。协会方面：Silverlönnen 负债最低（利率敏感度 9%），但低息贷款刚到期；Liljekonvaljen 稳健；Strandviolen 利率敏感度最高（20.5%），Kungsliljan 推算约 18% 次之。</p>
+        <p style="margin-top:10px;font-size:13px;color:var(--clay)">更正：之前这里写过「按 Brotorps allé 3 的实际单价倒推，Våtmarksvägen 约 680 万、Fridensborgsvägen 约 706 万」。只用一笔成交做基准不可靠，这个说法已撤回；估价改看第 03 节「估价（区域均价 × 面积）」和「考虑协会负债后」两行。</p>
       </div>
       <div class="facts" id="facts"></div>
     </div>
@@ -207,7 +229,7 @@ footer{margin-top:80px;padding-top:16px;border-top:1px solid var(--ink);font:12p
 
   <section id="homes">
     <div class="sec-h"><span class="no">02</span><h2>房源</h2><p>数据来自 Hemnet 页面 PDF（2026-11-28 下载）。新增房源请编辑 <span class="mono">data/homes.js</span>。</p></div>
-    <div class="homes" id="homeCards"></div>
+    <div class="homes aligned" id="homeCards" data-lab="每一列对应下面各表里的同一套房。房源多、屏幕放不下时，整页可以横向滚动。"></div>
   </section>
 
   <section id="table">
@@ -221,12 +243,12 @@ footer{margin-top:80px;padding-top:16px;border-top:1px solid var(--ink);font:12p
   </section>
 
   <section id="brf">
-    <div class="sec-h"><span class="no">05</span><h2>协会年报</h2><p>数据来自各协会的年报（docs/ 下的年报 PDF），表头标了年份。Hemnet 英文页把 Strandviolen 机翻成了「Beachviolet」，两者是同一个协会。</p></div>
+    <div class="sec-h"><span class="no">05</span><h2>协会年报</h2><p>数据来自各协会的年报（docs/ 下的年报 PDF），表头标了年份。Hemnet 英文页把 Strandviolen 机翻成了「Beachviolet」，Kungsliljan 机翻成了「Royal Lily」。Kungsliljan 还在建设期，2025 年报没有运营数据，表里很多项是「待补充」。</p></div>
     <div class="tbl-wrap"><table id="brfTbl"></table></div>
     <h3 class="sub-h">贷款到期时间表</h3>
     <p class="sub-p">方块大小按金额，颜色按利率。利率越低（越红），到期重新定息时的冲击越大。虚线是今天（2026-11-28）；虚线左边的贷款已经重新定息，新利率要问协会。</p>
     <div id="loanTl"></div>
-    <div class="findings" id="findings"></div>
+    <div class="findings aligned" id="findings" data-lab="每个协会一列，和上面的表格对齐。"></div>
   </section>
 
   <section id="calc">
@@ -239,7 +261,7 @@ footer{margin-top:80px;padding-top:16px;border-top:1px solid var(--ink);font:12p
         <label>首付款
           <span class="price-in" style="margin-top:8px"><input id="downAmt" inputmode="numeric" aria-label="首付款"><em>kr</em></span>
           <input type="range" id="down" min="300000" max="4000000" step="25000" value="1000000">
-          <div class="hint">两套房用同一笔首付，所以贷款额和贷款比例因房价不同而不同。2026-04-01 起最低首付为房价的 10%。</div></label>
+          <div class="hint">所有房源用同一笔首付，所以贷款额和贷款比例因房价不同而不同。2026-04-01 起最低首付为房价的 10%。</div></label>
         <label>房贷利率 <b id="o-rate"></b>
           <input type="range" id="rate" min="1.5" max="6" step="0.05" value="3.0"></label>
         <label>压力测试：协会贷款利率上升 <b id="o-shock"></b>
@@ -253,12 +275,12 @@ footer{margin-top:80px;padding-top:16px;border-top:1px solid var(--ink);font:12p
 
   <section id="pc">
     <div class="sec-h"><span class="no">07</span><h2>优缺点 · 待核实</h2></div>
-    <div class="pc" id="pcCards"></div>
+    <div class="pc aligned" id="pcCards" data-lab="每套房的优点、缺点和看房前要问的问题。"></div>
   </section>
 
   <section id="notes">
     <div class="sec-h"><span class="no">08</span><h2>分析</h2><p>每套房一栏，内容来自 <span class="mono">data/homes.js</span> 的 analysis 字段。</p></div>
-    <div class="pc analysis" id="analysis"></div>
+    <div class="pc analysis aligned" id="analysis" data-lab="每套房一栏，和上面各表的列对齐。"></div>
   </section>
 
   <footer>
@@ -268,26 +290,15 @@ footer{margin-top:80px;padding-top:16px;border-top:1px solid var(--ink);font:12p
 </main>
 
 <script src="data/homes.js"></script>
+<script src="data/glossary.js"></script>
+<script src="js/derive.js"></script>
 <script>
-const H = window.HOMES, REF = window.AREA_REF;
-const L = i => String.fromCharCode(65 + i);
-const kr = n => n == null ? null : Math.round(n).toLocaleString('sv-SE').replace(/ /g, ' ') + ' kr';
-const nf = (n, d=0) => n == null ? null : Number(n).toLocaleString('sv-SE',{minimumFractionDigits:d,maximumFractionDigits:d}).replace(/ /g,' ');
-const mkr = n => (n/1e6).toLocaleString('sv-SE',{minimumFractionDigits:2,maximumFractionDigits:2}) + ' Mkr';
+document.documentElement.style.setProperty('--n', H.length);
 
-// 派生指标
-H.forEach(h => {
-  h.ppsqm = h.price / h.size;
-  h.debtShare = h.brf.debtPerSqm * h.size;
-  h.effPrice = h.price + h.debtShare;
-  h.effPpsqm = h.effPrice / h.size;
-  h.feeSqmYear = h.fee * 12 / h.size;
-  h.opMonth = h.opCostYear != null ? h.opCostYear / 12 : null;
-  h.priceKind = h.status === 'sold' ? '成交' : '起拍';
-  h.vsArea = (h.ppsqm / REF.avgPricePerSqm - 1) * 100;
-  h.brfAge = 2026 - h.brf.registered;
-});
-
+// 行标题 → 术语表链接
+const GL = {};
+(window.GLOSSARY || []).forEach(g => g.items.forEach(t => (t.labels || []).forEach(l => GL[l] = t)));
+const gl = label => GL[label] ? `<a class="gl" href="glossary.html#${GL[label].id}" title="${GL[label].term}：${GL[label].short}">?</a>` : '';
 document.getElementById('meta').innerHTML =
   `${H.length} 套房源 · Järvastaden（Solna / Sundbyberg）<br>更新 2026-11-28<br>区域均价 ${nf(REF.avgPricePerSqm)} kr/m²（${REF.name}）`;
 
@@ -348,6 +359,14 @@ const ROWS = [
   ['协会债务分摊', h => kr(h.debtShare), 'low', h => h.debtShare, '协会负债/m² × 面积'],
   ['实际价格（含债务）', h => kr(h.effPrice), 'low', h => h.effPrice],
   ['实际单价（含债务）', h => nf(h.effPpsqm) + ' kr/m²', 'low', h => h.effPpsqm],
+  ...(EST ? [
+  ['估价（区域均价 × 面积）', h => mkr(h.est),
+    null, null, `${REF.name} 均价 ${nf(REF.avgPricePerSqm)} kr/m²<button type="button" class="est-tg" id="estTg" aria-expanded="false" aria-controls="estRow"><span class="ar">▶</span>估价是怎么算的</button>`],
+  ['detail', '<tr class="est-row" id="estRow" hidden><td colspan="' + (H.length+1) + '"><div class="est-note" id="estNote"></div></td></tr>'],
+  ['考虑协会负债后', h => `<span style="font-family:var(--sans);font-size:14px;color:${h.brf.debtPerSqm >= 11000 ? 'var(--clay)' : h.brf.debtPerSqm < 9000 ? 'var(--pine)' : 'var(--ink-2)'}">${h.debtDir}</span><small style="display:block;font-family:var(--sans);font-size:11.5px;color:var(--ink-3);margin-top:2px">${h.debtWhy}</small>`,
+    null, null, '缺区域平均负债数据，只判断方向'],
+  ['价格 − 估价', h => (h.vsEst > 0 ? '+' : '−') + kr(Math.abs(h.vsEst)).replace(' kr', '') + ' kr', 'low', h => h.vsEst, '正数 = 价格高于估价；百分比见「相对区域均价」'],
+  ] : []),
   ['grp','月度费用'],
   ['月费 avgift', h => kr(h.fee) + '/月' + (h.feeNote ? `<small style="display:block;font-family:var(--sans);font-size:11.5px;color:var(--ink-3)">${h.feeNote}</small>` : ''), 'low', h => h.fee],
   ['月费折算', h => nf(h.feeSqmYear) + ' kr/m²·年', 'low', h => h.feeSqmYear, '本户月费 × 12 ÷ 面积'],
@@ -368,18 +387,40 @@ const ROWS = [
 const thead = `<thead><tr><th></th>${H.map((h,i)=>`<th><span class="l">${L(i)}</span>${h.short}</th>`).join('')}</tr></thead>`;
 const tbody = ROWS.map(r => {
   if (r[0] === 'grp') return `<tr class="grp"><td colspan="${H.length+1}">${r[1]}</td></tr>`;
+  if (r[0] === 'detail') return r[1];
   const [label, fmt, better, val, sub] = r;
   const vals = val ? H.map(val) : [];
   const valid = vals.filter(v => v != null);
   let best = null;
   if (better && valid.length > 1 && new Set(valid).size > 1) best = better === 'low' ? Math.min(...valid) : Math.max(...valid);
-  return `<tr><th>${label}${sub?`<small>${sub}</small>`:''}</th>${H.map((h,i) => {
+  return `<tr><th>${label}${gl(label)}${sub?`<small>${sub}</small>`:''}</th>${H.map((h,i) => {
     const out = fmt(h);
     if (out == null) return `<td class="na">待补充</td>`;
     return `<td class="v${best!=null && vals[i]===best ? ' win':''}">${out}</td>`;
   }).join('')}</tr>`;
 }).join('');
 document.getElementById('cmp').innerHTML = thead + `<tbody>${tbody}</tbody>`;
+
+// 估价说明：点击估价行的按钮展开
+if (EST) document.getElementById('estTg').addEventListener('click', e => {
+  const b = e.currentTarget, row = document.getElementById('estRow');
+  const open = b.getAttribute('aria-expanded') !== 'true';
+  b.setAttribute('aria-expanded', open);
+  row.hidden = !open;
+});
+if (EST) document.getElementById('estNote').innerHTML = (() => {
+  const ex = H.find(h => h.status !== 'sold') || H[0];
+  const hiDebt = H.reduce((x, y) => y.brf.debtPerSqm > x.brf.debtPerSqm ? y : x);
+  const sold = H.filter(h => h.status === 'sold');
+  return `<p style="margin-top:0">这是一个粗略估价，不是经纪人或 Booli 的估价。</p>
+  <ol>
+    <li><b>估价</b> = ${REF.name} 区域均价（${nf(REF.avgPricePerSqm)} kr/m²，近 12 个月 ${REF.change12m}，来自 Hemnet 房源页）× 本户居住面积。</li>
+    <li><b>考虑协会负债后</b>：区域均价里每套房的协会负债都不同，但没有区域平均负债的数据，所以算不出具体金额，只判断方向。协会负债越高，买家接手的间接债务越多，合理价格越低。分档：低于 5,000 kr/m² 应高于估价；5,000–9,000 略高于；9,000–11,000 接近；11,000–15,000 略低于；超过 15,000 应低于。5,000 和 15,000 是常用的经验线，中间的分档是我的判断。每 1,000 kr/m² 的负债差，对本户约等于面积 × 1,000 kr，可以用来估算调整幅度。</li>
+    <li><b>价格 − 估价</b> = 起拍价（已售的用成交价）− 估价。正数表示价格高于区域平均水平。</li>
+  </ol>
+  <p>例：${ex.short}，<span class="mono">${nf(REF.avgPricePerSqm)} × ${nf(ex.size,1)} ≈ ${mkr(ex.est)}</span>；${ex.priceKind}价 ${mkr(ex.price)}，差 <span class="mono">${ex.vsEst > 0 ? '+' : '−'}${kr(Math.abs(ex.vsEst))}</span>。</p>
+  <p>局限：区域均价混合了不同年份、户型和协会的房子，没有考虑协会负债、楼层、朝向和装修。协会负债高的房子（如 ${hiDebt.short}，${nf(hiDebt.brf.debtPerSqm)} kr/m²）合理价格应该低于这个估价。${sold.length ? `作为核对：${sold.map(h => `${h.short} 实际成交 ${mkr(h.price)}，比估价${h.vsEst > 0 ? '高' : '低'} ${nf(Math.abs(h.price / h.est - 1) * 100, 1)}%`).join('；')}，说明这一带较新的房子成交价可能高于区域均价。` : ''}</p>`;
+})();
 
 // 图示
 const BARCOL = ['background:var(--pine)', 'background:var(--clay)', 'background:#8a6d3b', 'background:#4b6f8a', 'background:#7a5a7e'];
@@ -406,51 +447,57 @@ document.getElementById('bars').innerHTML = [
 
 // 协会年报
 (function(){
-  const R = H.filter(h => h.report);
-  if (!R.length) { document.getElementById('brf').style.display = 'none'; return; }
+  // 表格和逐条利弊按所有房源排列（没有年报的显示「无年报」），这样和上面各表的列对齐；时间表只画有贷款数据的
+  const RR = H.filter(h => h.report);
+  if (!RR.length) { document.getElementById('brf').style.display = 'none'; return; }
+  const R = H;
   const pct = v => nf(v, 1) + '%';
   const mio = v => nf(v/1e6, 1) + ' 百万';
+  // 新建协会很多字段还没有（尚未运营）：值为 null 时整格显示「待补充」
+  const nn = (v, f) => v == null ? null : f(v);
+  const sp = v => `<span style="font-family:var(--sans);font-size:13px">${v}</span>`;
   const rows = [
     ['grp','基本'],
     ['建成', h => h.built],
     ['住宅 / 商铺面积', h => `${nf(h.report.resArea)} / ${nf(h.report.localArea)} m²`],
-    ['商铺', h => `<span style="font-family:var(--sans);font-size:13px">${h.report.locals}</span>`],
-    ['审计意见', h => h.report.audit],
+    ['商铺', h => nn(h.report.locals, sp)],
+    ['审计意见', h => nn(h.report.audit, sp)],
     ['grp','负债与利率'],
-    ['协会总负债', h => mio(h.report.debt) + ' · ' + h.report.bank],
+    ['协会总负债', h => nn(h.report.debt, v => mio(v) + (h.report.debtNote ? `（${h.report.debtNote}）` : '') + ' · ' + (h.report.bank ?? '银行待定'))],
     ['负债 / m² 住宅', h => nf(h.brf.debtPerSqm) + ' kr', 'low', h => h.brf.debtPerSqm],
-    ['平均利率', h => nf(h.report.avgRate,2) + '%'],
-    ['利率敏感度', h => pct(h.report.rateSensitivity), 'low', h => h.report.rateSensitivity, '平均利率 +1 个百分点，月费需上调的比例；10% 以下较好'],
+    ['平均利率', h => nn(h.report.avgRate, v => nf(v,2) + '%')],
+    ['利率敏感度', h => nn(h.report.rateSensitivity, v => pct(v) + (h.report.rateSensNote ? `<small style="display:block;font-family:var(--sans);font-size:11.5px;color:var(--ink-3)">${h.report.rateSensNote}</small>` : '')), 'low', h => h.report.rateSensitivity, '平均利率 +1 个百分点，月费需上调的比例；10% 以下较好'],
     ['本户：利率 +1%', h => '+' + kr(h.debtShare*0.01/12) + '/月', 'low', h => h.debtShare],
-    ['年摊还', h => `${kr(h.report.amortYear)}（${nf(h.report.amortYear/h.report.debt*100,1)}%）`, 'high', h => h.report.amortYear/h.report.debt],
-    ['5 年后负债', h => mio(h.report.debtIn5y)],
+    ['年摊还', h => nn(h.report.amortYear, v => `${kr(v)}（${nf(v/h.report.debt*100,1)}%）`), 'high', h => h.report.amortYear == null ? null : h.report.amortYear/h.report.debt],
+    ['5 年后负债', h => nn(h.report.debtIn5y, mio)],
     ['grp','储蓄与流动性'],
-    ['每 m² 储蓄', h => nf(h.report.savingsPerSqm) + ' kr', 'high', h => h.report.savingsPerSqm, 'sparande；新楼约 150 以上算合理'],
-    ['现金 + 短期投资', h => kr(h.report.liquidity), 'high', h => h.report.liquidity/h.report.totalArea],
-    ['折合每 m² 总面积', h => nf(h.report.liquidity/h.report.totalArea) + ' kr', 'high', h => h.report.liquidity/h.report.totalArea],
-    ['维修基金 / 年拨备', h => `${kr(h.report.maintFund)} / ${kr(h.report.maintAlloc)}`],
-    ['维修计划', h => `<span style="font-family:var(--sans);font-size:13px">${h.report.maintPlan}</span>`],
-    ['经营现金流', h => kr(h.report.opCashFlow), 'high', h => h.report.opCashFlow/h.report.totalArea],
-    ['账面结果', h => kr(h.report.result)],
+    ['每 m² 储蓄', h => nn(h.report.savingsPerSqm, v => nf(v) + ' kr'), 'high', h => h.report.savingsPerSqm, 'sparande；新楼约 150 以上算合理'],
+    ['现金 + 短期投资', h => nn(h.report.liquidity, kr), 'high', h => h.report.liquidity == null ? null : h.report.liquidity/h.report.totalArea],
+    ['折合每 m² 总面积', h => nn(h.report.liquidity, v => nf(v/h.report.totalArea) + ' kr'), 'high', h => h.report.liquidity == null ? null : h.report.liquidity/h.report.totalArea],
+    ['维修基金 / 年拨备', h => h.report.maintFund == null && h.report.maintAlloc == null ? null : `${kr(h.report.maintFund) ?? '—'} / ${kr(h.report.maintAlloc) ?? '—'}`],
+    ['维修计划', h => nn(h.report.maintPlan, sp)],
+    ['经营现金流', h => nn(h.report.opCashFlow, kr), 'high', h => h.report.opCashFlow == null ? null : h.report.opCashFlow/h.report.totalArea],
+    ['账面结果', h => nn(h.report.result, kr)],
     ['grp','月费'],
-    ['年费 / m² 历史', h => h.report.feeHistory.map(([y,v]) => `${y}: ${v}`).join(' · ')],
-    ['调价记录', h => `<span style="font-family:var(--sans);font-size:13px">${h.report.feeChanges}</span>`],
-    ['月费占收入', h => pct(h.report.feeShareRevenue), 'low', h => h.report.feeShareRevenue, '越低，越多收入来自商铺和车库'],
-    ['能源成本 / m²', h => nf(h.report.energyCost) + ' kr', 'low', h => h.report.energyCost],
-    ['房产费免征', h => `<span style="font-family:var(--sans);font-size:13px">${h.report.propertyTaxFree}</span>`],
+    ['年费 / m² 历史', h => (h.report.feeHistory || []).length ? h.report.feeHistory.map(([y,v]) => `${y}: ${v}`).join(' · ') : null],
+    ['调价记录', h => nn(h.report.feeChanges, sp)],
+    ['月费占收入', h => nn(h.report.feeShareRevenue, pct), 'low', h => h.report.feeShareRevenue, '越低，越多收入来自商铺和车库'],
+    ['能源成本 / m²', h => nn(h.report.energyCost, v => nf(v) + ' kr'), 'low', h => h.report.energyCost],
+    ['房产费免征', h => nn(h.report.propertyTaxFree, sp)],
     ['按户计量电费和热水（估）', h => h.imdEst == null ? null : kr(h.imdEst) + '/年', null, null, '年报计量总额 ÷ 住宅面积 × 本户面积'],
   ];
   const IMD = { 'vatmarksvagen-33': 951180, 'fridensborgsvagen-111': 401176 };
-  R.forEach(h => { h.imdEst = IMD[h.id] ? IMD[h.id] / h.report.resArea * h.size : null; });
-  const th = `<thead><tr><th></th>${R.map(h=>`<th><span class="l">${L(H.indexOf(h))}</span>${h.brf.name}<small style="display:block;font:11.5px var(--mono);color:var(--ink-3)">${h.report.year || 2025} 年报</small></th>`).join('')}</tr></thead>`;
+  R.forEach(h => { h.imdEst = h.report && IMD[h.id] ? IMD[h.id] / h.report.resArea * h.size : null; });
+  const th = `<thead><tr><th></th>${R.map(h=>`<th><span class="l">${L(H.indexOf(h))}</span>${h.brf.name}<small style="display:block;font:11.5px var(--mono);color:var(--ink-3)">${h.report ? (h.report.year || 2025) + ' 年报' : '无年报'}</small></th>`).join('')}</tr></thead>`;
   const tb = rows.map(r => {
     if (r[0]==='grp') return `<tr class="grp"><td colspan="${R.length+1}">${r[1]}</td></tr>`;
     const [label, fmt, better, val, sub] = r;
-    const vals = val ? R.map(val) : [];
+    const vals = val ? R.map(h => h.report ? val(h) : null) : [];
     let best = null;
     const vv = vals.filter(v => v != null && !Number.isNaN(v));
     if (better && vv.length > 1 && new Set(vv).size > 1) best = better==='low' ? Math.min(...vv) : Math.max(...vv);
-    return `<tr><th>${label}${sub?`<small>${sub}</small>`:''}</th>${R.map((h,i)=>{
+    return `<tr><th>${label}${gl(label)}${sub?`<small>${sub}</small>`:''}</th>${R.map((h,i)=>{
+      if (!h.report) return '<td class="na" style="color:var(--ink-3)">无年报</td>';
       const o = fmt(h); if (o==null) return '<td class="na">待补充</td>';
       return `<td class="v${best!=null&&vals[i]===best?' win':''}">${o}</td>`;}).join('')}</tr>`;
   }).join('');
@@ -458,12 +505,12 @@ document.getElementById('bars').innerHTML = [
 
   // 贷款时间表
   const today = 2026 + (331/365);
-  const yrs = R.flatMap(h => h.report.loans.map(l => +l.due.slice(0,4)));
+  const yrs = RR.flatMap(h => h.report.loans.map(l => +l.due.slice(0,4)));
   const Y0 = Math.min(...yrs), Y1 = Math.max(...yrs) + 1, N = Y1 - Y0, YW = 100 / N;
-  const maxAmt = Math.max(...R.flatMap(h => h.report.loans.map(l => l.amount)));
+  const maxAmt = Math.max(...RR.flatMap(h => h.report.loans.map(l => l.amount)));
   const col = r => r < 1.5 ? '#b5532f' : r < 2.5 ? '#c98a3e' : r < 3.2 ? '#2f6a55' : '#21463a';
   let html = `<div class="tl-axis" style="grid-template-columns:150px repeat(${N},1fr)"><span></span>${Array.from({length:N},(_,k)=>`<span>${Y0+k}</span>`).join('')}</div>`;
-  R.forEach(h => {
+  RR.forEach(h => {
     const byYear = {};
     h.report.loans.forEach(l => { const y = +l.due.slice(0,4); (byYear[y] ||= []).push(l); });
     let blocks = '';
@@ -478,15 +525,15 @@ document.getElementById('bars').innerHTML = [
       });
     });
     const nowLeft = (today - Y0) * YW;
-    html += `<div class="tl"><div class="who">${L(H.indexOf(h))} · ${h.short}<small>${h.report.bank} · 均 ${h.report.avgRate}%</small></div>
-      <div class="tl-track">${blocks}<div class="tl-now" style="left:${nowLeft}%"></div></div></div>`;
+    html += `<div class="tl"><div class="who">${L(H.indexOf(h))} · ${h.short}<small>${h.report.loans.length ? `${h.report.bank} · 均 ${h.report.avgRate}%` : (h.report.loanShort || '尚无长期贷款')}</small></div>
+      <div class="tl-track">${blocks || `<div class="tl-empty">${h.report.loanNote || '年报里没有贷款明细'}</div>`}<div class="tl-now" style="left:${nowLeft}%"></div></div></div>`;
   });
   document.getElementById('loanTl').innerHTML = html;
 
   // 发现
   const ico = { good:'+', warn:'!', bad:'!!', info:'i' };
   document.getElementById('findings').innerHTML = R.map(h => `<div><h3><span class="l">${L(H.indexOf(h))}</span>${h.brf.name}</h3>
-    ${h.report.findings.map(([t,x]) => `<div class="fd ${t}"><i>${ico[t]}</i><div>${x}</div></div>`).join('')}</div>`).join('');
+    ${!h.report ? '<p class="na" style="color:var(--ink-3);font-size:13px">没有年报</p>' : h.report.findings.map(([t,x]) => `<div class="fd ${t}"><i>${ico[t]}</i><div>${x}</div></div>`).join('')}</div>`).join('');
 })();
 
 // 月供计算
