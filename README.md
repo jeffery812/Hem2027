@@ -14,8 +14,7 @@
 |---|---|---|---|---|
 | A | Våtmarksvägen 33, Järvastaden | 111.5 m² · 5 室 · 3/5 楼 | 6,495,000 kr | BRF Liljekonvaljen i Järvastaden |
 | B | Fridensborgsvägen 111, 5 tr, Järvastaden | 130 m² · 5 室 · 5/6 楼 | 7,995,000 kr | BRF Strandviolen |
-| C | Brotorps allé 3（Sundbyberg），**自己的房子，已卖出，不参与比较** | 102 m² · 4 室 · 3 楼 | 成交 6,500,000 kr | BRF Silverlönnen（2024 年报） |
-| D | Morkullagatan 6, Järvastaden（JM 新建，在建协会） | 110 m² · 5 室 · 5/6 楼 | 6,495,000 kr | Brf Kattfoten（2025 年报，建设期） |
+| C | Morkullagatan 6, Järvastaden（JM 新建，在建协会） | 110 m² · 5 室 · 5/6 楼 | 6,495,000 kr | Brf Kattfoten（2025 年报，建设期） |
 
 已排除：Lekparksgatan 13（99 m²，起拍 829 万，单价太高）。原始资料仍在 `docs/`。
 
@@ -33,7 +32,7 @@
 8. **分析**：每套房一栏的文字分析（`data/homes.js` 的 `analysis` 字段）。
 9. **推荐**：在售房源里最推荐、不推荐哪套及理由（手写，目前假设 Fridensborgsvägen 谈到 700 万）。
 
-C（Brotorps allé 3）是自己已经卖掉的房子（`own: true`），页面保留一栏数据，但不参与任何比较：绿点、结论区的关键数字、排名和推荐都不算它。
+**私人房源**：自己的房子不公开。它的明文只在本机的 `private/`（不进 git），仓库里只有用密码加密的 `data/private.enc.js`。页面默认不显示；点页脚右下角的「·」输入密码后显示（这台设备会记住，点「隐藏私人房源」清除）。私人房源标 `own: true`，显示时也不参与任何比较。修改私人房源后运行 `node tools/encrypt-private.mjs` 重新加密（macOS 对话框输入密码）。
 
 另有子页面 **术语表**（`glossary.html`）：解释协会负债、利率敏感度、估价分档等术语，每条附上用本页房源算出的例子。比较页表格里行标题旁的「?」会跳到对应条目。
 
