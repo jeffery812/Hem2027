@@ -138,7 +138,7 @@ a.gl:hover{border-color:var(--clay);color:var(--clay);background:var(--card)}
 .calc .out{display:contents}
 .col{padding:22px 18px;min-width:0;border-right:1px solid var(--rule)}
 .col:last-child{border-right:0}
-.col h4{font:500 19px var(--serif);margin:0 0 2px}
+.col h4{font:500 19px var(--serif);margin:0 0 2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .col .tot{font:500 30px/1.1 var(--mono);margin:14px 0 2px;color:var(--pine)}
 .col .tot small{display:block;font-size:12px;color:var(--ink-3);margin-top:4px}
 .col dl{display:grid;grid-template-columns:1fr auto;gap:5px 12px;margin:16px 0 0;font-size:13px}
@@ -159,6 +159,8 @@ a.gl:hover{border-color:var(--clay);color:var(--clay);background:var(--card)}
 
 /* ---------- pros / cons ---------- */
 .pc>.pc-card{margin:0 10px;min-width:0}
+/* 07 优缺点、08 分析不和上面的列对齐：每套一栏，平分整行宽度 */
+.pc-free{display:grid;grid-template-columns:repeat(var(--n), minmax(220px, 1fr));gap:0;margin:0 -10px}
 .pc-card{border-top:2px solid var(--ink);padding-top:14px}
 .pc-card h3{font:500 19px/1.3 var(--serif);margin:0 0 14px;overflow-wrap:anywhere}
 .pc-card h3 .l{font:700 14px var(--mono);color:var(--clay);margin-right:8px}
@@ -219,8 +221,8 @@ footer{margin-top:80px;padding-top:16px;border-top:1px solid var(--ink);font:12p
     <div class="verdict">
       <div class="lead">
         <span class="tag">当前判断</span>
-        <h3>在售的三套里，<b>Våtmarksvägen 33</b> 仍然占优；<br>新加入的 Lekparksgatan 13 实际单价最高，协会还在建设期。</h3>
-        <p>四套都在 Järvastaden 一带，协会都拥有土地，审计都无保留。加上协会债务分摊后的实际单价：Våtmarksvägen 68,308、Brotorps allé（已售）71,124、Fridensborgsvägen 78,290、Lekparksgatan 99,709 kr/m²。Lekparksgatan 13 是 JM 新建的顶层，有约 29 m² 的露台、两个卫生间，月费四套里最低；但 99 m² 起拍 829 万，还要分摊约 158 万的协会计划贷款，而且协会（Kungsliljan）还没有运营数据和维修计划，目前是 oäkta förening。协会方面：Silverlönnen 负债最低（利率敏感度 9%），但低息贷款刚到期；Liljekonvaljen 稳健；Strandviolen 利率敏感度最高（20.5%），Kungsliljan 推算约 18% 次之。</p>
+        <h3>在售的三套里，<b>Våtmarksvägen 33</b> 仍然占优；<br>新加入的 Morkullagatan 6 起拍价相同，是新楼，但协会负债高得多。</h3>
+        <p>四套都在 Järvastaden 一带，协会都拥有土地，审计都无保留。加上协会债务分摊后的实际单价：Våtmarksvägen 68,308、Brotorps allé（已售）71,124、Morkullagatan 74,542、Fridensborgsvägen 78,290 kr/m²。</p><p style="margin-top:8px">Morkullagatan 6 和 Våtmarksvägen 33 起拍价都是 649.5 万，面积也差不多（110 和 111.5 m²）。但它的协会（Kattfoten）计划负债约 15,497 kr/m²，本户比 Våtmarksvägen 多分摊约 58 万，利率敏感度推算约 20%；协会还在建设期，没有运营数据，目前是 oäkta förening，2027 年 3 月才交房。协会方面：Silverlönnen 负债最低（利率敏感度 9%），但低息贷款刚到期；Liljekonvaljen 稳健；Strandviolen（20.5%）和 Kattfoten（约 20%）利率敏感度最高。</p><p style="margin-top:10px;font-size:13px;color:var(--clay)">已排除：Lekparksgatan 13（JM 新建顶层，99 m²，起拍 829 万）。面积只有 99 m²，单价约 83,700 kr/m²，含协会债务后约 99,700 kr/m²，太贵，已从比较中删除。</p>
         <p style="margin-top:10px;font-size:13px;color:var(--clay)">更正：之前这里写过「按 Brotorps allé 3 的实际单价倒推，Våtmarksvägen 约 680 万、Fridensborgsvägen 约 706 万」。只用一笔成交做基准不可靠，这个说法已撤回；估价改看第 03 节「估价（区域均价 × 面积）」和「考虑协会负债后」两行。</p>
       </div>
       <div class="facts" id="facts"></div>
@@ -228,7 +230,7 @@ footer{margin-top:80px;padding-top:16px;border-top:1px solid var(--ink);font:12p
   </section>
 
   <section id="homes">
-    <div class="sec-h"><span class="no">02</span><h2>房源</h2><p>数据来自 Hemnet 页面 PDF（2026-11-28 下载）。新增房源请编辑 <span class="mono">data/homes.js</span>。</p></div>
+    <div class="sec-h"><span class="no">02</span><h2>房源</h2><p>数据来自 Hemnet 页面 PDF（2026-11-28 下载；Morkullagatan 6 来自 Erik Olsson 经纪页面，2026-11-30 下载）。新增房源请编辑 <span class="mono">data/homes.js</span>。</p></div>
     <div class="homes aligned" id="homeCards" data-lab="每一列对应下面各表里的同一套房。房源多、屏幕放不下时，整页可以横向滚动。"></div>
   </section>
 
@@ -243,10 +245,10 @@ footer{margin-top:80px;padding-top:16px;border-top:1px solid var(--ink);font:12p
   </section>
 
   <section id="brf">
-    <div class="sec-h"><span class="no">05</span><h2>协会年报</h2><p>数据来自各协会的年报（docs/ 下的年报 PDF），表头标了年份。Hemnet 英文页把 Strandviolen 机翻成了「Beachviolet」，Kungsliljan 机翻成了「Royal Lily」。Kungsliljan 还在建设期，2025 年报没有运营数据，表里很多项是「待补充」。</p></div>
+    <div class="sec-h"><span class="no">05</span><h2>协会年报</h2><p>数据来自各协会的年报（docs/ 下的年报 PDF），表头标了年份。Hemnet 英文页把 Strandviolen 机翻成了「Beachviolet」；Erik Olsson 英文页把 Kattfoten 机翻成了「Cat's Foot」。Kattfoten 还在建设期，2025 年报没有运营数据，表里很多项是「待补充」。</p></div>
     <div class="tbl-wrap"><table id="brfTbl"></table></div>
     <h3 class="sub-h">贷款到期时间表</h3>
-    <p class="sub-p">方块大小按金额，颜色按利率。利率越低（越红），到期重新定息时的冲击越大。虚线是今天（2026-11-28）；虚线左边的贷款已经重新定息，新利率要问协会。</p>
+    <p class="sub-p">方块大小按金额，颜色按利率。利率越低（越红），到期重新定息时的冲击越大。虚线是今天（2026-11-30）；虚线左边的贷款已经重新定息，新利率要问协会。</p>
     <div id="loanTl"></div>
     <div class="findings aligned" id="findings" data-lab="每个协会一列，和上面的表格对齐。"></div>
   </section>
@@ -274,17 +276,17 @@ footer{margin-top:80px;padding-top:16px;border-top:1px solid var(--ink);font:12p
   </section>
 
   <section id="pc">
-    <div class="sec-h"><span class="no">07</span><h2>优缺点 · 待核实</h2></div>
-    <div class="pc aligned" id="pcCards" data-lab="每套房的优点、缺点和看房前要问的问题。"></div>
+    <div class="sec-h"><span class="no">07</span><h2>优缺点 · 待核实</h2><p>每套房的优点、缺点和看房前要问的问题。</p></div>
+    <div class="pc pc-free" id="pcCards"></div>
   </section>
 
   <section id="notes">
     <div class="sec-h"><span class="no">08</span><h2>分析</h2><p>每套房一栏，内容来自 <span class="mono">data/homes.js</span> 的 analysis 字段。</p></div>
-    <div class="pc analysis aligned" id="analysis" data-lab="每套房一栏，和上面各表的列对齐。"></div>
+    <div class="pc analysis pc-free" id="analysis"></div>
   </section>
 
   <footer>
-    来源：Hemnet 房源页和 Booli 页面（docs/*.pdf）、各协会年报（docs/ 下的年报 PDF）、Hemnet「Prisutveckling i Brotorp」。<br>
+    来源：Hemnet 房源页、Erik Olsson 经纪页面和 Booli 页面（docs/*.pdf）、各协会年报（docs/ 下的年报 PDF）、Hemnet「Prisutveckling i Brotorp」。<br>
     推测值都标为「推测」，没有当作事实。本页只用于个人购房决策参考。
   </footer>
 </main>
@@ -300,7 +302,7 @@ const GL = {};
 (window.GLOSSARY || []).forEach(g => g.items.forEach(t => (t.labels || []).forEach(l => GL[l] = t)));
 const gl = label => GL[label] ? `<a class="gl" href="glossary.html#${GL[label].id}" title="${GL[label].term}：${GL[label].short}">?</a>` : '';
 document.getElementById('meta').innerHTML =
-  `${H.length} 套房源 · Järvastaden（Solna / Sundbyberg）<br>更新 2026-11-28<br>区域均价 ${nf(REF.avgPricePerSqm)} kr/m²（${REF.name}）`;
+  `${H.length} 套房源 · Järvastaden（Solna / Sundbyberg）<br>更新 2026-11-30<br>区域均价 ${nf(REF.avgPricePerSqm)} kr/m²（${REF.name}）`;
 
 // 结论区关键数字：对所有房源取最优
 const minBy = f => H.reduce((x, y) => f(y) < f(x) ? y : x);
@@ -504,7 +506,7 @@ document.getElementById('bars').innerHTML = [
   document.getElementById('brfTbl').innerHTML = th + `<tbody>${tb}</tbody>`;
 
   // 贷款时间表
-  const today = 2026 + (331/365);
+  const today = 2026 + (333/365);
   const yrs = RR.flatMap(h => h.report.loans.map(l => +l.due.slice(0,4)));
   const Y0 = Math.min(...yrs), Y1 = Math.max(...yrs) + 1, N = Y1 - Y0, YW = 100 / N;
   const maxAmt = Math.max(...RR.flatMap(h => h.report.loans.map(l => l.amount)));
@@ -560,7 +562,7 @@ function save() {
 }
 
 // 先搭好每套房的栏位，之后只更新数字，避免输入框失去焦点
-$('calcOut').innerHTML = H.map((h,i) => `<div class="col" data-id="${h.id}"><h4>${L(i)} · ${h.short}</h4>
+$('calcOut').innerHTML = H.map((h,i) => `<div class="col" data-id="${h.id}"><h4 title="${L(i)} · ${h.short}">${L(i)} · ${h.short}</h4>
   <label class="price-in"><span>成交价</span><input inputmode="numeric" aria-label="${h.short} 成交价"><em>kr</em></label>
   <div class="price-meta"><span class="pm-diff"></span><span class="pm-act"></span></div>
   <div class="tot"></div><dl></dl><div class="stress"></div></div>`).join('');
