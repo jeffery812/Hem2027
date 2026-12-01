@@ -14,7 +14,7 @@
 |---|---|---|---|---|
 | A | Våtmarksvägen 33, Järvastaden | 111.5 m² · 5 室 · 3/5 楼 | 6,495,000 kr | BRF Liljekonvaljen i Järvastaden |
 | B | Fridensborgsvägen 111, 5 tr, Järvastaden | 130 m² · 5 室 · 5/6 楼 | 7,995,000 kr | BRF Strandviolen |
-| C | Brotorps allé 3（Sundbyberg），**已售** | 102 m² · 4 室 · 3 楼 | 成交 6,500,000 kr | BRF Silverlönnen（2024 年报） |
+| C | Brotorps allé 3（Sundbyberg），**自己的房子，已卖出，不参与比较** | 102 m² · 4 室 · 3 楼 | 成交 6,500,000 kr | BRF Silverlönnen（2024 年报） |
 | D | Morkullagatan 6, Järvastaden（JM 新建，在建协会） | 110 m² · 5 室 · 5/6 楼 | 6,495,000 kr | Brf Kattfoten（2025 年报，建设期） |
 
 已排除：Lekparksgatan 13（99 m²，起拍 829 万，单价太高）。原始资料仍在 `docs/`。
@@ -31,6 +31,9 @@
 6. **月供计算**：默认按 Hemnet 起拍价计算，每套房可以输入自己的成交价，也可以用滑块统一加价；首付款是一个固定金额，所有房源共用，因此贷款比例随房价不同。房贷利率、协会利率上涨幅度也可以调整。首付不足房价 10% 时会显示警告。设置保存在本机浏览器（localStorage）里。按现行规则计算：最低首付 10%；贷款占房价 70% 以上每年摊还 2%，50–70% 摊还 1%；利息按 30% 抵税。
 7. **优缺点 · 待核实**：每套房的优点、缺点和看房前要问的问题。
 8. **分析**：每套房一栏的文字分析（`data/homes.js` 的 `analysis` 字段）。
+9. **推荐**：在售房源里最推荐、不推荐哪套及理由（手写，目前假设 Fridensborgsvägen 谈到 700 万）。
+
+C（Brotorps allé 3）是自己已经卖掉的房子（`own: true`），页面保留一栏数据，但不参与任何比较：绿点、结论区的关键数字、排名和推荐都不算它。
 
 另有子页面 **术语表**（`glossary.html`）：解释协会负债、利率敏感度、估价分档等术语，每条附上用本页房源算出的例子。比较页表格里行标题旁的「?」会跳到对应条目。
 
