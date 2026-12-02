@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<!-- 和 index.html 一样：手机上使用电脑排版，可缩放和自由滚动 -->
+<meta name="viewport" content="width=1240">
+<title>Hem 2027 · Morkullagatan 6 选配清单</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,500;1,9..144,400&family=IBM+Plex+Mono:wght@400;500&family=Noto+Sans+SC:wght@400;500;700&family=Noto+Serif+SC:wght@500;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --paper:#f2ede3; --paper-2:#e9e2d4; --card:#fbf8f2;
+  --ink:#1d2a24; --ink-2:#4b5a52; --ink-3:#7f8a83; --rule:#cfc6b4;
+  --pine:#21463a; --pine-2:#2f6a55; --moss:#8fae8f;
+  --clay:#b5532f; --clay-soft:#f3ddd2;
+  --serif:"Fraunces","Noto Serif SC",Georgia,serif;
+  --sans:"Noto Sans SC","PingFang SC",system-ui,sans-serif;
+  --mono:"IBM Plex Mono",ui-monospace,monospace;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:24px;-webkit-text-size-adjust:100%;text-size-adjust:100%}
+body{min-width:1240px;margin:0;background:var(--paper);color:var(--ink);font:15px/1.75 var(--sans);-webkit-font-smoothing:antialiased}
+body::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:0;opacity:.35;mix-blend-mode:multiply;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .35 0 0 0 0 .3 0 0 0 0 .22 0 0 0 .18 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+main{position:relative;z-index:1;max-width:1180px;margin:0 auto;padding:0 28px 120px}
+a{color:var(--clay);text-decoration:none}a:hover{text-decoration:underline}
+
+.mast{display:grid;grid-template-columns:1fr auto;align-items:end;gap:24px;padding:56px 0 22px;border-bottom:2px solid var(--ink)}
+.mast .kicker{font:500 12px/1 var(--mono);letter-spacing:.18em;text-transform:uppercase;color:var(--clay)}
+.mast h1{font:300 84px/.92 var(--serif);margin:14px 0 0;letter-spacing:-.02em;font-variation-settings:"opsz" 144}
+.mast h1 em{font-style:italic;font-weight:400;color:var(--pine)}
+.mast .meta{text-align:right;font:12px/1.7 var(--mono);color:var(--ink-2)}
+
+/* 总额 + 按房间分布 */
+.top{display:grid;grid-template-columns:400px 1fr;gap:0;margin-top:40px;border:1px solid var(--ink);background:var(--card)}
+.total{padding:30px 32px;border-right:1px solid var(--ink)}
+.total .k{font:500 11px var(--mono);letter-spacing:.16em;color:var(--clay)}
+.total .v{font:300 64px/1 var(--serif);margin:12px 0 6px;letter-spacing:-.02em}
+.total .v small{font:400 18px var(--mono);color:var(--ink-3);margin-left:6px}
+.total p{margin:14px 0 0;font-size:13.5px;color:var(--ink-2)}
+.total .mini{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:var(--rule);margin-top:20px;border:1px solid var(--rule)}
+.total .mini div{background:var(--card);padding:10px 12px}
+.total .mini b{display:block;font:500 20px var(--serif)}
+.total .mini span{font:11px var(--mono);color:var(--ink-3)}
+.dist{padding:28px 32px}
+.dist h3{font:500 18px var(--serif);margin:0 0 4px}
+.dist .note{font-size:12.5px;color:var(--ink-3);margin-bottom:16px}
+.drow{display:grid;grid-template-columns:150px 1fr 96px;align-items:center;gap:14px;padding:6px 0;border-bottom:1px dashed var(--rule);text-decoration:none;color:inherit}
+.drow:hover{background:linear-gradient(90deg,rgba(33,70,58,.06),transparent)}
+.drow .n{font-size:13.5px}.drow .n i{display:block;font:italic 12px var(--serif);color:var(--ink-3)}
+.drow .bar{height:14px;background:var(--paper-2);position:relative}
+.drow .bar i{position:absolute;inset:0 auto 0 0;background:var(--pine);transform-origin:left;animation:grow .9s cubic-bezier(.2,.7,.2,1) both}
+.drow:nth-child(odd) .bar i{background:var(--pine-2)}
+.drow .val{text-align:right;font:13px var(--mono)}
+@keyframes grow{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+
+/* 对买家的意义 */
+.sec-h{display:flex;align-items:baseline;gap:14px;margin:64px 0 0;padding-bottom:10px;border-bottom:1px solid var(--ink)}
+.sec-h .no{font:500 13px var(--mono);color:var(--clay)}
+.sec-h h2{font:500 30px/1.2 var(--serif);margin:0}
+.sec-h p{margin:0 0 0 auto;font-size:13px;color:var(--ink-3);max-width:520px;text-align:right}
+.mean{display:grid;grid-template-columns:repeat(3,1fr);gap:0;border-bottom:1px solid var(--rule)}
+.mean > div{padding:22px 24px 24px;border-right:1px solid var(--rule)}
+.mean > div:first-child{padding-left:0}.mean > div:last-child{border-right:0}
+.mean h3{font:500 17px var(--serif);margin:0 0 10px}
+.mean ul{margin:0;padding:0;list-style:none}
+.mean li{position:relative;padding:0 0 10px 18px;font-size:14px;color:var(--ink-2)}
+.mean li::before{content:"";position:absolute;left:0;top:.75em;width:8px;height:2px;background:var(--pine)}
+.mean .q li::before{content:"?";top:0;width:auto;height:auto;background:none;color:var(--clay);font:500 13px var(--mono)}
+.mean .w li::before{background:var(--clay)}
+.mean b{color:var(--ink);font-weight:500}
+
+/* 逐项清单 */
+.rooms{display:grid;grid-template-columns:1fr 1fr;gap:0 48px;margin-top:8px}
+.room{padding:26px 0 8px;border-bottom:1px solid var(--rule);break-inside:avoid}
+.room h3{display:flex;align-items:baseline;gap:10px;font:500 21px/1.3 var(--serif);margin:0 0 10px}
+.room h3 .sv{font:italic 400 14px var(--serif);color:var(--ink-3)}
+.room h3 .sum{margin-left:auto;font:500 14px var(--mono);color:var(--pine)}
+.room h3 .sum.zero{color:var(--ink-3)}
+.it{display:grid;grid-template-columns:1fr 92px;gap:12px;padding:7px 0;border-top:1px dashed var(--rule);font-size:13.5px}
+.it .zh{color:var(--ink)}
+.it .sv{display:block;font:12px/1.5 var(--mono);color:var(--ink-3);margin-top:1px}
+.it .p{text-align:right;font:13px var(--mono);white-space:nowrap}
+.it.std .zh{color:var(--ink-2)}
+.it.std .p{color:var(--ink-3)}
+.it.paid .p{color:var(--clay);font-weight:500}
+.tag{display:inline-block;font:500 10.5px var(--mono);letter-spacing:.06em;padding:0 6px;margin-left:6px;border:1px solid var(--rule);color:var(--ink-3);vertical-align:1px}
+.tog{margin:20px 0 0;font:12.5px var(--mono);color:var(--ink-2)}
+.tog label{cursor:pointer}
+body.paid-only .it.std{display:none}
+
+footer{margin-top:80px;padding-top:16px;border-top:1px solid var(--ink);font:12px/1.7 var(--mono);color:var(--ink-3)}
+@media (prefers-reduced-motion:reduce){*{animation:none!important}}
+</style>
+</head>
+<body>
+<main>
+  <header class="mast">
+    <div>
+      <div class="kicker">Hem 2027 · Tillval · Morkullagatan 6</div>
+      <h1>选配 <em>清单</em></h1>
+    </div>
+    <div class="meta"><a href="index.html#homes">← 回到比较页</a><br>JM Orderbekräftelse för valperiod 1<br>打印日期 2026-04-27 · 已通过 GetAccept 签署</div>
+  </header>
+
+  <section class="top">
+    <div class="total">
+      <div class="k">选配加价合计 · TOTALT</div>
+      <div class="v" id="tot"></div>
+      <p>这不是家具，而是买家向 JM 订的<b>室内选配（tillval）</b>：橱柜门、电器、瓷砖、木地板、墙面颜色、衣柜。房价里已经包含标准配置（originalinredning）；这里的价格是<b>比标准多付的差价</b>，含增值税和安装。</p>
+      <div class="mini">
+        <div><b id="perSqm"></b><span>折合每 m²（110 m²）</span></div>
+        <div><b id="pctPrice"></b><span>占起拍价 649.5 万</span></div>
+        <div><b id="nPaid"></b><span>付费项目</span></div>
+        <div><b id="nStd"></b><span>选了标配（0 kr）</span></div>
+      </div>
+    </div>
+    <div class="dist">
+      <h3>钱花在哪里</h3>
+      <div class="note">按房间合计；点一行跳到下面的明细。厨房和主卫生间占了约四分之三。</div>
+      <div id="dist"></div>
+    </div>
+  </section>
+
+  <div class="sec-h"><span class="no">01</span><h2>对买家意味着什么</h2><p>根据清单本身的内容推断；价格和付款要以卖方和经纪人的书面答复为准。</p></div>
+  <div class="mean">
+    <div>
+      <h3>多了什么</h3>
+      <ul>
+        <li>厨房：Vedum 沙米色框式门板（+33,700）、嵌入式冰箱和冰柜（+18,200）、微波组合炉和高柜改装（+6,600）、Marfil 台面和挡水板（+4,100）。</li>
+        <li>主卫生间：Urban Ivory 墙砖（+22,310）、顶喷花洒（+6,900）、电热毛巾架（+5,100）、Ø70 圆镜（+4,300）、石英台面（+2,300）、洗衣机和烘干机套装（+1,000）。</li>
+        <li>全屋：3 条拼橡木地板 Ek Sand（+12,000）、墙面刷 NCS S2005-Y20R 暖白（+5,200），四间卧室各自定了墙色。</li>
+        <li>门厅铺 30×60 地砖（+2,150），门厅和卧室 2 各一组镜面推拉门衣柜。</li>
+      </ul>
+    </div>
+    <div class="w">
+      <h3>没选的</h3>
+      <ul>
+        <li>没有智能家居套装（Intelligenta hem）。</li>
+        <li>两个卫生间都<b>没有地暖</b>（komfortelvärme）。</li>
+        <li>厨房和客厅之间不加墙，保持开放；卧室 1 和衣帽间保留墙和门。</li>
+        <li>WC/淋浴间基本是标配，只换了地砖颜色（+1,800）。</li>
+      </ul>
+    </div>
+    <div class="q">
+      <h3>要问清楚</h3>
+      <ul>
+        <li><b>649.5 万里含不含这 147,060 kr？</b>还是要另付给卖方？</li>
+        <li><b>谁付尾款：</b>按 JM 的条款，签单后先开 50% 发票，剩下 50%（约 73,530 kr）<b>最迟在交房日</b>付清。如果是转让预售合同，这笔尾款由谁付？</li>
+        <li>这份订单是「买家」签的，说明卖方很可能是转让预售合同的个人，不是 JM——这和比较页里待核实的「卖方是谁」有关，要书面确认。</li>
+        <li>JM 保留换成「同等质量」产品而不通知的权利；交房时要按清单逐项验收。</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="sec-h"><span class="no">02</span><h2>逐项明细</h2><p>中文是我的翻译，灰色斜体是订单原文；「标配」= 0 kr，选的是标准件或保留原样。</p></div>
+  <div class="tog"><label><input type="checkbox" id="paidOnly"> 只看付费项目</label></div>
+  <div class="rooms" id="rooms"></div>
+
+  <footer><a href="index.html">← 回到首页</a><br>来源：docs/Morkullagatan 6-renovation.pdf（JM 选配订单确认，valperiod 1，7 页）。文件里没有买家姓名。价格含增值税（moms）和安装，是相对标准配置的差价。</footer>
+</main>
+
+<script>
+// [瑞典语原文, 中文, 价格 kr]；价格为 null 表示订单上这一行没有单列价格（套装的组成部分或数量行）
+const ROOMS = [
+  ['general', '全屋', 'Generella val', [
+    ['Målat – väggar sammanhängande yta: NCS S2005-Y20R, glans 7', '墙面刷暖白色（连续墙面）', 5200],
+    ['Parkett: Parkettgolv Ek Sand, 3-stav', '橡木地板 Ek Sand，3 条拼', 12000],
+    ['Tröskel till innerdörr: vitpigmenterad ek', '室内门门槛：白洗橡木（7 个）', null],
+    ['Innerdörr: Easy GW Vit', '室内门：白色 Easy GW（7 扇）', 0],
+    ['Intelligenta hem – Nej tack', '智能家居套装：不要', 0],
+  ]],
+  ['kitchen', '厨房 / 客厅', 'Kök/Vardagsrum', [
+    ['Tillvalsvägg kök – inga väggar mot kök', '厨房不加隔墙，保持开放', 0],
+    ['Kökslucka: Edit 19 mm ramlucka, sandbeige (Vedum)', '橱柜门：框式门板，沙米色', 33700],
+    ['Handtag väggskåp: klick-öppning, handtagslöst', '吊柜：按压开门，无拉手', 0],
+    ['Handtag bänkskåp: Anemon 128 rostfri', '地柜拉手：不锈钢 Anemon', 0],
+    ['Diskho: Intra Nivis 82DF', '水槽', 0],
+    ['Bänkskiva: laminat Marfil cream, rak kant 30 mm', '台面：米色复合板', 2300],
+    ['Stänkskydd: laminat Marfil Cream h=150', '挡水板：米色复合板', 1800],
+    ['Köksblandare: RT2 984 Krom', '厨房龙头', 0],
+    ['Bänkbelysning: LED-list under väggskåp', '吊柜下 LED 灯条', 0],
+    ['Dimmer bänkbelysning', 'LED 灯条调光开关', 0],
+    ['Häll: HOI630PF', '嵌入式电磁炉', 0],
+    ['Ugn: EOK5B0B1', '烤箱', 0],
+    ['Teleskoputdrag ugn TR1LFV', '烤箱伸缩导轨', 0],
+    ['Mikro och kombiugn: LMS2173EMK svart', '微波炉（黑色）', 5500],
+    ['Skåpsändring: ugn-högskåp → ugn/mikro-högskåp', '高柜改成烤箱 + 微波炉高柜', 1100],
+    ['Kyl- och fryspaket: integrerad, med skåpsändring', '嵌入式冰箱 + 冰柜套装（含柜体改装）', 18200],
+    ['Kylskåp KRD6DE18S1 + frysskåp KUN7NE18S', '└ 冰箱和冰柜型号；门板同橱柜', null],
+    ['Diskmaskin: EES47400L', '洗碗机', 0],
+    ['Spiskåpa: SLIDE 60 vit, rostfri front', '抽油烟机', 0],
+  ]],
+  ['bath', '主卫生间 / 洗衣', 'Badrum/tvätt', [
+    ['Hörndusch Skoga 90×90', '转角淋浴房 90×90', 0],
+    ['Frånval av stödhandtag', '不装扶手', 0],
+    ['Spegel Hov Ø70', '圆镜 Ø70', 4300],
+    ['Kommod Poem List 60 vit, eluttag i låda', '浴室柜 60（抽屉内有插座）', 0],
+    ['Badrumsbeslag: beslagspaket', '五金套装（毛巾杆 ×2、纸巾架）', 0],
+    ['Handdukstork Sulvik EC 80 el, krom', '电热毛巾架', 5100],
+    ['Tvättställsblandare RT2 071', '面盆龙头', 0],
+    ['Takdusch TVM7200-160 ED 2 Lång Krom', '顶喷花洒', 6900],
+    ['Toalettstol Ifö Vinta', '马桶', 0],
+    ['Kakel: Urban Ivory Nat 30×30, fog Manhattan 16, rak sättning', '墙砖：象牙白 30×30，直铺', 22310],
+    ['Klinker: Urban Grey Nat 15×15, fog Grey 19', '地砖：灰色 15×15', 3600],
+    ['Bänkskiva 157 kvarts', '石英台面 157 cm', 2300],
+    ['Tvättbänk konsol + väggskåp 3×50 vit', '洗衣台支架 + 白色吊柜', 0],
+    ['Tvättpaket 2: tvättmaskin EFI621B84B + torktumlare EDI621B85B', '洗衣套装 2：洗衣机 + 烘干机', 1000],
+    ['Komfortelvärme i golv – nej', '地暖：不要', 0],
+  ]],
+  ['wc', 'WC / 淋浴', 'WC/Dusch', [
+    ['Duschvägg: Skärm Skoga vikbar 77', '折叠淋浴屏', 0],
+    ['Kommod Poem List 50 vit + spegel Tived 50 cm', '浴室柜 50 + 镜子 50 cm', 0],
+    ['Badrumsbeslag: beslagspaket', '五金套装', 0],
+    ['Tvättställsblandare RT2 071 / duschblandare EVM168', '面盆龙头 / 淋浴龙头', 0],
+    ['Toalettstol Ifö Vinta', '马桶', 0],
+    ['Kakel: Vit Matt 20×50, stående', '墙砖：白色哑光 20×50，竖铺', 0],
+    ['Klinker: Urban Grey Nat 15×15', '地砖：灰色 15×15', 1800],
+    ['Komfortelvärme i golv – nej', '地暖：不要', 0],
+  ]],
+  ['hall', '门厅', 'Hall', [
+    ['Klinker i hall, inkl. stegljudsmatta – Urban Grey Nat 30×60, rak, liggande', '门厅铺地砖：灰色 30×60，横向直铺（含隔音垫）', 2150],
+    ['Övergångslist: vitkalkad ekmönstrad aluminium', '地砖与地板的过渡条', 1000],
+    ['Högskåp: Linneskåp 500 mm Maja vit', '白色布草高柜', 0],
+    ['Skjutdörrsgarderob: Vista Plain spegel, 2 dörrar', '镜面推拉门衣柜（2 扇）', 1300],
+    ['Profil- och inredningspaket, med städdel', '型材和内部配件（含清洁用品格）', 0],
+  ]],
+  ['s1', '卧室 1', 'Sovrum 1', [
+    ['Frånvalsvägg – behålla vägg och dörr', '保留墙和门', 0],
+    ['Målat: NCS S2005-Y20R', '墙面暖白色', 2700],
+  ]],
+  ['s2', '卧室 2', 'Sovrum 2', [
+    ['Skjutdörrsgarderob: Vista Plain spegel, 2 dörrar', '镜面推拉门衣柜（2 扇）', 1300],
+    ['Profilpaket + garderobsinredning', '型材和衣柜内部配件', 0],
+    ['Målat i valfri NCS-kulör: S 4005-Y20R', '墙面自选色：浅灰褐', 4400],
+  ]],
+  ['s3', '卧室 3', 'Sovrum 3', [
+    ['Målat: NCS S2002-Y', '墙面浅米白', 2700],
+  ]],
+  ['s4', '卧室 4', 'Sovrum 4', [
+    ['Målat i valfri NCS-kulör: S 0530-R20B', '墙面自选色：淡粉紫', 4400],
+  ]],
+  ['closet', '步入式衣帽间', 'Klädkammare', [
+    ['Frånvalsvägg – behålla vägg och dörr', '保留墙和门', 0],
+    ['Garderobsinredning', '衣柜内部配件', 0],
+    ['Målat vitt NCS S0500-N', '墙面白色（标准色）', 0],
+  ]],
+];
+const TOTAL_PDF = 147060;   // 订单上的「Totalt」
+
+const nf = n => Math.round(n).toLocaleString('sv-SE').replace(/\s/g, ' ');
+const sum = items => items.reduce((s, it) => s + (it[2] || 0), 0);
+const total = ROOMS.reduce((s, r) => s + sum(r[3]), 0);
+if (total !== TOTAL_PDF) console.warn('合计和订单不一致', total, TOTAL_PDF);
+const all = ROOMS.flatMap(r => r[3]);
+
+document.getElementById('tot').innerHTML = `${nf(total)}<small>kr</small>`;
+document.getElementById('perSqm').textContent = nf(total / 110) + ' kr';
+document.getElementById('pctPrice').textContent = (total / 6495000 * 100).toFixed(1).replace('.', ',') + '%';
+document.getElementById('nPaid').textContent = all.filter(i => i[2] > 0).length + ' 项';
+document.getElementById('nStd').textContent = all.filter(i => i[2] === 0).length + ' 项';
+
+const sorted = [...ROOMS].sort((a, b) => sum(b[3]) - sum(a[3]));
+const max = sum(sorted[0][3]);
+document.getElementById('dist').innerHTML = sorted.map((r, k) => {
+  const s = sum(r[3]);
+  return `<a class="drow" href="#${r[0]}"><div class="n">${r[1]}<i>${r[2]}</i></div>
+    <div class="bar"><i style="width:${s / max * 100}%;animation-delay:${k * 60}ms"></i></div>
+    <div class="val">${s ? nf(s) + ' kr' : '—'}</div></a>`;
+}).join('');
+
+document.getElementById('rooms').innerHTML = ROOMS.map(([id, zh, sv, items]) => {
+  const s = sum(items);
+  return `<div class="room" id="${id}"><h3>${zh}<span class="sv">${sv}</span><span class="sum${s ? '' : ' zero'}">${s ? '+' + nf(s) + ' kr' : '全部标配'}</span></h3>
+    ${items.map(([o, z, p]) => `<div class="it ${p > 0 ? 'paid' : 'std'}"><div><span class="zh">${z}</span><span class="sv">${o}</span></div>
+      <div class="p">${p > 0 ? '+' + nf(p) : p === 0 ? '<span class="tag">标配</span>' : '<span style="font-size:11.5px">未单列</span>'}</div></div>`).join('')}
+  </div>`;
+}).join('');
+
+document.getElementById('paidOnly').addEventListener('change', e => document.body.classList.toggle('paid-only', e.target.checked));
+</script>
+</body>
+</html>

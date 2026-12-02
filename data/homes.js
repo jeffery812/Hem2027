@@ -254,6 +254,7 @@ window.HOMES = [
     visits: null,
     viewing: "周三 12/9（需向经纪人预约）",
     broker: "Erik Olsson · Patrick Haataja",
+    extraPage: { href: "morkullagatan-6-tillval.html", label: "选配清单 147,060 kr" },
 
     report: {
       year: 2025,
@@ -339,6 +340,7 @@ window.HOMES = [
       "章程（stadgar）里 JM 指定理事会成员的权利到什么时候结束？",
       "维修计划：年报说没有，经纪人说有从 2028 年起的 50 年计划——要一份",
       "能源等级；热水按户计量的预估费用",
+      "JM 选配订单（147,060 kr，见「选配清单」子页面）是否含在起拍价里；剩下 50% 尾款约 73,530 kr 交房日由谁付",
       "价格能不能议价；付款方式（预付款、余款时间）"
     ]
   },
