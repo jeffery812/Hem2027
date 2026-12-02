@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<!-- 和 index.html 一样：手机上使用电脑排版，可缩放和自由滚动 -->
+<meta name="viewport" content="width=1240">
+<title>Hem 2027 · Morkullagatan 6 协会章程</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,500;1,9..144,400&family=IBM+Plex+Mono:wght@400;500&family=Noto+Sans+SC:wght@400;500;700&family=Noto+Serif+SC:wght@500;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --paper:#f2ede3; --paper-2:#e9e2d4; --card:#fbf8f2;
+  --ink:#1d2a24; --ink-2:#4b5a52; --ink-3:#7f8a83; --rule:#cfc6b4;
+  --pine:#21463a; --pine-2:#2f6a55; --moss:#8fae8f;
+  --clay:#b5532f; --clay-soft:#f3ddd2;
+  --serif:"Fraunces","Noto Serif SC",Georgia,serif;
+  --sans:"Noto Sans SC","PingFang SC",system-ui,sans-serif;
+  --mono:"IBM Plex Mono",ui-monospace,monospace;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:24px;-webkit-text-size-adjust:100%;text-size-adjust:100%}
+body{min-width:1240px;margin:0;background:var(--paper);color:var(--ink);font:15px/1.75 var(--sans);-webkit-font-smoothing:antialiased}
+body::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:0;opacity:.35;mix-blend-mode:multiply;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .35 0 0 0 0 .3 0 0 0 0 .22 0 0 0 .18 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+main{position:relative;z-index:1;max-width:1180px;margin:0 auto;padding:0 28px 120px}
+a{color:var(--clay);text-decoration:none}a:hover{text-decoration:underline}
+b{font-weight:500;color:var(--ink)}
+.p{font:500 12px var(--mono);color:var(--clay);white-space:nowrap}
+
+.mast{display:grid;grid-template-columns:1fr auto;align-items:end;gap:24px;padding:56px 0 22px;border-bottom:2px solid var(--ink)}
+.mast .kicker{font:500 12px/1 var(--mono);letter-spacing:.18em;text-transform:uppercase;color:var(--clay)}
+.mast h1{font:300 84px/.92 var(--serif);margin:14px 0 0;letter-spacing:-.02em;font-variation-settings:"opsz" 144}
+.mast h1 em{font-style:italic;font-weight:400;color:var(--pine)}
+.mast .meta{text-align:right;font:12px/1.7 var(--mono);color:var(--ink-2)}
+.lede{max-width:820px;font-size:15px;color:var(--ink-2);margin:28px 0 0}
+
+/* 五个要点 */
+.keys{display:grid;grid-template-columns:repeat(5,1fr);margin-top:28px;border:1px solid var(--ink);background:var(--card)}
+.key{padding:22px 20px 24px;border-right:1px solid var(--rule);animation:up .6s cubic-bezier(.2,.7,.2,1) both}
+.key:last-child{border-right:0}
+.key .n{font:300 44px/1 var(--serif);color:var(--pine)}
+.key.warn .n{color:var(--clay)}
+.key h3{font:500 16px/1.4 var(--serif);margin:10px 0 8px}
+.key p{margin:0;font-size:13.5px;line-height:1.7;color:var(--ink-2)}
+@keyframes up{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+
+.sec-h{display:flex;align-items:baseline;gap:14px;margin:64px 0 0;padding-bottom:10px;border-bottom:1px solid var(--ink)}
+.sec-h .no{font:500 13px var(--mono);color:var(--clay)}
+.sec-h h2{font:500 30px/1.2 var(--serif);margin:0}
+.sec-h p{margin:0 0 0 auto;font-size:13px;color:var(--ink-3);max-width:560px;text-align:right}
+
+/* 费用 */
+.fees{width:100%;border-collapse:collapse;margin-top:6px;font-size:14px}
+.fees th,.fees td{text-align:left;padding:11px 14px 11px 0;border-bottom:1px solid var(--rule);vertical-align:top}
+.fees thead th{font:500 11px var(--mono);letter-spacing:.1em;color:var(--ink-3);border-bottom:1px solid var(--ink)}
+.fees td.v{font:13.5px var(--mono);white-space:nowrap}
+.fees td i{display:block;font:italic 12.5px var(--serif);color:var(--ink-3)}
+
+/* 维修责任 */
+.resp{display:grid;grid-template-columns:1fr 1fr;gap:0;margin-top:6px}
+.resp > div{padding:20px 28px 22px 0}
+.resp > div + div{padding-left:28px;border-left:1px solid var(--rule)}
+.resp h3{font:500 18px var(--serif);margin:0 0 10px;display:flex;align-items:center;gap:10px}
+.resp h3 .dot{width:10px;height:10px;background:var(--clay)}
+.resp > div + div h3 .dot{background:var(--pine)}
+.resp ul{margin:0;padding:0;list-style:none}
+.resp li{padding:7px 0;border-top:1px dashed var(--rule);font-size:14px;color:var(--ink-2)}
+.resp li:first-child{border-top:0}
+
+/* 逐条 */
+.sects{columns:2;column-gap:48px;margin-top:10px}
+.sect{break-inside:avoid;padding:14px 0;border-bottom:1px solid var(--rule)}
+.sect h4{font:500 16px var(--serif);margin:0 0 4px;display:flex;gap:10px;align-items:baseline}
+.sect h4 .sv{font:italic 400 13px var(--serif);color:var(--ink-3)}
+.sect p{margin:0;font-size:13.5px;color:var(--ink-2)}
+.sect.hl{background:linear-gradient(90deg,rgba(181,83,47,.07),transparent 80%);box-shadow:inset 3px 0 0 var(--clay);padding-left:14px}
+
+footer{margin-top:80px;padding-top:16px;border-top:1px solid var(--ink);font:12px/1.7 var(--mono);color:var(--ink-3)}
+@media (prefers-reduced-motion:reduce){*{animation:none!important}}
+</style>
+</head>
+<body>
+<main>
+  <header class="mast">
+    <div>
+      <div class="kicker">Hem 2027 · Stadgar · Brf Kattfoten i Järvastaden</div>
+      <h1>协会 <em>章程</em></h1>
+    </div>
+    <div class="meta"><a href="index.html#homes">← 回到比较页</a><br>Morkullagatan 6 所属协会 · 38 条 · 11 页<br>Bolagsverket 登记 2025-10-15</div>
+  </header>
+
+  <p class="lede">章程（stadgar）是协会的「宪法」：规定月费怎么定、理事会怎么选、住户和协会各自负责修什么、什么情况下可能失去房子。这份是 JM 为新建协会准备的标准版本，大部分条款和瑞典其他协会差不多；<b>和普通协会不同的地方，主要是开发商 JM 在建成初期的控制权</b>。下面是要点，不是全文翻译。</p>
+
+  <div class="keys">
+    <div class="key warn"><div class="n">01</div><h3>JM 控制理事会，直到最终融资完成</h3><p>§9：在「最终融资」（slutfinansiering，即经济计划里的全部长期贷款都放款）之后的<b>第一次年会之前</b>，理事会多数成员由 JM 指定。§20：这段时间里改章程要 JM 同意。</p></div>
+    <div class="key warn"><div class="n">02</div><h3>JM 可以成为会员</h3><p>§5：JM 或其集团公司买下（或留下）未售出的房子时，必须被接纳为会员。卖不掉的房子会由 JM 持有并投票。</p></div>
+    <div class="key"><div class="n">03</div><h3>月费由理事会定，按月预付</h3><p>§7：每月开始前的最后一个工作日之前付下个月的月费。暖气、水、电、电视宽带等可以按用量、面积或每户收（这就是强制 Telia 230 kr/月和热水按量收费的依据）。</p></div>
+    <div class="key warn"><div class="n">04</div><h3>维修基金下限只有 30 kr/m²</h3><p>§8：每年至少按 30 kr/m²（住宅 + 商铺面积）拨入维修基金。这是下限，偏低；以实际预算为准。</p></div>
+    <div class="key"><div class="n">05</div><h3>屋内大部分东西归你修</h3><p>§31：墙地面、<b>卫生间防水层</b>、厨卫设备和电器、电热毛巾架、配电箱以内的电线都由住户负责；阳台只管清洁和扫雪，结构归协会。</p></div>
+  </div>
+
+  <div class="sec-h"><span class="no">01</span><h2>对这套房意味着什么</h2><p>结合比较页里 Morkullagatan 6 的待核实问题。</p></div>
+  <div class="resp" style="margin-top:14px">
+    <div>
+      <h3><span class="dot"></span>回答了的问题</h3>
+      <ul>
+        <li><b>JM 指定理事会到什么时候？</b> 到最终融资完成后的第一次年会（§9）。年会必须在每年 6 月底前开（§15），所以如果长期贷款在 2027 年交房后放款，最早可能在 2028 年春的年会换成住户选出的理事会——具体时间取决于融资何时完成，要问。</li>
+        <li><b>Telia 套餐为什么强制？</b> §7 允许理事会把电视、宽带、电话按每户统一收费。</li>
+        <li><b>买进时要付给协会的费用</b>：转让费最多 2.5% prisbasbelopp，由买方付；抵押登记费最多 1%，由抵押人付（§7，金额见下表）。</li>
+      </ul>
+    </div>
+    <div>
+      <h3><span class="dot"></span>章程没回答、仍要问的</h3>
+      <ul>
+        <li><b>什么时候转成 äkta förening？</b> 章程里没有提到。这是税务身份，取决于协会收入构成，不是章程决定的。</li>
+        <li><b>维修计划</b>：章程只要求理事会每年检查一次房屋（§13），没有要求制定维修计划。</li>
+        <li><b>JM 持有的未售房</b>：章程只说 JM 可以入会；有没有回购或兜底承诺（köpåtagande）要看 JM 和协会的协议。</li>
+        <li><b>露台和花园</b>：这套是阳台，不涉及；如果改看底层带花园的户型，§31 规定花园的维护和扫雪全归住户。</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="sec-h"><span class="no">02</span><h2>收费上限</h2><p>章程按 prisbasbelopp（社保基数）设上限；按 2026 年 59,200 kr 换算，实际金额由理事会定，可能更低。</p></div>
+  <table class="fees">
+    <thead><tr><th style="width:240px">费用</th><th>谁付、什么时候</th><th style="width:120px">上限</th><th style="width:140px">约合（2026）</th></tr></thead>
+    <tbody>
+      <tr><td>月费<i>Årsavgift</i></td><td>每月预付，下个月开始前的最后一个工作日前付清；逾期超过一周，协会有权终止使用权（§35，须先催告）。</td><td class="v">理事会定</td><td class="v">6,686 kr/月</td></tr>
+      <tr><td>转让费<i>Överlåtelseavgift</i></td><td>买方，办理过户时</td><td class="v">2.5% PBB</td><td class="v">≤ 1,480 kr</td></tr>
+      <tr><td>抵押登记费<i>Pantsättningsavgift</i></td><td>抵押人（贷款买房的你），银行登记抵押时</td><td class="v">1% PBB</td><td class="v">≤ 592 kr</td></tr>
+      <tr><td>转租费<i>Avgift för andrahandsupplåtelse</i></td><td>转租时每年；转租要理事会同意（§29），不同意可以申请租赁委员会</td><td class="v">10% PBB / 年</td><td class="v">≤ 5,920 kr/年</td></tr>
+      <tr><td>入会费<i>Upplåtelseavgift</i></td><td>首次分配住房时，一般已包含在 JM 的售价里</td><td class="v">理事会定</td><td class="v">—</td></tr>
+    </tbody>
+  </table>
+
+  <div class="sec-h"><span class="no">03</span><h2>谁修什么</h2><p>§31 的分工。住户的部分要自己出钱修或者靠家庭保险；买 hemförsäkring 时要加 bostadsrättstillägg。</p></div>
+  <div class="resp">
+    <div>
+      <h3><span class="dot"></span>住户负责（Bostadsrättshavaren）</h3>
+      <ul>
+        <li>墙、地、天花的表面及底层处理；<b>防水层（tätskikt）</b></li>
+        <li>窗户的玻璃、窗框、五金、密封条和内侧油漆；正门的锁、把手、门铃和内侧</li>
+        <li>室内门、非承重墙、门槛和线条</li>
+        <li>厨房和卫生间的柜子、所有电器（冰箱、冰柜、灶、洗碗机、洗衣机、烘干机）、洁具和淋浴屏</li>
+        <li>只服务本户、能从屋内够到的水管和下水管；龙头、阀门、地漏的清理</li>
+        <li>电地暖、<b>电热毛巾架</b>、电暖气；水暖片只负责刷漆</li>
+        <li>配电箱和屋内的电线、开关、插座、灯具；烟雾报警器</li>
+        <li>通风口清洁和滤网；抽油烟机的灯、开关和滤网</li>
+        <li>阳台的清洁、扫雪和排水通畅；室外储藏室被人为损坏时</li>
+      </ul>
+    </div>
+    <div>
+      <h3><span class="dot"></span>协会负责（Föreningen）</h3>
+      <ul>
+        <li>承重结构、外墙、屋顶</li>
+        <li>服务多户的水、下水、暖气、电线和通风管道</li>
+        <li>阳台的混凝土板和固定件（日常清洁除外）</li>
+        <li>外窗和外门外侧的油漆；计划性更换外窗</li>
+        <li>按户计量用的电表、热水表等计量设备</li>
+        <li>室外储藏室的计划性日常维护</li>
+        <li>火灾、水管损坏的维修——除非是住户、家人、客人或住户请的工人疏忽造成的</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="sec-h"><span class="no">04</span><h2>逐条概要</h2><p>高亮的是和普通协会不同、或者买家要特别留意的条款。OCR 识别，引用请以原件为准。</p></div>
+  <div class="sects" id="sects"></div>
+
+  <footer><a href="index.html">← 回到首页</a><br>来源：docs/Morkullagatan 6-Statutes.pdf（Stadgar för Bostadsrättsföreningen Kattfoten i Järvastaden，Bolagsverket 2025-10-15 登记，扫描件，OCR 识别）。prisbasbelopp 2026 年按 59,200 kr 换算。本页是概要，法律效力以原件和 bostadsrättslagen 为准。</footer>
+</main>
+
+<script>
+// [条款, 中文标题, 瑞典语标题, 概要, 是否高亮]
+const S = [
+  ['§1–4', '名称、目的、所在地、财年', 'Firma, ändamål, säte, räkenskapsår', '正式名称 Bostadsrättsföreningen Kattfoten i Järvastaden，在 Solna。可出租商铺、车库和车位；住房可以连带储藏室、阳台、屋顶露台和相邻的地块一起分配。财年为日历年。'],
+  ['§5–6', '会员资格', 'Medlemskap', '理事会一般在一个月内决定是否接纳。<b>JM 或其集团公司买入住房时必须被接纳为会员。</b>不再持有住房的人自动退会。', 1],
+  ['§7', '费用', 'Avgifter', '入住价（insats）和月费由理事会定，改入住价要年会决定。月费每月预付。暖气、冷热水、垃圾、家庭用电、电视宽带电话可以按用量、面积或每户收；计量的管理费和房产费可以每户平摊。转让费、抵押费、转租费的上限见上表。', 1],
+  ['§8', '维修拨备和盈亏', 'Avsättningar', '每年至少按 30 kr/m²（住宅、附属和商铺面积）拨入维修基金。盈亏结转下一年。', 1],
+  ['§9', '理事会', 'Styrelse', '3–5 名成员，0–4 名候补，年会选举，任期一年。<b>最终融资完成后的第一次年会之前</b>：3 人理事会中 2 名成员和 1 名候补、4–5 人理事会中 3 名成员和 1 名候补由 JM 指定，可以不是会员。', 1],
+  ['§10–12', '决策和签字', 'Beslutsförhet, firmateckning', '过半数出席才能开会；只有最低人数出席时须一致同意。两名成员共同签字代表协会。卖掉协会的房产要年会授权，但理事会可以自行抵押借款。'],
+  ['§13', '理事会职责', 'Styrelsens åligganden', '年报、预算、定月费；每年至少检查一次房屋并在年报里报告；持续评估协会财务。'],
+  ['§14', '审计', 'Revisor', '年会选 1–2 名审计师（或审计事务所），年会前三周交审计报告。'],
+  ['§15–19', '年会', 'Föreningsstämma', '每年 6 月底前开年会；审计师或 1/10 会员可要求开临时会。提前 2–6 周通知（张贴、信件或电邮）。会员可提议案。'],
+  ['§20', '投票', 'Röstning', '一户一票（共有人合计一票）。代理人须是会员、配偶、同居伴侣或近亲，一人最多代理一票。<b>最终融资后的第一次年会之前，修改章程须经 JM 同意。</b>', 1],
+  ['§21–24', '转让和入会', 'Överlåtelse, medlemskap', '买卖合同须书面签署并写明住房和价格，副本交理事会。新业主须被接纳为会员才能使用；符合条件的人不得被拒。法人买家可以被拒。遗产可持有三年。'],
+  ['§25–28', '使用规则', 'Användning', '只能按用途使用；不得打扰邻居。<b>改动承重结构、水管、暖气、通风、烟道或其他重大改动须理事会同意。</b>阳台上不得钻孔固定；遮阳篷、阳台玻璃、外墙灯、卫星天线须批准，拆装自费。', 1],
+  ['§29–30', '转租', 'Andrahandsupplåtelse', '转租须理事会同意；不同意时可以向租赁委员会（hyresnämnden）申请，许可有期限。'],
+  ['§31', '维修责任', 'Underhållsansvar', '屋内绝大部分由住户自费维护，包括防水层、厨卫设备和电器、电线（见上方分工表）。花园和露台（如有）的维护、清扫、扫雪全归住户；阳台只管清洁和扫雪。', 1],
+  ['§32–33', '协会代修和进入', 'Avhjälpa brist, tillträde', '住户不修且危及他人时，协会可代修并向住户收费。协会人员在需要时有权进入住房。'],
+  ['§34', '放弃住房', 'Avsägelse', '分配两年后可书面放弃住房，三个月后无偿归协会——一般不会这样做，卖掉更划算。'],
+  ['§35–36', '失去使用权', 'Förverkande', '月费逾期超过一周、未经同意转租、扰邻、拒绝进入、未经许可改动等，协会可以终止使用权并强制出售。多数情况须先催告，改正后不能被终止。', 1],
+  ['§37–38', '解散和其他', 'Övrigt', '解散时剩余资产按入住价和入会费的比例分给住户。章程未规定的按 bostadsrättslagen 处理。'],
+];
+document.getElementById('sects').innerHTML = S.map(([p, zh, sv, t, hl]) =>
+  `<div class="sect${hl ? ' hl' : ''}"><h4><span class="p">${p}</span>${zh}<span class="sv">${sv}</span></h4><p>${t}</p></div>`).join('');
+</script>
+</body>
+</html>

@@ -327,7 +327,7 @@ footer{margin-top:80px;padding-top:16px;border-top:1px solid var(--ink);font:12p
           <p class="rk-c">但协会负债 16,790 kr/m²、利率敏感度 20.5%，都是四套里最高；协会现金只有约 105 万，维修基金几乎为零；商铺租约 2027–29 年陆续到期。起拍 799.5 万、浏览量 1,985，700 万要比起拍低 12.5%，现实中很难。只在确实需要多出来的面积时考虑。</p></article>
         <article class="rk rk-4"><div class="rk-k">不推荐</div><h3><span class="l" data-letter="morkullagatan-6">C</span>Morkullagatan 6</h3>
           <p>起拍价和 Våtmarksvägen、Dammtorps 一样，面积最小（110 m²），本户分摊约 170 万协会贷款，比 Dammtorps 多约 77 万；不考虑 700 万假设时，实际单价 74,542 kr/m² 只低于 Fridensborgsvägen。月费是成本计算书的预算，竣工时利率高于假设的话会上调。</p>
-          <p class="rk-c">新楼的不确定性都在：目前是 oäkta 协会、理事会由 JM 指定、没有运营历史、年报说没有维修计划、2027 年 3 月才交房、卖方是谁还不清楚。</p></article>
+          <p class="rk-c">新楼的不确定性都在：目前是 oäkta 协会、理事会由 JM 指定、没有运营历史、年报说没有维修计划、2027 年 3 月才交房；卖方是转让预售合同的个人，转让要 JM 同意。14.7 万的 JM 选配已含在价格里，这一点对它有利。</p></article>
       </div>
       <div class="tbl-wrap"><table class="rec-t">
         <thead><tr><th></th><th><span class="l" data-letter="dammtorps-alle-4">D</span>Dammtorps allé</th><th><span class="l" data-letter="vatmarksvagen-33">A</span>Våtmarksvägen</th><th><span class="l" data-letter="fridensborgsvagen-111">B</span>Fridensborgsvägen（700 万）</th><th><span class="l" data-letter="morkullagatan-6">C</span>Morkullagatan</th></tr></thead>
@@ -401,7 +401,7 @@ document.getElementById('homeCards').innerHTML = H.map((h,i) => `
         ${h.brfAge <= 5 ? `<span class="chip warn">新协会</span>` : ''}
         ${h.energyClass == null ? `<span class="chip warn">能源等级待补充</span>` : `<span class="chip">能源 ${h.energyClass}</span>`}
       </div>
-      <div class="links">${h.url ? `<a href="${h.url}" target="_blank" rel="noopener">Hemnet ↗</a>` : ''}<a href="${encodeURI(h.source)}" target="_blank">PDF 存档 ↗</a>${h.extraPage ? `<a href="${h.extraPage.href}">${h.extraPage.label} →</a>` : ''}</div>
+      <div class="links">${h.url ? `<a href="${h.url}" target="_blank" rel="noopener">Hemnet ↗</a>` : ''}<a href="${encodeURI(h.source)}" target="_blank">PDF 存档 ↗</a>${(h.extraPages || []).map(p => `<a href="${p.href}">${p.label} →</a>`).join('')}</div>
     </div>
   </article>`).join('');
 
