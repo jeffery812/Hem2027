@@ -13,7 +13,7 @@ H.forEach(h => {
   h.effPpsqm = h.effPrice / h.size;
   h.feeSqmYear = h.fee * 12 / h.size;
   h.opMonth = h.opCostYear != null ? h.opCostYear / 12 : null;
-  h.priceKind = h.status === 'sold' ? '成交' : '起拍';
+  h.priceKind = h.status === 'sold' ? '成交' : h.priceGuess ? '推测' : '起拍';
   h.vsArea = (h.ppsqm / REF.avgPricePerSqm - 1) * 100;
   h.brfAge = 2026 - h.brf.registered;
 });

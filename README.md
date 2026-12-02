@@ -16,6 +16,7 @@
 | B | Fridensborgsvägen 111, 5 tr, Järvastaden | 130 m² · 5 室 · 5/6 楼 | 7,995,000 kr | BRF Strandviolen |
 | C | Morkullagatan 6, Järvastaden（JM 新建，在建协会） | 110 m² · 5 室 · 5/6 楼 | 6,495,000 kr | Brf Kattfoten（2025 年报，建设期） |
 | D | Dammtorps allé 4, Järvastaden | 116 m² · 5 室 · 推测底层 | 6,495,000 kr | Brf Torghusen 1（2025 年报） |
+| E | Fridensborgsvägen 131, 5 tr, Järvastaden（Länsförsäkringar Försprång，未上 Hemnet） | 106 m² · 5 室 · 5/5 楼 | 未公布（页面用占位价 5,860,000 = 区域均价 × 面积） | Brf Blåbärsskogen（2025 年报） |
 
 已排除：Lekparksgatan 13（99 m²，起拍 829 万，单价太高）。原始资料仍在 `docs/`。
 
@@ -31,7 +32,7 @@
 6. **月供计算**：默认按 Hemnet 起拍价计算，每套房可以输入自己的成交价，也可以用滑块统一加价；首付款是一个固定金额，所有房源共用，因此贷款比例随房价不同。房贷利率、协会利率上涨幅度也可以调整。首付不足房价 10% 时会显示警告。设置保存在本机浏览器（localStorage）里。按现行规则计算：最低首付 10%；贷款占房价 70% 以上每年摊还 2%，50–70% 摊还 1%；利息按 30% 抵税。
 7. **优缺点 · 待核实**：每套房的优点、缺点和看房前要问的问题。
 8. **分析**：每套房一栏的文字分析（`data/homes.js` 的 `analysis` 字段）。
-9. **推荐**：在售房源里最推荐、不推荐哪套及理由（手写，目前假设 Fridensborgsvägen 谈到 700 万；2026-12-02 加入 Dammtorps allé 4 后改为最推荐它）。
+9. **推荐**：在售房源里最推荐、不推荐哪套及理由（手写，目前假设 Fridensborgsvägen 谈到 700 万；2026-12-02 加入 Dammtorps allé 4 后改为最推荐它；Fridensborgsvägen 131 价格未公布，单列「待定」，给出划算的价格线）。
 
 **私人房源**：自己的房子不公开。它的明文只在本机的 `private/`（不进 git），仓库里只有用密码加密的 `data/private.enc.js`。页面默认不显示；点页脚右下角的「·」输入密码后显示（这台设备会记住，点「隐藏私人房源」清除）。私人房源标 `own: true`，显示时也不参与任何比较。修改私人房源后运行 `node tools/encrypt-private.mjs` 重新加密（macOS 对话框输入密码）。
 
@@ -73,4 +74,5 @@ docs/             原始资料：Hemnet 房源页 PDF、协会年报 PDF
 - 月供计算只是估算，以银行的贷款承诺为准。
 - 能源等级在售四套都还没有数据，需要向经纪人要能源申报（energideklaration）。
 - Morkullagatan 6 的协会（Kattfoten）还在建设期：计划长期贷款 9,780 万 ÷ 6,311 m² ≈ 15,497 kr/m²，利率敏感度推算约 20%。房源数据来自 Erik Olsson 经纪页面（Hemnet 页面只有摘要，没有浏览量）。
+- Fridensborgsvägen 131 没有挂牌价：`priceGuess: true` 的房源用占位价，价格相关的行显示为灰色斜体，不参与绿点和结论区比较；拿到报价后改 `price` 并删掉 `priceGuess`、`priceNote`。能源等级 C 是从广告页的小图标读的。
 - Dammtorps allé 4 的 Hemnet PDF 只有摘要页：楼层、运营费、阳台、储藏室、看房时间都没有，「底层」是按封面照片和广告措辞推测的。Torghusen 1 年报扫描件的文字层缺 2025 年那一栏，数字按页面图像读取，并和合计核对过（贷款 4 笔合计 2,176 万 ÷ 2,706 m² = 8,041 kr/m²）。
