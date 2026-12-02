@@ -165,13 +165,14 @@ a.gl:hover{border-color:var(--clay);color:var(--clay);background:var(--card)}
 .pc-free{display:grid;grid-template-columns:repeat(var(--n), minmax(220px, 1fr));gap:0;margin:0 -10px}
 
 /* 09 推荐：手写的结论，不和上面的列对齐 */
-.rec-ranks{display:grid;grid-template-columns:repeat(3,1fr);gap:0;border-top:2px solid var(--ink)}
+.rec-ranks{display:grid;grid-template-columns:repeat(4,1fr);gap:0;border-top:2px solid var(--ink)}
 .rk{padding:20px 22px 22px;border-right:1px solid var(--rule)}
 .rk:last-child{border-right:0}
 .rk-k{display:inline-block;font:500 11px var(--mono);letter-spacing:.16em;padding:3px 8px;margin-bottom:12px}
 .rk-1 .rk-k{background:var(--pine);color:var(--paper)}
 .rk-2 .rk-k{background:var(--paper-2);color:var(--ink-2)}
-.rk-3 .rk-k{background:var(--clay);color:var(--paper)}
+.rk-3 .rk-k{background:var(--paper-2);color:var(--ink-2)}
+.rk-4 .rk-k{background:var(--clay);color:var(--paper)}
 .rk h3{font:500 22px/1.25 var(--serif);margin:0 0 10px}
 .rk h3 .l{font:500 13px var(--mono);color:var(--clay);margin-right:8px}
 .rk p{margin:0 0 10px;font-size:14.5px;line-height:1.75}
@@ -247,8 +248,8 @@ footer{margin-top:80px;padding-top:16px;border-top:1px solid var(--ink);font:12p
     <div class="verdict">
       <div class="lead">
         <span class="tag">当前判断</span>
-        <h3>在售的三套里，<b>Våtmarksvägen 33</b> 仍然占优；<br>新加入的 Morkullagatan 6 起拍价相同，是新楼，但协会负债高得多。</h3>
-        <p>在售三套都在 Järvastaden 一带，协会都拥有土地，审计都无保留。加上协会债务分摊后的实际单价：Våtmarksvägen 68,308、Morkullagatan 74,542、Fridensborgsvägen 78,290 kr/m²。如果 Fridensborgsvägen 能谈到 700 万，推荐顺序见第 09 节。</p><p style="margin-top:8px">Morkullagatan 6 和 Våtmarksvägen 33 起拍价都是 649.5 万，面积也差不多（110 和 111.5 m²）。但它的协会（Kattfoten）计划负债约 15,497 kr/m²，本户比 Våtmarksvägen 多分摊约 58 万，利率敏感度推算约 20%；协会还在建设期，没有运营数据，目前是 oäkta förening，2027 年 3 月才交房。协会方面：Liljekonvaljen 负债最低（利率敏感度 11.5%），最稳健；Strandviolen（20.5%）和 Kattfoten（约 20%）利率敏感度高。</p><p style="margin-top:10px;font-size:13px;color:var(--clay)">已排除：Lekparksgatan 13（JM 新建顶层，99 m²，起拍 829 万）。面积只有 99 m²，单价约 83,700 kr/m²，含协会债务后约 99,700 kr/m²，太贵，已从比较中删除。</p>
+        <h3>新加入的 <b>Dammtorps allé 4</b> 数据上最好：<br>含协会债务的实际单价最低，协会负债和利率敏感度也最低。</h3>
+        <p>在售四套都在 Järvastaden 一带，协会都拥有土地，审计都无保留。加上协会债务分摊后的实际单价：Dammtorps allé 64,032、Våtmarksvägen 68,308、Morkullagatan 74,542、Fridensborgsvägen 78,290 kr/m²。推荐顺序见第 09 节（假设 Fridensborgsvägen 能谈到 700 万）。</p><p style="margin-top:8px">Dammtorps allé 4 和 Våtmarksvägen 33 起拍价都是 649.5 万，Dammtorps 多 4.5 m²，本户分摊的协会贷款少约 19 万。它的协会（Torghusen 1）负债 8,041 kr/m²，利率敏感度 9.38%，低息贷款已全部换成市场利率。要注意：推测是底层；协会只有 33 户，每 m² 储蓄 125 kr 偏低；2022 年这套以 680 万成交过，卖方期望可能偏高。Morkullagatan 6 的协会（Kattfoten）还在建设期，计划负债约 15,497 kr/m²；Strandviolen（20.5%）和 Kattfoten（约 20%）利率敏感度高。</p><p style="margin-top:10px;font-size:13px;color:var(--clay)">更正（2026-12-02）：之前这里和第 09 节写的是「Våtmarksvägen 33 占优、最推荐」。加入 Dammtorps allé 4 后，它在实际单价、协会负债、利率敏感度三项上都比 Våtmarksvägen 好，排名改了；Våtmarksvägen 降为第二。</p><p style="margin-top:10px;font-size:13px;color:var(--clay)">已排除：Lekparksgatan 13（JM 新建顶层，99 m²，起拍 829 万）。面积只有 99 m²，单价约 83,700 kr/m²，含协会债务后约 99,700 kr/m²，太贵，已从比较中删除。</p>
         <p style="margin-top:10px;font-size:13px;color:var(--clay)">更正：之前这里写过「按一套已成交房子的实际单价倒推，Våtmarksvägen 约 680 万、Fridensborgsvägen 约 706 万」。只用一笔成交做基准不可靠，这个说法已撤回；估价改看第 03 节「估价（区域均价 × 面积）」和「考虑协会负债后」两行。</p>
       </div>
       <div class="facts" id="facts"></div>
@@ -256,7 +257,7 @@ footer{margin-top:80px;padding-top:16px;border-top:1px solid var(--ink);font:12p
   </section>
 
   <section id="homes">
-    <div class="sec-h"><span class="no">02</span><h2>房源</h2><p>数据来自 Hemnet 页面 PDF（2026-11-28 下载；Morkullagatan 6 来自 Erik Olsson 经纪页面，2026-11-30 下载）。新增房源请编辑 <span class="mono">data/homes.js</span>。</p></div>
+    <div class="sec-h"><span class="no">02</span><h2>房源</h2><p>数据来自 Hemnet 页面 PDF（2026-11-28 下载；Morkullagatan 6 来自 Erik Olsson 经纪页面，2026-11-30 下载；Dammtorps allé 4 是 2026-12-02 存的 Hemnet 摘要页，楼层、运营费等详细信息还没有）。新增房源请编辑 <span class="mono">data/homes.js</span>。</p></div>
     <div class="homes aligned" id="homeCards" data-lab="每一列对应下面各表里的同一套房。房源多、屏幕放不下时，整页可以横向滚动。"></div>
   </section>
 
@@ -271,10 +272,10 @@ footer{margin-top:80px;padding-top:16px;border-top:1px solid var(--ink);font:12p
   </section>
 
   <section id="brf">
-    <div class="sec-h"><span class="no">05</span><h2>协会年报</h2><p>数据来自各协会的年报（docs/ 下的年报 PDF），表头标了年份。Hemnet 英文页把 Strandviolen 机翻成了「Beachviolet」；Erik Olsson 英文页把 Kattfoten 机翻成了「Cat's Foot」。Kattfoten 还在建设期，2025 年报没有运营数据，表里很多项是「待补充」。</p></div>
+    <div class="sec-h"><span class="no">05</span><h2>协会年报</h2><p>数据来自各协会的年报（docs/ 下的年报 PDF），表头标了年份。Hemnet 英文页把 Strandviolen 机翻成了「Beachviolet」；Erik Olsson 英文页把 Kattfoten 机翻成了「Cat's Foot」。Kattfoten 还在建设期，2025 年报没有运营数据，表里很多项是「待补充」。Torghusen 1 的年报扫描件文字层缺了 2025 年那一栏，数字是按页面图像读的。</p></div>
     <div class="tbl-wrap"><table id="brfTbl"></table></div>
     <h3 class="sub-h">贷款到期时间表</h3>
-    <p class="sub-p">方块大小按金额，颜色按利率。利率越低（越红），到期重新定息时的冲击越大。虚线是今天（2026-11-30）；虚线左边的贷款已经重新定息，新利率要问协会。</p>
+    <p class="sub-p">方块大小按金额，颜色按利率。利率越低（越红），到期重新定息时的冲击越大。虚线是今天（2026-12-02）；虚线左边的贷款已经重新定息，新利率要问协会。</p>
     <div id="loanTl"></div>
     <div class="findings aligned" id="findings" data-lab="每个协会一列，和上面的表格对齐。"></div>
   </section>
@@ -312,29 +313,33 @@ footer{margin-top:80px;padding-top:16px;border-top:1px solid var(--ink);font:12p
   </section>
 
   <section id="rec">
-    <div class="sec-h"><span class="no">09</span><h2>推荐</h2><p>在售的三套之间选，假设 Fridensborgsvägen 能谈到 700 万。手写于 2026-12-01，数据变了要重写。</p></div>
+    <div class="sec-h"><span class="no">09</span><h2>推荐</h2><p>在售的四套之间选，假设 Fridensborgsvägen 能谈到 700 万。手写于 2026-12-02（加入 Dammtorps allé 4 后重写），数据变了要重写。</p></div>
     <div class="rec">
       <div class="rec-ranks">
-        <article class="rk rk-1"><div class="rk-k">最推荐</div><h3><span class="l" data-letter="vatmarksvagen-33">A</span>Våtmarksvägen 33</h3>
-          <p>含协会债务的实际单价 68,308 kr/m²，三套里最低。协会最稳：负债 10,057 kr/m² 并逐年下降，利率敏感度 11.5%，约是 Fridensborgsvägen 的一半；现金加短期投资约 715 万，维修基金 315 万；低息贷款到期的冲击已经通过 2025、2026 年两次调月费消化。</p>
-          <p class="rk-c">要注意：楼龄 12 年，以后维修会多；房产费免征约 2030 年结束；3 楼视野一般；运营费可能比经纪人写的高（按年报估约 9,000 kr/年）。</p></article>
-        <article class="rk rk-2"><div class="rk-k">第二 · 有条件</div><h3><span class="l" data-letter="fridensborgsvagen-111">B</span>Fridensborgsvägen 111</h3>
-          <p>700 万时，实际单价 70,636 kr/m²，只比 Våtmarksvägen 高约 3%；多 18.5 m²，2024 年新楼，已是 äkta 协会并开始运营，房产费免征到 2039 年。</p>
-          <p class="rk-c">但比 Våtmarksvägen 实际多花约 157 万换 18.5 m²，相当于每 m² 约 8.5 万（区域均价 5.5 万）。协会负债 16,790 kr/m²、利率敏感度 20.5%，都是三套里最高；协会现金只有约 105 万，维修基金几乎为零；商铺租约 2027–29 年陆续到期。起拍 799.5 万、浏览量 1,985，700 万要比起拍低 12.5%，现实中很难。适合确实需要多出来的面积、也能承受利率上涨时月费明显上调的情况。</p></article>
-        <article class="rk rk-3"><div class="rk-k">不推荐</div><h3><span class="l" data-letter="morkullagatan-6">D</span>Morkullagatan 6</h3>
-          <p>起拍价和 Våtmarksvägen 一样、面积差不多，但本户多分摊约 58 万协会贷款，实际单价 74,542 kr/m²，三套里最高。现在月费和 Våtmarksvägen 差不多，是成本计算书的预算；协会负债更高，竣工时利率高于假设的话月费会上调。</p>
-          <p class="rk-c">新楼的不确定性都在：目前是 oäkta 协会、理事会由 JM 指定、没有运营历史、年报说没有维修计划、2027 年 3 月才交房、卖方是谁还不清楚。它的好处（新楼、5 楼）Fridensborgsvägen 基本也有，而且那边的协会已经在运营。</p></article>
+        <article class="rk rk-1"><div class="rk-k">最推荐 · 先看房</div><h3><span class="l" data-letter="dammtorps-alle-4">D</span>Dammtorps allé 4</h3>
+          <p>含协会债务的实际单价 64,032 kr/m²，四套里最低，比 Våtmarksvägen 低约 6%：起拍价相同，面积多 4.5 m²，分摊的协会贷款少约 19 万。协会负债 8,041 kr/m²、利率敏感度 9.38%，都是四个协会里最低；超低息贷款已经全部换成市场利率，2027 年还有一笔 4.17% 的到期，利息有下降空间。</p>
+          <p class="rk-c">前提：看房确认能接受底层（隐私、安全、采光）。协会只有 33 户，每 m² 储蓄 125 kr、现金约 121 万，缓冲比 Våtmarksvägen 薄；房产费免征约 2027 年结束。2022 年这套以 680 万成交过，浏览量 964，成交价可能明显高于起拍价——出价到约 700 万时，含债务的实际单价就和 Våtmarksvägen 按起拍价算的一样了。</p></article>
+        <article class="rk rk-2"><div class="rk-k">第二 · 稳妥</div><h3><span class="l" data-letter="vatmarksvagen-33">A</span>Våtmarksvägen 33</h3>
+          <p>实际单价 68,308 kr/m²，四套里第二低。协会最大、缓冲最厚：145 户，负债 10,057 kr/m² 并逐年下降，利率敏感度 11.5%；现金加短期投资约 715 万，维修基金 315 万；低息贷款到期的冲击已通过 2025、2026 年两次调月费消化。</p>
+          <p class="rk-c">要注意：楼龄 12 年，以后维修会多；房产费免征约 2030 年结束；3 楼视野一般；运营费可能比经纪人写的高（按年报估约 9,000 kr/年）。浏览量 429，竞价可能比 Dammtorps 温和。如果 Dammtorps 的底层不合适或价格竞得太高，选这套。</p></article>
+        <article class="rk rk-3"><div class="rk-k">第三 · 有条件</div><h3><span class="l" data-letter="fridensborgsvagen-111">B</span>Fridensborgsvägen 111</h3>
+          <p>700 万时，实际单价 70,636 kr/m²；多 14–20 m²，2024 年新楼，已是 äkta 协会并开始运营，房产费免征到 2039 年。</p>
+          <p class="rk-c">但协会负债 16,790 kr/m²、利率敏感度 20.5%，都是四套里最高；协会现金只有约 105 万，维修基金几乎为零；商铺租约 2027–29 年陆续到期。起拍 799.5 万、浏览量 1,985，700 万要比起拍低 12.5%，现实中很难。只在确实需要多出来的面积时考虑。</p></article>
+        <article class="rk rk-4"><div class="rk-k">不推荐</div><h3><span class="l" data-letter="morkullagatan-6">C</span>Morkullagatan 6</h3>
+          <p>起拍价和 Våtmarksvägen、Dammtorps 一样，面积最小（110 m²），本户分摊约 170 万协会贷款，比 Dammtorps 多约 77 万；不考虑 700 万假设时，实际单价 74,542 kr/m² 只低于 Fridensborgsvägen。月费是成本计算书的预算，竣工时利率高于假设的话会上调。</p>
+          <p class="rk-c">新楼的不确定性都在：目前是 oäkta 协会、理事会由 JM 指定、没有运营历史、年报说没有维修计划、2027 年 3 月才交房、卖方是谁还不清楚。</p></article>
       </div>
       <div class="tbl-wrap"><table class="rec-t">
-        <thead><tr><th></th><th><span class="l" data-letter="vatmarksvagen-33">A</span>Våtmarksvägen</th><th><span class="l" data-letter="fridensborgsvagen-111">B</span>Fridensborgsvägen（700 万）</th><th><span class="l" data-letter="morkullagatan-6">D</span>Morkullagatan</th></tr></thead>
+        <thead><tr><th></th><th><span class="l" data-letter="dammtorps-alle-4">D</span>Dammtorps allé</th><th><span class="l" data-letter="vatmarksvagen-33">A</span>Våtmarksvägen</th><th><span class="l" data-letter="fridensborgsvagen-111">B</span>Fridensborgsvägen（700 万）</th><th><span class="l" data-letter="morkullagatan-6">C</span>Morkullagatan</th></tr></thead>
         <tbody>
-          <tr><th>价格 / 面积</th><td>649.5 万 / 111.5 m²</td><td>700 万 / 130 m²</td><td>649.5 万 / 110 m²</td></tr>
-          <tr><th>本户分摊的协会贷款</th><td>112 万</td><td>218 万</td><td>170 万</td></tr>
-          <tr><th>实际价格（含债务）</th><td class="win">762 万</td><td>918 万</td><td>820 万</td></tr>
-          <tr><th>实际单价（含债务）</th><td class="win">68,308 kr/m²</td><td>70,636 kr/m²</td><td>74,542 kr/m²</td></tr>
-          <tr><th>协会利率敏感度</th><td class="win">11.5%</td><td>20.5%</td><td>约 20%（推算）</td></tr>
-          <tr><th>协会利率 +2%，本户每月多付</th><td class="win">+1,870 kr</td><td>+3,640 kr</td><td>+2,840 kr</td></tr>
-          <tr><th>每月利息（抵税后）+ 月费<small>首付 100 万、房贷利率 3%，不含摊还和运营费；D 含强制 Telia 230 kr</small></th><td>16,560 kr</td><td>18,200 kr</td><td class="win">16,530 kr</td></tr>
+          <tr><th>价格 / 面积</th><td>649.5 万 / 116 m²</td><td>649.5 万 / 111.5 m²</td><td>700 万 / 130 m²</td><td>649.5 万 / 110 m²</td></tr>
+          <tr><th>本户分摊的协会贷款</th><td class="win">93 万</td><td>112 万</td><td>218 万</td><td>170 万</td></tr>
+          <tr><th>实际价格（含债务）</th><td class="win">743 万</td><td>762 万</td><td>918 万</td><td>820 万</td></tr>
+          <tr><th>实际单价（含债务）</th><td class="win">64,032 kr/m²</td><td>68,308 kr/m²</td><td>70,636 kr/m²</td><td>74,542 kr/m²</td></tr>
+          <tr><th>协会利率敏感度</th><td class="win">9.4%</td><td>11.5%</td><td>20.5%</td><td>约 20%（推算）</td></tr>
+          <tr><th>协会利率 +2%，本户每月多付</th><td class="win">+1,550 kr</td><td>+1,870 kr</td><td>+3,640 kr</td><td>+2,840 kr</td></tr>
+          <tr><th>协会规模 / 每 m² 储蓄</th><td>33 户 / 125 kr</td><td class="win">145 户 / 188 kr</td><td>72 户 / 242 kr</td><td>78 户 / 无数据</td></tr>
+          <tr><th>每月利息（抵税后）+ 月费<small>首付 100 万、房贷利率 3%，不含摊还和运营费；Morkullagatan 含强制 Telia 230 kr</small></th><td>16,930 kr</td><td>16,560 kr</td><td>18,200 kr</td><td class="win">16,530 kr</td></tr>
         </tbody>
       </table></div>
       <p class="rec-n">Fridensborgsvägen 的 700 万是假设；可以在第 06 节月供计算里把它的价格改成 7,000,000 核对上面的月供。</p>
@@ -361,7 +366,7 @@ const GL = {};
 (window.GLOSSARY || []).forEach(g => g.items.forEach(t => (t.labels || []).forEach(l => GL[l] = t)));
 const gl = label => GL[label] ? `<a class="gl" href="glossary.html#${GL[label].id}" title="${GL[label].term}：${GL[label].short}">?</a>` : '';
 document.getElementById('meta').innerHTML =
-  `${H.length} 套房源 · Järvastaden（Solna / Sundbyberg）<br>更新 2026-11-30<br>区域均价 ${nf(REF.avgPricePerSqm)} kr/m²（${REF.name}）`;
+  `${H.length} 套房源 · Järvastaden（Solna / Sundbyberg）<br>更新 2026-12-02<br>区域均价 ${nf(REF.avgPricePerSqm)} kr/m²（${REF.name}）`;
 
 // 结论区关键数字：对所有房源取最优
 // 自己的房子（own: true）不参与比较
@@ -388,7 +393,7 @@ document.getElementById('homeCards').innerHTML = H.map((h,i) => `
       <h3>${h.address}</h3><div class="where">${h.area} · ${h.brf.name}</div>
       <div class="chips">
         <span class="chip">${h.rooms} 室</span><span class="chip">${nf(h.size,1)} m²</span>
-        <span class="chip">${h.floor}${h.floors ? '/' + h.floors : ''} 楼${h.elevator?' · 电梯':''}</span>
+        <span class="chip">${h.floor == null ? (h.floorNote || '楼层待补充') : `${h.floor}${h.floors ? '/' + h.floors : ''} 楼${h.elevator?' · 电梯':''}`}</span>
         ${h.own ? `<span class="chip warn">自己的房子 · 已售 · 不参与比较</span>` : h.status === 'sold' ? `<span class="chip warn">已售 · 参考</span>` : ''}
         <span class="chip">${nf(h.ppsqm)} kr/m²</span>
         <span class="chip">${kr(h.fee)}/月${h.feeNote ? '（推算）' : ''}</span>
@@ -420,7 +425,7 @@ const ROWS = [
   ['产权类型', h => h.tenure],
   ['房间数', h => h.rooms + ' 室', 'high', h => h.rooms],
   ['居住面积', h => nf(h.size,1) + ' m²', 'high', h => h.size],
-  ['楼层', h => `${h.floor} / ${h.floors ?? '?'}${h.elevator?'，有电梯':''}`, 'high', h => h.floor],
+  ['楼层', h => h.floor == null ? (h.floorNote ? `<span style="font-family:var(--sans);font-size:13px">${h.floorNote}</span>` : null) : `${h.floor} / ${h.floors ?? '?'}${h.elevator?'，有电梯':''}`, 'high', h => h.floor],
   ['阳台', h => h.balconies + (h.orientation ? `，朝${h.orientation}` : '')],
   ['卫生间', h => h.bathrooms == null ? null : Number.isInteger(h.bathrooms) ? h.bathrooms + ' 个' : `${Math.floor(h.bathrooms)} 个 + 1 个 WC`, 'high', h => h.bathrooms],
   ['储藏室', h => h.storage],
@@ -581,7 +586,7 @@ document.getElementById('bars').innerHTML = [
   document.getElementById('brfTbl').innerHTML = th + `<tbody>${tb}</tbody>`;
 
   // 贷款时间表
-  const today = 2026 + (333/365);
+  const today = 2026 + (335/365);
   const yrs = RR.flatMap(h => h.report.loans.map(l => +l.due.slice(0,4)));
   const Y0 = Math.min(...yrs), Y1 = Math.max(...yrs) + 1, N = Y1 - Y0, YW = 100 / N;
   const maxAmt = Math.max(...RR.flatMap(h => h.report.loans.map(l => l.amount)));
@@ -597,7 +602,7 @@ document.getElementById('bars').innerHTML = [
         const left = (+y - Y0) * YW + k * (YW/ls.length);
         const w = YW/ls.length;
         const past = yr + (+l.due.slice(8,10))/365 < today;
-        blocks += `<div class="tl-blk${past?' past':''}" style="left:calc(${left}% + 2px);width:calc(${w}% - 6px);height:${Math.max(28, l.amount/maxAmt*128)}px;background:${col(l.rate)}" title="${l.due} · ${nf(l.amount)} kr · ${l.rate}%">
+        blocks += `<div class="tl-blk${past?' past':''}" style="left:calc(${left}% + 2px);width:calc(${w}% - 6px);height:${Math.max(46, l.amount/maxAmt*128)}px;background:${col(l.rate)}" title="${l.due} · ${nf(l.amount)} kr · ${l.rate}%">
           <b>${nf(l.rate,2)}%</b><span>${nf(l.amount/1e6,1)}M</span><span style="opacity:.8">${l.due.slice(5)}</span></div>`;
       });
     });
