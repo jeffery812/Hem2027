@@ -29,7 +29,7 @@
 
 - 文字：`pdftotext -layout <file> -`。年报是扫描件，OCR 有噪音；关键数字（贷款表、利率、负债）要和上下文或合计交叉核对。
 - 封面图：`pdfimages -j -f 1 -l 1` 取第一页的大图，用 `sips -Z 1400` 缩小后存到 `assets/<地址-slug>.jpg`。
-- 坐标（第 01 节地图用）：用 OpenStreetMap Nominatim 按地址查询（`https://nominatim.openstreetmap.org/search?format=jsonv2&limit=1&countrycodes=se&q=<地址, Solna>`，User-Agent 用通用名字，不带个人信息，每秒最多一次），结果填 `geo: [纬度, 经度]`。返回的 `addresstype` 不是门牌（如 `residential`、`construction`、`road`）时加 `geoApprox: true`，地图上画成虚线圈。**私人房源不要查坐标、不要填 `geo`**：不能把它的地址发给外部服务，也不能出现在公开文件里。
+- 坐标（第 01 节地图用）：用 Google 查。在 Hem2027 目录运行 `python3 -m http.server 8000`，打开 `http://localhost:8000/tools/geocode.html`，它会按地址查 `data/homes.js` 里所有公开房源，显示坐标和精度（`location_type`）。结果填 `geo: [纬度, 经度]`；精度不是 `ROOFTOP`，或者 `partial: true` 时，加 `geoApprox: true`，地图上画成虚线圈。不要用 OpenStreetMap Nominatim：它缺很多门牌，曾经把 Fridensborgsvägen 111 放偏了 427 m。API key 只能从 localhost 和 GitHub Pages 用，Geocoding 的服务接口（REST）不接受这种 key，所以要通过这个页面查。**私人房源不要查坐标、不要填 `geo`**：不能把它的地址发给外部服务，也不能出现在公开文件里。
 - 房源页上要取的数据：地址、起拍价、室数、面积、楼层/总层数、电梯、月费（avgift）、运营费（driftkostnad）、阳台、协会名称/户数/注册年份/是否拥有土地/年费每 m²/负债每 m²、浏览量、看房时间、经纪人、描述里的配置（卫生间、储藏室、车位、朝向等）、区域均价。
 
 ### 3. 更新 `data/homes.js`
@@ -72,13 +72,17 @@
 - 第 03 节指标对比的每一行（和分组行）都在行标题下显示瑞典语叫法，来自 `index.html` 里的 `SV` 映射（键是行标题）。新增指标行时也要在 `SV` 里加上瑞典语。
 - 派生指标（单价、债务分摊、估价、负债分档等）在 `js/derive.js`，两个页面共用；改公式只改那里。
 
-### 7. 检查
+### 7. 版本号（防浏览器缓存）
+
+- GitHub Pages 让浏览器把文件缓存 10 分钟（`max-age=600`）。`index.html` 和 `glossary.html` 引用本地 JS 时带了版本号（`js/derive.js?v=2026-12-03b`）。**改了任何 `data/*.js` 或 `js/*.js` 后，把两个页面里所有 `?v=` 换成新的值**（日期 + 字母），否则浏览器可能用新页面配旧脚本，出现「xxx is not defined」。
+
+### 8. 检查
 
 - 用 headless Chrome 截图检查渲染，确认图表有填充、文字没有重叠：
   `"/Applications/Google Chrome.app/Contents/MacOS/Google Chrome" --headless=new --hide-scrollbars --window-size=1300,7600 --virtual-time-budget=5000 --screenshot=<scratchpad>/shot.png "file://$PWD/index.html"`
 - 截图存到 scratchpad，不要放进仓库。改了术语表时也截一张 `glossary.html`。
 
-### 8. README 和 git
+### 9. README 和 git
 
 - 更新 `README.md` 的「目前的房源」表格和数据日期。
 - 未经用户同意不要 commit 或 push。提交时把所有改动的文件都加上，提交信息不要加 Claude 署名或 Co-Authored-By。

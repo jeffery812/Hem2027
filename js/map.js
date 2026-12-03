@@ -1,5 +1,5 @@
 // 第 01 节的位置地图（Google Maps JavaScript API）。
-// 坐标来自 data/homes.js 的 geo 字段（OpenStreetMap Nominatim 按地址查询）；geoApprox 表示只查到街道，位置近似。
+// 坐标来自 data/homes.js 的 geo 字段（Google Geocoding，用 tools/geocode.html 查）；geoApprox: true 表示 Google 只给了近似位置，画成虚线圈。
 // 自己的房子（own: true）不在地图上显示，也不要给它填 geo，地址不能出现在公开文件里。
 // 注意：derive.js 里的全局 L 是「序号 → 字母」函数。
 

@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>按地址查 Google 坐标</title>
+<style>body{font:14px/1.6 ui-monospace,monospace;margin:24px;background:#f2ede3;color:#1d2a24}pre{white-space:pre-wrap}</style>
+</head>
+<body>
+<!--
+  只在本机用：查 data/homes.js 里公开房源的 Google 坐标，结果填回 homes.js 的 geo 字段。
+  用法：在 Hem2027 目录运行 python3 -m http.server 8000，打开 http://localhost:8000/tools/geocode.html
+  需要 API key 允许 http://localhost:8000/*，并且勾了 Geocoding API。
+  私人房源（own: true）不查：它的地址不能发给外部服务；这个页面也不加载私人数据。
+-->
+<h1>Google 坐标</h1>
+<pre id="out">查询中…</pre>
+<script src="../data/homes.js"></script>
+<script src="../js/map.js"></script><!-- 只为了拿 GMAPS_KEY；没有 #map，地图部分会直接跳过 -->
+<script>
+const out = document.getElementById('out');
+const street = h => h.address.split(',')[0].trim();
+window.gm_authFailure = () => { out.textContent = 'ERROR: API key 不允许这个网址（需要 http://localhost:8000/*）'; document.title = 'error'; };
+
+async function run() {
+  const { Geocoder } = await google.maps.importLibrary('geocoding');
+  const g = new Geocoder();
+  const rows = [];
+  for (const h of window.HOMES.filter(h => !h.own)) {
+    try {
+      const { results } = await g.geocode({ address: `${street(h)}, Solna, Sweden`, region: 'SE' });
+      const r = results[0];
+      rows.push({ id: h.id, query: street(h), lat: +r.geometry.location.lat().toFixed(6), lng: +r.geometry.location.lng().toFixed(6),
+                  type: r.geometry.location_type, partial: !!r.partial_match, formatted: r.formatted_address });
+    } catch (e) {
+      rows.push({ id: h.id, query: street(h), error: String(e.message || e) });
+    }
+  }
+  out.textContent = JSON.stringify(rows, null, 1);
+  document.title = 'done';
+}
+
+// key 只写在 js/map.js 一处
+const s = document.createElement('script');
+s.src = `https://maps.googleapis.com/maps/api/js?key=${GMAPS_KEY}&loading=async&callback=run&language=sv&region=SE`;
+s.async = true;
+document.head.append(s);
+</script>
+</body>
+</html>

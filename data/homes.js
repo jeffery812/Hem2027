@@ -9,7 +9,7 @@
 window.HOMES = [
   {
     id: "vatmarksvagen-33",
-    geo: [59.38307, 17.98110],   // OpenStreetMap Nominatim 按门牌查到
+    geo: [59.383043, 17.981231],   // Google Geocoding（ROOFTOP），tools/geocode.html 查于 2026-12-03
     short: "Våtmarksvägen",
     address: "Våtmarksvägen 33",
     area: "Järvastaden, Solna",
@@ -121,7 +121,7 @@ window.HOMES = [
   },
   {
     id: "fridensborgsvagen-111",
-    geo: [59.38198, 17.99347],  geoApprox: true,   // Nominatim 只查到街道或工地，位置近似
+    geo: [59.38306, 17.986233],   // Google Geocoding（ROOFTOP），tools/geocode.html 查于 2026-12-03
     short: "Fridensborgsv. 111",
     address: "Fridensborgsvägen 111, 5 tr",
     area: "Järvastaden, Solna",
@@ -231,7 +231,7 @@ window.HOMES = [
   },
   {
     id: "morkullagatan-6",
-    geo: [59.38265, 17.98820],  geoApprox: true,   // Nominatim 只查到街道或工地，位置近似
+    geo: [59.382597, 17.988084],   // Google Geocoding（ROOFTOP），tools/geocode.html 查于 2026-12-03
     short: "Morkullagatan",
     address: "Morkullagatan 6",
     area: "Järvastaden, Solna",
@@ -352,7 +352,7 @@ window.HOMES = [
   },
   {
     id: "dammtorps-alle-4",
-    geo: [59.38370, 17.98313],   // OpenStreetMap Nominatim 按门牌查到
+    geo: [59.38373, 17.983247],   // Google Geocoding（ROOFTOP），tools/geocode.html 查于 2026-12-03
     short: "Dammtorps allé",
     address: "Dammtorps allé 4",
     area: "Järvastaden, Solna",
@@ -469,7 +469,7 @@ window.HOMES = [
 
   {
     id: "fridensborgsvagen-131",
-    geo: [59.38275, 17.98377],   // OpenStreetMap Nominatim 按门牌查到
+    geo: [59.382611, 17.98358],   // Google Geocoding（ROOFTOP），tools/geocode.html 查于 2026-12-03
     address: "Fridensborgsvägen 131, 5 tr",
     short: "Fridensborgsv. 131",
     area: "Järvastaden, Solna",
@@ -583,7 +583,7 @@ window.HOMES = [
 
   {
     id: "fridensborgsvagen-60",
-    geo: [59.38263, 17.99364],   // OpenStreetMap Nominatim 按门牌查到
+    geo: [59.382642, 17.993627],   // Google Geocoding（ROOFTOP），tools/geocode.html 查于 2026-12-03
     address: "Fridensborgsvägen 60, BV",
     short: "Fridensborgsv. 60",
     area: "Järvastaden, Solna",
