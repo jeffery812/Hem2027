@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <!-- 手机上使用和电脑相同的排版：固定 1240px 布局宽度，可双指缩放、横向和纵向自由滚动 -->
 <meta name="viewport" content="width=1240">
+<meta name="referrer" content="strict-origin-when-cross-origin">
 <title>Hem 2027 · 公寓横向比较</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -232,6 +233,29 @@ footer{margin-top:80px;padding-top:16px;border-top:1px solid var(--ink);font:12p
 
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.home{opacity:1;transform:none}}
 @media print{body::before{display:none}.home{opacity:1;transform:none;animation:none}}
+
+/* 位置地图（第 01 节） */
+.map-wrap{display:grid;grid-template-columns:1fr 320px;margin-top:28px;border:1px solid var(--ink);background:var(--card)}
+#map{height:440px;background:var(--paper-2);z-index:0}
+#map.map-off{display:grid;place-items:center;padding:24px 40px;color:var(--clay);font-size:14px;line-height:1.8;text-align:center}
+.map-side{border-left:1px solid var(--ink);padding:18px 20px 16px;display:flex;flex-direction:column;gap:10px}
+.map-side h3{margin:0;font:500 11px var(--mono);letter-spacing:.16em;color:var(--ink-2)}
+.map-legend{list-style:none;margin:0;padding:0}
+.map-legend button{all:unset;box-sizing:border-box;cursor:pointer;display:grid;grid-template-columns:26px 1fr;gap:6px;align-items:baseline;width:100%;padding:7px 0;border-bottom:1px solid var(--rule);font:13.5px/1.4 var(--sans);color:var(--ink)}
+.map-legend button:hover{color:var(--pine-2)}
+.map-legend button:focus-visible{outline:2px solid var(--clay);outline-offset:2px}
+.map-legend small{display:block;font:11px var(--mono);color:var(--clay)}
+.map-legend li{display:grid;grid-template-columns:1fr auto;align-items:baseline;gap:8px;border-bottom:1px solid var(--rule)}
+.map-legend li button{border-bottom:0}
+.map-legend .gm{font:11px var(--mono);color:var(--pine-2);white-space:nowrap}
+.map-note{margin:auto 0 0;font-size:12px;line-height:1.6;color:var(--ink-3)}
+.pin{width:32px;height:32px;box-sizing:border-box;transform:translateY(50%);display:grid;place-items:center;border-radius:50%;background:var(--pine);color:var(--paper);border:2px solid var(--paper);box-shadow:0 2px 8px rgba(0,0,0,.35);font:700 15px/1 var(--serif)}
+.pin.approx{background:var(--card);color:var(--pine);border:2px dashed var(--pine)}
+.pin:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
+.pop{font:13px/1.55 var(--sans);color:var(--ink)}
+.pop b{display:block;font:600 15px/1.3 var(--serif);margin-bottom:4px}
+.pop .ap{color:var(--clay);font-size:12px}
+.pop a{color:var(--pine-2)}
 </style>
 </head>
 <body>
@@ -257,6 +281,14 @@ footer{margin-top:80px;padding-top:16px;border-top:1px solid var(--ink);font:12p
         <p style="margin-top:10px;font-size:13px;color:var(--clay)">更正：之前这里写过「按一套已成交房子的实际单价倒推，Våtmarksvägen 约 680 万、Fridensborgsvägen 约 706 万」。只用一笔成交做基准不可靠，这个说法已撤回；估价改看第 03 节「估价（区域均价 × 面积）」和「考虑协会负债后」两行。</p>
       </div>
       <div class="facts" id="facts"></div>
+    </div>
+    <div class="map-wrap">
+      <div id="map" role="region" aria-label="房源位置地图（Google 地图），可以拖动和缩放"></div>
+      <div class="map-side">
+        <h3 id="mapTitle">位置</h3>
+        <ol class="map-legend" id="mapLegend" aria-labelledby="mapTitle"></ol>
+        <p class="map-note">点地址在地图上定位；「Google ↗」在 Google Maps 里打开（街景、公交路线）。坐标是按地址从 OpenStreetMap 查到的；虚线圈的两套只查到街道，位置是近似的。滚轮用来滚动页面，按住 Ctrl 或 ⌘ 再滚动才缩放地图，手机用双指。</p>
+      </div>
     </div>
   </section>
 
@@ -368,6 +400,7 @@ footer{margin-top:80px;padding-top:16px;border-top:1px solid var(--ink);font:12p
 <script src="js/private.js"></script>
 <script src="data/glossary.js"></script>
 <script src="js/derive.js"></script>
+<script defer src="js/map.js"></script>
 <script>
 document.documentElement.style.setProperty('--n', H.length);
 
@@ -411,7 +444,7 @@ document.getElementById('homeCards').innerHTML = H.map((h,i) => `
         ${h.brfAge != null && h.brfAge <= 5 ? `<span class="chip warn">新协会</span>` : ''}
         ${h.energyClass == null ? `<span class="chip warn">能源等级待补充</span>` : `<span class="chip">能源 ${h.energyClass}</span>`}
       </div>
-      <div class="links">${h.url ? `<a href="${h.url}" target="_blank" rel="noopener">${h.urlLabel || 'Hemnet'} ↗</a>` : ''}<a href="${encodeURI(h.source)}" target="_blank">PDF 存档 ↗</a>${(h.extraPages || []).map(p => `<a href="${p.href}">${p.label} →</a>`).join('')}</div>
+      <div class="links">${h.url ? `<a href="${h.url}" target="_blank" rel="noopener">${h.urlLabel || 'Hemnet'} ↗</a>` : ''}${gmapUrl(h) ? `<a href="${gmapUrl(h)}" target="_blank" rel="noopener">Google Maps ↗</a>` : ''}<a href="${encodeURI(h.source)}" target="_blank">PDF 存档 ↗</a>${(h.extraPages || []).map(p => `<a href="${p.href}">${p.label} →</a>`).join('')}</div>
     </div>
   </article>`).join('');
 

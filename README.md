@@ -25,7 +25,8 @@
 
 ## 页面内容
 
-1. **结论**：当前判断和几个关键差距。
+1. **结论**：当前判断和几个关键差距；下面是位置地图（Google Maps JavaScript API），每套房一个字母标记，右边的地址列表可以点击定位。坐标在 `data/homes.js` 的 `geo` 字段，按地址从 OpenStreetMap Nominatim 查到；`geoApprox: true` 的只查到街道，画成虚线圈。私人房源不在地图上。每套房的卡片、地图弹出框和地址列表都有「Google Maps ↗」链接（官方 Maps URLs，按地址搜索，不需要 API key），用来看街景和查公交路线；私人房源没有这个链接。
+   本机直接双击打开 `index.html`（file://）时 Google 地图不加载（key 限制了网址），要在目录里运行 `python3 -m http.server 8000` 后打开 `http://localhost:8000`；线上页面不受影响。
 2. **房源**：照片卡片和主要标签。
 3. **指标对比**：产权、面积、楼层、价格、加上协会债务分摊后的实际单价、月费、运营费、协会信息。每项更优的一方标绿点，缺失的数据显示「待补充」。另有估价一行：区域均价 × 本户面积，并算出价格比估价高或低多少；「考虑协会负债后」一行按协会负债高低判断合理价格应高于还是低于估价；点估价行的「估价是怎么算的」可以展开算法说明。
 4. **图示**：总价构成、单价对比区域均价、协会负债、浏览量。
@@ -51,6 +52,7 @@ morkullagatan-6-stadgar.html  Morkullagatan 6 所属协会（Kattfoten）的章�
 data/homes.js     房源数据，新增房子只改这里
 data/glossary.js  术语表内容，新增术语只改这里
 js/derive.js      两个页面共用的格式化函数和派生指标（单价、债务分摊、估价等）
+js/map.js         第 01 节的位置地图（Google Maps；API key 和 Map ID 写在文件开头，key 已限制网址和 API）
 assets/           房源封面图（从 Hemnet PDF 中提取）
 docs/             原始资料：Hemnet 房源页 PDF、协会年报 PDF
 ```

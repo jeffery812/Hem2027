@@ -5,6 +5,10 @@ const kr = n => n == null ? null : Math.round(n).toLocaleString('sv-SE').replace
 const nf = (n, d=0) => n == null ? null : Number(n).toLocaleString('sv-SE',{minimumFractionDigits:d,maximumFractionDigits:d}).replace(/ /g,' ');
 const mkr = n => (n/1e6).toLocaleString('sv-SE',{minimumFractionDigits:2,maximumFractionDigits:2}) + ' Mkr';
 
+// Google Maps 搜索链接（官方 Maps URLs，不需要 API key）。按街道门牌 + Solna 搜索，去掉「, 5 tr」「, BV」这类楼层后缀。
+// 私人房源（own: true）不生成链接：不把它的地址发给外部服务。
+const gmapUrl = h => h.own ? null : 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(`${h.address.split(',')[0].trim()}, Solna, Sweden`);
+
 // 派生指标
 H.forEach(h => {
   h.ppsqm = h.price / h.size;

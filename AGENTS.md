@@ -29,6 +29,7 @@
 
 - 文字：`pdftotext -layout <file> -`。年报是扫描件，OCR 有噪音；关键数字（贷款表、利率、负债）要和上下文或合计交叉核对。
 - 封面图：`pdfimages -j -f 1 -l 1` 取第一页的大图，用 `sips -Z 1400` 缩小后存到 `assets/<地址-slug>.jpg`。
+- 坐标（第 01 节地图用）：用 OpenStreetMap Nominatim 按地址查询（`https://nominatim.openstreetmap.org/search?format=jsonv2&limit=1&countrycodes=se&q=<地址, Solna>`，User-Agent 用通用名字，不带个人信息，每秒最多一次），结果填 `geo: [纬度, 经度]`。返回的 `addresstype` 不是门牌（如 `residential`、`construction`、`road`）时加 `geoApprox: true`，地图上画成虚线圈。**私人房源不要查坐标、不要填 `geo`**：不能把它的地址发给外部服务，也不能出现在公开文件里。
 - 房源页上要取的数据：地址、起拍价、室数、面积、楼层/总层数、电梯、月费（avgift）、运营费（driftkostnad）、阳台、协会名称/户数/注册年份/是否拥有土地/年费每 m²/负债每 m²、浏览量、看房时间、经纪人、描述里的配置（卫生间、储藏室、车位、朝向等）、区域均价。
 
 ### 3. 更新 `data/homes.js`
