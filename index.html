@@ -70,7 +70,7 @@ section{margin-top:72px}
 .home .ph{aspect-ratio:3/2;overflow:hidden;position:relative;background:var(--paper-2)}
 .home .ph img{width:100%;height:100%;object-fit:cover;display:block;transition:transform 1.2s cubic-bezier(.2,.7,.2,1)}
 .home:hover .ph img{transform:scale(1.04)}
-.home .letter{position:absolute;left:14px;top:10px;font:700 48px/1 var(--serif);color:var(--paper);text-shadow:0 2px 18px rgba(0,0,0,.35)}
+.home .letter{position:absolute;left:14px;top:10px;font:700 48px/1 var(--serif);color:var(--paper);text-shadow:0 0 2px rgba(0,0,0,.55),0 2px 18px rgba(0,0,0,.35)}  /* 细边：浅色封面（如平面图）上字母也看得清 */
 .home .price{position:absolute;right:0;bottom:0;background:var(--ink);color:var(--paper);padding:8px 12px;font:500 17px var(--mono);white-space:nowrap}
 .home .price small{font-size:11px;opacity:.7;margin-left:6px}
 .home .body{padding:16px 16px 18px}
@@ -166,7 +166,7 @@ a.gl:hover{border-color:var(--clay);color:var(--clay);background:var(--card)}
 .pc-free{display:grid;grid-template-columns:repeat(var(--n), minmax(220px, 1fr));gap:0;margin:0 -10px}
 
 /* 09 推荐：手写的结论，不和上面的列对齐 */
-.rec-ranks{display:grid;grid-template-columns:repeat(5,1fr);gap:0;border-top:2px solid var(--ink)}
+.rec-ranks{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:0;border-top:2px solid var(--ink)}
 .rk{padding:20px 22px 22px;border-right:1px solid var(--rule)}
 .rk:last-child{border-right:0}
 .rk-k{display:inline-block;font:500 11px var(--mono);letter-spacing:.16em;padding:3px 8px;margin-bottom:12px}
@@ -253,7 +253,7 @@ footer{margin-top:80px;padding-top:16px;border-top:1px solid var(--ink);font:12p
       <div class="lead">
         <span class="tag">当前判断</span>
         <h3>新加入的 <b>Dammtorps allé 4</b> 数据上最好：<br>含协会债务的实际单价最低，协会负债和利率敏感度也最低。</h3>
-        <p>在售四套都在 Järvastaden 一带，协会都拥有土地，审计都无保留。加上协会债务分摊后的实际单价：Dammtorps allé 64,032、Våtmarksvägen 68,308、Morkullagatan 74,542、Fridensborgsvägen 111 78,290 kr/m²。推荐顺序见第 09 节（假设 Fridensborgsvägen 111 能谈到 700 万）。</p><p style="margin-top:8px">新加入的 <b>Fridensborgsvägen 131</b>（顶层，106 m²）还没公布价格（Länsförsäkringar 的 Försprång 预售，未上 Hemnet），所以暂不排名。协会 Blåbärsskogen 财务稳（储蓄 257 kr/m²、经营现金流 354 万），月费 6,432 kr 是五套里最低；但负债 11,640 kr/m²，本户分摊约 123 万。价格在约 <b>555 万</b>以下，含债务的实际单价才比 Dammtorps allé 低；约 <b>601 万</b>以下才比 Våtmarksvägen 低。</p><p style="margin-top:8px">Dammtorps allé 4 和 Våtmarksvägen 33 起拍价都是 649.5 万，Dammtorps 多 4.5 m²，本户分摊的协会贷款少约 19 万。它的协会（Torghusen 1）负债 8,041 kr/m²，利率敏感度 9.38%，低息贷款已全部换成市场利率。要注意：推测是底层；协会只有 33 户，每 m² 储蓄 125 kr 偏低；2022 年这套以 680 万成交过，卖方期望可能偏高。Morkullagatan 6 的协会（Kattfoten）还在建设期，计划负债约 15,497 kr/m²；Strandviolen（20.5%）和 Kattfoten（约 20%）利率敏感度高。</p><p style="margin-top:10px;font-size:13px;color:var(--clay)">更正（2026-12-02）：之前这里和第 09 节写的是「Våtmarksvägen 33 占优、最推荐」。加入 Dammtorps allé 4 后，它在实际单价、协会负债、利率敏感度三项上都比 Våtmarksvägen 好，排名改了；Våtmarksvägen 降为第二。</p><p style="margin-top:10px;font-size:13px;color:var(--clay)">已排除：Lekparksgatan 13（JM 新建顶层，99 m²，起拍 829 万）。面积只有 99 m²，单价约 83,700 kr/m²，含协会债务后约 99,700 kr/m²，太贵，已从比较中删除。</p>
+        <p>在售四套都在 Järvastaden 一带，协会都拥有土地，审计都无保留。加上协会债务分摊后的实际单价：Dammtorps allé 64,032、Våtmarksvägen 68,308、Morkullagatan 74,542、Fridensborgsvägen 111 78,290 kr/m²。推荐顺序见第 09 节（假设 Fridensborgsvägen 111 能谈到 700 万）。</p><p style="margin-top:8px">新加入的 <b>Fridensborgsvägen 131</b>（顶层，106 m²）还没公布价格（Länsförsäkringar 的 Försprång 预售，未上 Hemnet），所以暂不排名。协会 Blåbärsskogen 财务稳（储蓄 257 kr/m²、经营现金流 354 万），月费 6,432 kr 在售房源里第二低；但负债 11,640 kr/m²，本户分摊约 123 万。价格在约 <b>555 万</b>以下，含债务的实际单价才比 Dammtorps allé 低；约 <b>601 万</b>以下才比 Våtmarksvägen 低。</p><p style="margin-top:8px">2026-12-03 加入的 <b>Fridensborgsvägen 60</b>（底层，107 m²，两个露台）也还没有价格，连协会名称都不知道（Mäklarhuset 的「即将出售」房源，未上 Hemnet），暂不排名。月费 5,100 kr（572 kr/m²·年）是在售房源里最低的，但月费包含什么、协会负债多少都不知道，要等协会名称和年报才能判断。</p><p style="margin-top:8px">Dammtorps allé 4 和 Våtmarksvägen 33 起拍价都是 649.5 万，Dammtorps 多 4.5 m²，本户分摊的协会贷款少约 19 万。它的协会（Torghusen 1）负债 8,041 kr/m²，利率敏感度 9.38%，低息贷款已全部换成市场利率。要注意：推测是底层；协会只有 33 户，每 m² 储蓄 125 kr 偏低；2022 年这套以 680 万成交过，卖方期望可能偏高。Morkullagatan 6 的协会（Kattfoten）还在建设期，计划负债约 15,497 kr/m²；Strandviolen（20.5%）和 Kattfoten（约 20%）利率敏感度高。</p><p style="margin-top:10px;font-size:13px;color:var(--clay)">更正（2026-12-03）：之前这里和第 09 节写的是 Fridensborgsvägen 131「月费 6,432 kr，五套里最低」。新加入的 Fridensborgsvägen 60 月费 5,100 kr 更低，131 改为第二低。</p><p style="margin-top:10px;font-size:13px;color:var(--clay)">更正（2026-12-02）：之前这里和第 09 节写的是「Våtmarksvägen 33 占优、最推荐」。加入 Dammtorps allé 4 后，它在实际单价、协会负债、利率敏感度三项上都比 Våtmarksvägen 好，排名改了；Våtmarksvägen 降为第二。</p><p style="margin-top:10px;font-size:13px;color:var(--clay)">已排除：Lekparksgatan 13（JM 新建顶层，99 m²，起拍 829 万）。面积只有 99 m²，单价约 83,700 kr/m²，含协会债务后约 99,700 kr/m²，太贵，已从比较中删除。</p>
         <p style="margin-top:10px;font-size:13px;color:var(--clay)">更正：之前这里写过「按一套已成交房子的实际单价倒推，Våtmarksvägen 约 680 万、Fridensborgsvägen 约 706 万」。只用一笔成交做基准不可靠，这个说法已撤回；估价改看第 03 节「估价（区域均价 × 面积）」和「考虑协会负债后」两行。</p>
       </div>
       <div class="facts" id="facts"></div>
@@ -261,7 +261,7 @@ footer{margin-top:80px;padding-top:16px;border-top:1px solid var(--ink);font:12p
   </section>
 
   <section id="homes">
-    <div class="sec-h"><span class="no">02</span><h2>房源</h2><p>数据来自 Hemnet 页面 PDF（2026-11-28 下载；Morkullagatan 6 来自 Erik Olsson 经纪页面，2026-11-30 下载；Dammtorps allé 4 是 2026-12-02 存的 Hemnet 摘要页，楼层、运营费等详细信息还没有；Fridensborgsvägen 131 来自 Länsförsäkringar 经纪页面，2026-12-02 下载，没有价格、平面图和浏览量）。新增房源请编辑 <span class="mono">data/homes.js</span>。</p></div>
+    <div class="sec-h"><span class="no">02</span><h2>房源</h2><p>数据来自 Hemnet 页面 PDF（2026-11-28 下载；Morkullagatan 6 来自 Erik Olsson 经纪页面，2026-11-30 下载；Dammtorps allé 4 是 2026-12-02 存的 Hemnet 摘要页，楼层、运营费等详细信息还没有；Fridensborgsvägen 131 来自 Länsförsäkringar 经纪页面，2026-12-02 下载，没有价格、平面图和浏览量；Fridensborgsvägen 60 来自 Mäklarhuset 经纪页面「Kommande försäljning」，2026-12-03 下载，只有面积、月费和平面图，没有价格、协会名称和照片，卡片上的图是平面图）。新增房源请编辑 <span class="mono">data/homes.js</span>。</p></div>
     <div class="homes aligned" id="homeCards" data-lab="每一列对应下面各表里的同一套房。房源多、屏幕放不下时，整页可以横向滚动。"></div>
   </section>
 
@@ -317,7 +317,7 @@ footer{margin-top:80px;padding-top:16px;border-top:1px solid var(--ink);font:12p
   </section>
 
   <section id="rec">
-    <div class="sec-h"><span class="no">09</span><h2>推荐</h2><p>在已公布价格的四套之间排名，假设 Fridensborgsvägen 111 能谈到 700 万；Fridensborgsvägen 131 价格未公布，单列在最后，给出划算的价格线。手写于 2026-12-02（加入 Fridensborgsvägen 131 后更新），数据变了要重写。</p></div>
+    <div class="sec-h"><span class="no">09</span><h2>推荐</h2><p>在已公布价格的四套之间排名，假设 Fridensborgsvägen 111 能谈到 700 万；Fridensborgsvägen 131 和 Fridensborgsvägen 60 价格未公布，单列在最后：131 给出划算的价格线，60 连协会都还不知道。手写于 2026-12-03（加入 Fridensborgsvägen 60 后更新），数据变了要重写。</p></div>
     <div class="rec">
       <div class="rec-ranks">
         <article class="rk rk-1"><div class="rk-k">最推荐 · 先看房</div><h3><span class="l" data-letter="dammtorps-alle-4">D</span>Dammtorps allé 4</h3>
@@ -333,28 +333,31 @@ footer{margin-top:80px;padding-top:16px;border-top:1px solid var(--ink);font:12p
           <p>起拍价和 Våtmarksvägen、Dammtorps 一样，面积最小（110 m²），本户分摊约 170 万协会贷款，比 Dammtorps 多约 77 万；不考虑 700 万假设时，实际单价 74,542 kr/m² 只低于 Fridensborgsvägen 111。月费是成本计算书的预算，竣工时利率高于假设的话会上调。</p>
           <p class="rk-c">新楼的不确定性都在：目前是 oäkta 协会、理事会由 JM 指定、没有运营历史、年报说没有维修计划、2027 年 3 月才交房；卖方是转让预售合同的个人，转让要 JM 同意。14.7 万的 JM 选配已含在价格里，这一点对它有利。</p></article>
         <article class="rk rk-5"><div class="rk-k">待定 · 等价格</div><h3><span class="l" data-letter="fridensborgsvagen-131">E</span>Fridensborgsvägen 131</h3>
-          <p>顶层 5/5、大转角露台、2018 年楼。协会 Blåbärsskogen 是五个协会里储蓄最高（257 kr/m²）、现金流最好的之一：股权比率 81%，维修基金 462 万并每年存 306 万，房产费免征到约 2031 年。月费 6,432 kr，五套里最低。</p>
+          <p>顶层 5/5、大转角露台、2018 年楼。协会 Blåbärsskogen 是五个协会里储蓄最高（257 kr/m²）、现金流最好的之一：股权比率 81%，维修基金 462 万并每年存 306 万，房产费免征到约 2031 年。月费 6,432 kr，在售房源里第二低（更正：之前写「五套里最低」，Fridensborgsvägen 60 的 5,100 kr 更低）。</p>
           <p class="rk-c">价格线：本户分摊协会贷款约 123 万，价格 ≤ 约 555 万才比 Dammtorps 划算，≤ 约 601 万才比 Våtmarksvägen 划算。负债 11,640 kr/m²、利率敏感度 14%，介于 Våtmarksvägen 和 Morkullagatan 之间；2026-03 重新定息的 3,606 万（原 2.03%）新利率未知。面积 106 m² 最小，平面图还没有。经纪人报价后再排名。</p></article>
+        <article class="rk rk-5"><div class="rk-k">待定 · 等协会和价格</div><h3><span class="l" data-letter="fridensborgsvagen-60">F</span>Fridensborgsvägen 60</h3>
+          <p>底层，两个露台加一个小阳台，107 m²，平面图上 4 个卧室和两个卫生间。月费 5,100 kr，折合 572 kr/m²·年，在售房源里最低，比 Fridensborgsvägen 131 每月少 1,332 kr。</p>
+          <p class="rk-c">没法排名：Mäklarhuset 的「即将出售」房源，没有价格、没有协会名称和年报，也没有照片和能源等级。月费低可能是协会负债低，也可能是月费不含暖气或水；本户 107 m²，协会负债每 1,000 kr/m² 的差别约 10.7 万。先问经纪人协会名称和预期价格，拿到年报再比较。</p></article>
       </div>
       <div class="tbl-wrap"><table class="rec-t">
-        <thead><tr><th></th><th><span class="l" data-letter="dammtorps-alle-4">D</span>Dammtorps allé</th><th><span class="l" data-letter="vatmarksvagen-33">A</span>Våtmarksvägen</th><th><span class="l" data-letter="fridensborgsvagen-111">B</span>Fridensborgsv. 111（700 万）</th><th><span class="l" data-letter="morkullagatan-6">C</span>Morkullagatan</th><th><span class="l" data-letter="fridensborgsvagen-131">E</span>Fridensborgsv. 131（586 万，推测）</th></tr></thead>
+        <thead><tr><th></th><th><span class="l" data-letter="dammtorps-alle-4">D</span>Dammtorps allé</th><th><span class="l" data-letter="vatmarksvagen-33">A</span>Våtmarksvägen</th><th><span class="l" data-letter="fridensborgsvagen-111">B</span>Fridensborgsv. 111（700 万）</th><th><span class="l" data-letter="morkullagatan-6">C</span>Morkullagatan</th><th><span class="l" data-letter="fridensborgsvagen-131">E</span>Fridensborgsv. 131（586 万，推测）</th><th><span class="l" data-letter="fridensborgsvagen-60">F</span>Fridensborgsv. 60（592 万，推测）</th></tr></thead>
         <tbody>
-          <tr><th>价格 / 面积</th><td>649.5 万 / 116 m²</td><td>649.5 万 / 111.5 m²</td><td>700 万 / 130 m²</td><td>649.5 万 / 110 m²</td><td class="tbd">586 万（推测）/ 106 m²</td></tr>
-          <tr><th>本户分摊的协会贷款</th><td class="win">93 万</td><td>112 万</td><td>218 万</td><td>170 万</td><td>123 万</td></tr>
-          <tr><th>实际价格（含债务）</th><td class="win">743 万</td><td>762 万</td><td>918 万</td><td>820 万</td><td class="tbd">709 万（推测）</td></tr>
-          <tr><th>实际单价（含债务）</th><td class="win">64,032 kr/m²</td><td>68,308 kr/m²</td><td>70,636 kr/m²</td><td>74,542 kr/m²</td><td class="tbd">66,923 kr/m²（推测）</td></tr>
-          <tr><th>协会利率敏感度</th><td class="win">9.4%</td><td>11.5%</td><td>20.5%</td><td>约 20%（推算）</td><td>14.0%</td></tr>
-          <tr><th>协会利率 +2%，本户每月多付</th><td class="win">+1,550 kr</td><td>+1,870 kr</td><td>+3,640 kr</td><td>+2,840 kr</td><td>+2,060 kr</td></tr>
-          <tr><th>协会规模 / 每 m² 储蓄</th><td>33 户 / 125 kr</td><td>145 户 / 188 kr</td><td>72 户 / 242 kr</td><td>78 户 / 无数据</td><td class="win">130 户 / 257 kr</td></tr>
-          <tr><th>每月利息（抵税后）+ 月费<small>首付 100 万、房贷利率 3%，不含摊还和运营费；Morkullagatan 含强制 Telia 230 kr，Fridensborgsv. 131 含 Telia 150 kr</small></th><td>16,930 kr</td><td>16,560 kr</td><td>18,200 kr</td><td class="win">16,530 kr</td><td class="tbd">15,090 kr（推测价）</td></tr>
+          <tr><th>价格 / 面积</th><td>649.5 万 / 116 m²</td><td>649.5 万 / 111.5 m²</td><td>700 万 / 130 m²</td><td>649.5 万 / 110 m²</td><td class="tbd">586 万（推测）/ 106 m²</td><td class="tbd">592 万（推测）/ 107 m²</td></tr>
+          <tr><th>本户分摊的协会贷款</th><td class="win">93 万</td><td>112 万</td><td>218 万</td><td>170 万</td><td>123 万</td><td class="tbd">协会未知</td></tr>
+          <tr><th>实际价格（含债务）</th><td class="win">743 万</td><td>762 万</td><td>918 万</td><td>820 万</td><td class="tbd">709 万（推测）</td><td class="tbd">未知</td></tr>
+          <tr><th>实际单价（含债务）</th><td class="win">64,032 kr/m²</td><td>68,308 kr/m²</td><td>70,636 kr/m²</td><td>74,542 kr/m²</td><td class="tbd">66,923 kr/m²（推测）</td><td class="tbd">未知</td></tr>
+          <tr><th>协会利率敏感度</th><td class="win">9.4%</td><td>11.5%</td><td>20.5%</td><td>约 20%（推算）</td><td>14.0%</td><td class="tbd">未知</td></tr>
+          <tr><th>协会利率 +2%，本户每月多付</th><td class="win">+1,550 kr</td><td>+1,870 kr</td><td>+3,640 kr</td><td>+2,840 kr</td><td>+2,060 kr</td><td class="tbd">未知</td></tr>
+          <tr><th>协会规模 / 每 m² 储蓄</th><td>33 户 / 125 kr</td><td>145 户 / 188 kr</td><td>72 户 / 242 kr</td><td>78 户 / 无数据</td><td class="win">130 户 / 257 kr</td><td class="tbd">未知</td></tr>
+          <tr><th>每月利息（抵税后）+ 月费<small>首付 100 万、房贷利率 3%，不含摊还和运营费；Morkullagatan 含强制 Telia 230 kr，Fridensborgsv. 131 含 Telia 150 kr</small></th><td>16,930 kr</td><td>16,560 kr</td><td>18,200 kr</td><td class="win">16,530 kr</td><td class="tbd">15,090 kr（推测价）</td><td class="tbd">13,700 kr（推测价；月费包含什么未知）</td></tr>
         </tbody>
       </table></div>
-      <p class="rec-n">Fridensborgsvägen 111 的 700 万是假设；可以在第 06 节月供计算里把它的价格改成 7,000,000 核对上面的月供。Fridensborgsvägen 131 的 586 万是占位价（Brotorp 均价 × 106 m²），斜体灰字的格子都依赖它，不参与比较；经纪人报价后在第 06 节输入实际价格。</p>
+      <p class="rec-n">Fridensborgsvägen 111 的 700 万是假设；可以在第 06 节月供计算里把它的价格改成 7,000,000 核对上面的月供。Fridensborgsvägen 131 的 586 万是占位价（Brotorp 均价 × 106 m²），斜体灰字的格子都依赖它，不参与比较；经纪人报价后在第 06 节输入实际价格。Fridensborgsvägen 60 的 592 万同样是占位价（Brotorp 均价 × 107 m²），而且协会还不知道，所有和协会负债有关的格子都写「未知」。</p>
     </div>
   </section>
 
   <footer>
-    来源：Hemnet 房源页、Erik Olsson 和 Länsförsäkringar 经纪页面、Booli 页面（docs/*.pdf）、各协会年报（docs/ 下的年报 PDF）、Hemnet「Prisutveckling i Brotorp」。<br>
+    来源：Hemnet 房源页、Erik Olsson、Länsförsäkringar 和 Mäklarhuset 经纪页面、Booli 页面（docs/*.pdf）、各协会年报（docs/ 下的年报 PDF）、Hemnet「Prisutveckling i Brotorp」。<br>
     推测值都标为「推测」，没有当作事实。本页只用于个人购房决策参考。
     <span class="pv" id="pv"></span>
   </footer>
@@ -373,7 +376,7 @@ const GL = {};
 (window.GLOSSARY || []).forEach(g => g.items.forEach(t => (t.labels || []).forEach(l => GL[l] = t)));
 const gl = label => GL[label] ? `<a class="gl" href="glossary.html#${GL[label].id}" title="${GL[label].term}：${GL[label].short}">?</a>` : '';
 document.getElementById('meta').innerHTML =
-  `${H.length} 套房源 · Järvastaden（Solna / Sundbyberg）<br>更新 2026-12-02<br>区域均价 ${nf(REF.avgPricePerSqm)} kr/m²（${REF.name}）`;
+  `${H.length} 套房源 · Järvastaden（Solna / Sundbyberg）<br>更新 2026-12-03<br>区域均价 ${nf(REF.avgPricePerSqm)} kr/m²（${REF.name}）`;
 
 // 结论区关键数字：对所有房源取最优
 // 自己的房子（own: true）不参与比较
@@ -381,7 +384,7 @@ const CH = H.filter(h => !h.own);
 const minBy = f => CH.reduce((x, y) => f(y) < f(x) ? y : x);
 const maxBy = f => CH.reduce((x, y) => f(y) > f(x) ? y : x);
 const tag = h => `${L(H.indexOf(h))} · ${h.short}`;
-const fEff = CH.filter(h => !h.priceGuess).reduce((x, y) => y.effPpsqm < x.effPpsqm ? y : x), fDebt = minBy(h => h.brf.debtPerSqm), fSize = maxBy(h => h.size);
+const fEff = CH.filter(h => !h.priceGuess && h.effPpsqm != null).reduce((x, y) => y.effPpsqm < x.effPpsqm ? y : x), fDebt = CH.filter(h => h.brf.debtPerSqm != null).reduce((x, y) => y.brf.debtPerSqm < x.brf.debtPerSqm ? y : x), fSize = maxBy(h => h.size);
 const fSens = CH.filter(h => h.report).length ? minBy(h => h.report ? h.report.rateSensitivity : Infinity) : null;
 document.getElementById('facts').innerHTML = [
   ['实际单价最低（含协会债务）', nf(fEff.effPpsqm) + ' kr/m²', tag(fEff)],
@@ -397,7 +400,7 @@ document.getElementById('homeCards').innerHTML = H.map((h,i) => `
       <div class="letter">${L(i)}</div>
       <div class="price">${kr(h.price)}<small>${h.priceKind}</small></div></div>
     <div class="body">
-      <h3>${h.address}</h3><div class="where">${h.area} · ${h.brf.name}</div>
+      <h3>${h.address}</h3><div class="where">${h.area} · ${h.brf.name ?? '协会待确认'}</div>
       <div class="chips">
         <span class="chip">${h.rooms} 室</span><span class="chip">${nf(h.size,1)} m²</span>
         <span class="chip">${h.floor == null ? (h.floorNote || '楼层待补充') : `${h.floor}${h.floors ? '/' + h.floors : ''} 楼${h.elevator?' · 电梯':''}`}</span>
@@ -405,7 +408,7 @@ document.getElementById('homeCards').innerHTML = H.map((h,i) => `
         <span class="chip">${nf(h.ppsqm)} kr/m²</span>
         <span class="chip">${kr(h.fee)}/月${h.feeNote ? '（推算）' : ''}</span>
         ${h.brf.debtPerSqm > 15000 ? `<span class="chip warn">协会负债高</span>` : ''}
-        ${h.brfAge <= 5 ? `<span class="chip warn">新协会</span>` : ''}
+        ${h.brfAge != null && h.brfAge <= 5 ? `<span class="chip warn">新协会</span>` : ''}
         ${h.energyClass == null ? `<span class="chip warn">能源等级待补充</span>` : `<span class="chip">能源 ${h.energyClass}</span>`}
       </div>
       <div class="links">${h.url ? `<a href="${h.url}" target="_blank" rel="noopener">${h.urlLabel || 'Hemnet'} ↗</a>` : ''}<a href="${encodeURI(h.source)}" target="_blank">PDF 存档 ↗</a>${(h.extraPages || []).map(p => `<a href="${p.href}">${p.label} →</a>`).join('')}</div>
@@ -447,12 +450,12 @@ const ROWS = [
   ['相对区域均价', h => (h.vsArea>0?'+':'') + nf(h.vsArea,1) + '%', 'low', h => h.vsArea, `${REF.name} 均价 ${nf(REF.avgPricePerSqm)} kr/m²`],
   ['协会债务分摊', h => kr(h.debtShare), 'low', h => h.debtShare, '协会负债/m² × 面积'],
   ['实际价格（含债务）', h => kr(h.effPrice), 'low', h => h.effPrice],
-  ['实际单价（含债务）', h => nf(h.effPpsqm) + ' kr/m²', 'low', h => h.effPpsqm],
+  ['实际单价（含债务）', h => h.effPpsqm == null ? null : nf(h.effPpsqm) + ' kr/m²', 'low', h => h.effPpsqm],
   ...(EST ? [
   ['估价（区域均价 × 面积）', h => mkr(h.est),
     null, null, `${REF.name} 均价 ${nf(REF.avgPricePerSqm)} kr/m²<button type="button" class="est-tg" id="estTg" aria-expanded="false" aria-controls="estRow"><span class="ar">▶</span>估价是怎么算的</button>`],
   ['detail', '<tr class="est-row" id="estRow" hidden><td colspan="' + (H.length+1) + '"><div class="est-note" id="estNote"></div></td></tr>'],
-  ['考虑协会负债后', h => `<span style="font-family:var(--sans);font-size:14px;color:${h.brf.debtPerSqm >= 11000 ? 'var(--clay)' : h.brf.debtPerSqm < 9000 ? 'var(--pine)' : 'var(--ink-2)'}">${h.debtDir}</span><small style="display:block;font-family:var(--sans);font-size:11.5px;color:var(--ink-3);margin-top:2px">${h.debtWhy}</small>`,
+  ['考虑协会负债后', h => h.debtDir == null ? null : `<span style="font-family:var(--sans);font-size:14px;color:${h.brf.debtPerSqm >= 11000 ? 'var(--clay)' : h.brf.debtPerSqm < 9000 ? 'var(--pine)' : 'var(--ink-2)'}">${h.debtDir}</span><small style="display:block;font-family:var(--sans);font-size:11.5px;color:var(--ink-3);margin-top:2px">${h.debtWhy}</small>`,
     null, null, '缺区域平均负债数据，只判断方向'],
   ['价格 − 估价', h => (h.vsEst > 0 ? '+' : '−') + kr(Math.abs(h.vsEst)).replace(' kr', '') + ' kr', 'low', h => h.vsEst, '正数 = 价格高于估价；百分比见「相对区域均价」'],
   ] : []),
@@ -461,13 +464,13 @@ const ROWS = [
   ['月费折算', h => nf(h.feeSqmYear) + ' kr/m²·年', 'low', h => h.feeSqmYear, '本户月费 × 12 ÷ 面积'],
   ['运营费', h => h.opCostYear == null ? null : kr(h.opCostYear) + '/年', 'low', h => h.opCostYear],
   ['grp','协会 BRF'],
-  ['名称', h => `<span style="font-family:var(--sans)">${h.brf.name}</span>`],
-  ['拥有土地', h => h.brf.ownsLand ? '是' : '否（tomträtt）'],
-  ['户数', h => h.brf.units + ' 户', 'high', h => h.brf.units, '户数越多，大额维修分摊越分散'],
-  ['注册年份', h => `${h.brf.registered}（${h.brfAge} 年）`, 'high', h => h.brfAge],
-  ['协会负债 / m²', h => nf(h.brf.debtPerSqm) + ' kr', 'low', h => h.brf.debtPerSqm, '低于 5,000 很好，高于 15,000 偏高'],
-  ['协会平均年费 / m²', h => nf(h.brf.feePerSqmYear) + ' kr', 'low', h => h.brf.feePerSqmYear],
-  ['利率 +1% 对本户影响', h => '+' + kr(h.debtShare*0.01/12) + '/月', 'low', h => h.debtShare, '假设协会全部转嫁到月费'],
+  ['名称', h => h.brf.name == null ? null : `<span style="font-family:var(--sans)">${h.brf.name}</span>`],
+  ['拥有土地', h => h.brf.ownsLand == null ? null : h.brf.ownsLand ? '是' : '否（tomträtt）'],
+  ['户数', h => h.brf.units == null ? null : h.brf.units + ' 户', 'high', h => h.brf.units, '户数越多，大额维修分摊越分散'],
+  ['注册年份', h => h.brf.registered == null ? null : `${h.brf.registered}（${h.brfAge} 年）`, 'high', h => h.brfAge],
+  ['协会负债 / m²', h => h.brf.debtPerSqm == null ? null : nf(h.brf.debtPerSqm) + ' kr', 'low', h => h.brf.debtPerSqm, '低于 5,000 很好，高于 15,000 偏高'],
+  ['协会平均年费 / m²', h => h.brf.feePerSqmYear == null ? null : nf(h.brf.feePerSqmYear) + ' kr', 'low', h => h.brf.feePerSqmYear],
+  ['利率 +1% 对本户影响', h => h.debtShare == null ? null : '+' + kr(h.debtShare*0.01/12) + '/月', 'low', h => h.debtShare, '假设协会全部转嫁到月费'],
   ['grp','市场与看房'],
   ['Hemnet 浏览量', h => nf(h.visits), 'low', h => h.visits, '越低，竞价可能越少'],
   ['看房时间', h => h.viewing],
@@ -556,10 +559,10 @@ document.getElementById('bars').innerHTML = [
     ['审计意见', h => nn(h.report.audit, sp)],
     ['grp','负债与利率'],
     ['协会总负债', h => nn(h.report.debt, v => mio(v) + (h.report.debtNote ? `（${h.report.debtNote}）` : '') + ' · ' + (h.report.bank ?? '银行待定'))],
-    ['负债 / m² 住宅', h => nf(h.brf.debtPerSqm) + ' kr', 'low', h => h.brf.debtPerSqm],
+    ['负债 / m² 住宅', h => h.brf.debtPerSqm == null ? null : nf(h.brf.debtPerSqm) + ' kr', 'low', h => h.brf.debtPerSqm],
     ['平均利率', h => nn(h.report.avgRate, v => nf(v,2) + '%')],
     ['利率敏感度', h => nn(h.report.rateSensitivity, v => pct(v) + (h.report.rateSensNote ? `<small style="display:block;font-family:var(--sans);font-size:11.5px;color:var(--ink-3)">${h.report.rateSensNote}</small>` : '')), 'low', h => h.report.rateSensitivity, '平均利率 +1 个百分点，月费需上调的比例；10% 以下较好'],
-    ['本户：利率 +1%', h => '+' + kr(h.debtShare*0.01/12) + '/月', 'low', h => h.debtShare],
+    ['本户：利率 +1%', h => h.debtShare == null ? null : '+' + kr(h.debtShare*0.01/12) + '/月', 'low', h => h.debtShare],
     ['年摊还', h => nn(h.report.amortYear, v => `${kr(v)}（${nf(v/h.report.debt*100,1)}%）`), 'high', h => h.report.amortYear == null ? null : h.report.amortYear/h.report.debt],
     ['5 年后负债', h => nn(h.report.debtIn5y, mio)],
     ['grp','储蓄与流动性'],
@@ -580,7 +583,7 @@ document.getElementById('bars').innerHTML = [
   ];
   const IMD = { 'vatmarksvagen-33': 951180, 'fridensborgsvagen-111': 401176 };
   R.forEach(h => { h.imdEst = h.report && IMD[h.id] ? IMD[h.id] / h.report.resArea * h.size : null; });
-  const th = `<thead><tr><th></th>${R.map(h=>`<th><span class="l">${L(H.indexOf(h))}</span>${h.brf.name}<small style="display:block;font:11.5px var(--mono);color:var(--ink-3)">${h.report ? (h.report.year || 2025) + ' 年报' : '无年报'}</small></th>`).join('')}</tr></thead>`;
+  const th = `<thead><tr><th></th>${R.map(h=>`<th><span class="l">${L(H.indexOf(h))}</span>${h.brf.name ?? '协会待确认'}<small style="display:block;font:11.5px var(--mono);color:var(--ink-3)">${h.report ? (h.report.year || 2025) + ' 年报' : '无年报'}</small></th>`).join('')}</tr></thead>`;
   const tb = rows.map(r => {
     if (r[0]==='grp') return `<tr class="grp"><td colspan="${R.length+1}">${r[1]}</td></tr>`;
     const [label, fmt, better, val, sub] = r;
@@ -624,7 +627,7 @@ document.getElementById('bars').innerHTML = [
 
   // 发现
   const ico = { good:'+', warn:'!', bad:'!!', info:'i' };
-  document.getElementById('findings').innerHTML = R.map(h => `<div><h3><span class="l">${L(H.indexOf(h))}</span>${h.brf.name}</h3>
+  document.getElementById('findings').innerHTML = R.map(h => `<div><h3><span class="l">${L(H.indexOf(h))}</span>${h.brf.name ?? '协会待确认'}</h3>
     ${!h.report ? '<p class="na" style="color:var(--ink-3);font-size:13px">没有年报</p>' : h.report.findings.map(([t,x]) => `<div class="fd ${t}"><i>${ico[t]}</i><div>${x}</div></div>`).join('')}</div>`).join('');
 })();
 
@@ -678,7 +681,7 @@ function calc() {
     const intr = loan*rate/12, intrNet = intr*0.7, am = loan*amortRate(ltv)/12;
     const op = h.opMonth ?? 0;
     const total = intrNet + am + h.fee + op;
-    const stress = h.debtShare*shock/12;
+    const stress = h.debtShare == null ? null : h.debtShare*shock/12;   // 协会未知时没法算
     const diff = (P/h.price - 1)*100;
     if (document.activeElement !== inp) inp.value = nf(P);
     col.querySelector('.pm-diff').textContent = `${h.priceKind} ${nf(h.price)} · ${diff>=0?'+':''}${nf(diff,1)}%`;
@@ -688,7 +691,7 @@ function calc() {
     col.querySelector('dl').innerHTML = `
         <dt>首付（${nf(cash/P*100,1)}%）</dt><dd>${kr(cash)}</dd>
         <dt>贷款（${Math.round(ltv*100)}%）</dt><dd>${kr(loan)}</dd>
-        <dt>实际单价（含协会债务）</dt><dd>${nf((P + h.debtShare)/h.size)} kr/m²</dd>
+        <dt>实际单价（含协会债务）</dt><dd>${h.debtShare == null ? '<span style="color:var(--clay);font-family:var(--sans)">协会负债未知</span>' : nf((P + h.debtShare)/h.size) + ' kr/m²'}</dd>
         <dt class="sep">利息（税前）</dt><dd class="sep">${kr(intr)}</dd>
         <dt>利息（抵税后）</dt><dd>${kr(intrNet)}</dd>
         <dt>摊还 ${amortRate(ltv)*100}%</dt><dd>${kr(am)}</dd>
@@ -699,7 +702,7 @@ function calc() {
     if (cash < P*0.1) { if (!warn) { warn = document.createElement('div'); warn.className = 'down-warn'; col.querySelector('dl').after(warn); }
       warn.textContent = `首付不足房价的 10%：这套至少需要 ${kr(Math.ceil(P*0.1))}，还差 ${kr(P*0.1 - cash)}。银行不会按这个比例放贷。`; }
     else if (warn) warn.remove();
-    col.querySelector('.stress').innerHTML = `协会贷款利率 +${(shock*100).toFixed(1)}% → 月费可能增加 <b class="mono">${kr(stress)}</b>，合计约 <b class="mono">${nf(total+stress)} kr/月</b>`;
+    col.querySelector('.stress').innerHTML = stress == null ? '协会还没确认，算不出协会贷款利率上涨对月费的影响。' : `协会贷款利率 +${(shock*100).toFixed(1)}% → 月费可能增加 <b class="mono">${kr(stress)}</b>，合计约 <b class="mono">${nf(total+stress)} kr/月</b>`;
   });
 }
 ['bid','down','rate','shock'].forEach(id => $(id).addEventListener('input', () => { calc(); save(); }));

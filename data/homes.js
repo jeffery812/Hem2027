@@ -545,13 +545,13 @@ window.HOMES = [
       ["价格未公布", "这是 Länsförsäkringar 的 Försprång 预售房源，还没上 Hemnet，广告写「Price not specified」。页面上的 586 万是占位价（Brotorp 均价 55,300 × 106 m²），不是卖方报价；凡是用到价格的行都不参与比较。月供计算里可以输入经纪人给的价格。"],
       ["多少钱才划算", "本户分摊的协会贷款约 123 万。要让实际单价不高于 Dammtorps allé（64,032 kr/m²），价格要在约 555 万以下；不高于 Våtmarksvägen（68,308），要在约 601 万以下。如果和同街 Fridensborgsvägen 111 一样按约 61,500 kr/m² 报价（约 652 万），实际单价约 73,140，比 Morkullagatan 还贵。"],
       ["利率风险", "协会利率敏感度 14.01%。本户分摊约 123 万，协会利率每涨 1%，每月多约 1,028 kr，比 Dammtorps（约 777）多。2026-03 重新定息的 3,606 万原来是 2.03%，新利率会让 2026–2027 年的月费有上涨压力。"],
-      ["月费", "6,432 kr，加 Telia 150 kr 共 6,582 kr，在售五套里最低；折合 728 kr/m²·年，低于协会平均 831，大户型分摊比例偏低。热水另付约 470 kr/月（估）。"],
+      ["月费", "6,432 kr，加 Telia 150 kr 共 6,582 kr，在售房源里第二低（更正：之前写「在售五套里最低」；2026-12-03 加入的 Fridensborgsv. 60 月费 5,100 kr 更低）；折合 728 kr/m²·年，低于协会平均 831，大户型分摊比例偏低。热水另付约 470 kr/月（估）。"],
       ["生活", "顶层（5/5），有电梯，照片里是一个很大的转角露台，朝内院和 Ursvik 方向。2018 年建成，比 Dammtorps（2013）新。协会有两间客房、车库有空位、充电桩 38 个。"],
       ["下一步", "问经纪人：预期价格、平面图（卫生间数量、露台面积和朝向）、什么时候上市和看房；问协会：2026-03 重新定息后的利率、2027 年月费计划。"]
     ],
 
     pros: [
-      "月费 6,432 kr（+ Telia 150），在售房源里最低；折合 728 kr/m²·年",
+      "月费 6,432 kr（+ Telia 150），在售房源里第二低（只比 Fridensborgsv. 60 的 5,100 高）；折合 728 kr/m²·年",
       "顶层 5/5，有电梯，大转角露台；2018 年建成",
       "协会财务稳：股权比率 81%，经营现金流 354 万，每 m² 储蓄 257 kr（在售房源有数据的协会里最高），维修基金 462 万并每年存 306 万",
       "130 户，规模大；房产费免征到约 2031 年；50 年维修计划，近年没有大项目",
@@ -574,6 +574,71 @@ window.HOMES = [
       "看房时间；Hemnet 房源链接（目前没有）"
     ]
 
+  },
+
+  {
+    id: "fridensborgsvagen-60",
+    address: "Fridensborgsvägen 60, BV",
+    short: "Fridensborgsv. 60",
+    area: "Järvastaden, Solna",
+    url: "https://www.maklarhuset.se/bostad/sverige/stockholm/solna/fridensborgsvagen/585175",
+    urlLabel: "Mäklarhuset",       // Kommande försäljning：还没上 Hemnet
+    source: "docs/Fridensborgsvägen 60.pdf",
+    photo: "assets/fridensborgsvagen-60.jpg",   // 广告没有照片，封面就是平面图
+    tenure: "Bostadsrätt（äkta / oäkta 待确认）",   // 英文页把 upplåtelseform 机翻成「Tenancy agreement」；瑞典语页写 Bostadsrätt
+    rooms: 5,
+    size: 107,
+    price: 5917100,
+    priceGuess: true,              // 「Kommande försäljning」，没有价格：占位价 = Brotorp 均价 55,300 × 107 m²
+    priceNote: "未公布价格（Mäklarhuset 即将出售）；占位价 = Brotorp 均价 × 107 m²，仅供估算",
+    fee: 5100,
+    // 月费包含什么（暖气、水、宽带）广告没写
+    opCostYear: null,
+    floor: null, floors: null, elevator: null,
+    floorNote: "BV（bottenvåning，底层）；平面图上阳台有台阶下到露台，推测是略高的底层",
+    balconies: "2 个露台（uteplats）+ 1 个小阳台：客厅外一个大弧形露台；另一个在阳台下面，走台阶下去（平面图）",
+    orientation: null,
+    bathrooms: 2,                  // 平面图：浴室（浴缸 + 淋浴，放洗衣机烘干机）+ 卧室 3 旁的 WC/淋浴间
+    storage: "嵌入式衣柜、步入式衣帽间和储藏间（广告）；楼内储藏室没写",
+    parking: "有车库和车位，排队分配（kösystem）；价格没写",
+    energyClass: null,
+    built: null,
+    priceHistory: null,
+    brf: { name: null, units: null, registered: null, ownsLand: null, feePerSqmYear: null, debtPerSqm: null, report: null },
+    visits: null,                  // 还没上 Hemnet，没有浏览量
+    viewing: null,                 // 广告：「Inga visningar inbokade ännu」
+    broker: "Mäklarhuset Bromma/Solna/Sundbyberg（Kommande försäljning，未上 Hemnet）",
+
+    analysis: [
+      ["资料很少", "这是 Mäklarhuset 的「Kommande försäljning」（即将出售）房源，还没上 Hemnet。广告只有面积、房间数、楼层、月费和一张平面图：没有价格、没有协会名称、没有年报、没有照片和能源等级。页面上的 592 万是占位价（Brotorp 均价 55,300 × 107 m²），不是卖方报价；凡是用到价格或协会负债的行都显示「待补充」，不参与比较。"],
+      ["月费", "5,100 kr，折合 572 kr/m²·年，比在售其他房源低得多：比 Fridensborgsv. 131（728）低约 21%，每月比它少 1,332 kr。但月费低不一定便宜：可能是协会负债低，也可能是月费不含暖气或水，或者协会靠贷款压低月费。要等协会名称和年报才能判断。"],
+      ["协会负债是关键", "还不知道是哪个协会，所以算不出实际价格。本户 107 m²，协会负债每 1,000 kr/m² 的差别 ≈ 10.7 万。如果负债和 Fridensborgsv. 131 的协会一样（11,640 kr/m²），本户分摊约 125 万；和 Dammtorps 的协会一样（8,041），约 86 万。"],
+      ["生活", "底层，两个露台，适合有小孩、想要室外空间的家庭；平面图上 4 个卧室加客厅，两个卫生间（一个带浴缸），洗衣机和烘干机在浴室里，楼里还有洗衣房。底层的缺点是私密性、安全和采光，要看露台朝向和外面是不是路或公共通道。"],
+      ["下一步", "问经纪人：协会名称、预期价格、上市和看房时间、月费包含什么、露台朝向和面积、楼层（BV 是不是高于地面）；拿到协会名称后下载年报（årsredovisning）放进 docs/。"]
+    ],
+
+    pros: [
+      "月费 5,100 kr，折合 572 kr/m²·年，在售房源里最低（第二低是 Fridensborgsv. 111 的 711）",
+      "两个露台 + 一个小阳台，室外空间可能是在售房源里最多的（面积广告没写）",
+      "5 室，平面图上 4 个卧室；两个卫生间，其中一个带浴缸",
+      "洗衣机、烘干机在浴室里，楼内也有洗衣房；有车库和车位（排队）",
+      "离 Ulriksdal 通勤火车站约 450 m，Fridensborgsvägen 公交站约 110 m（广告里的距离）",
+      "还没上 Hemnet，现在联系经纪人可能少一些竞争"
+    ],
+    cons: [
+      "价格未公布：页面上的 592 万只是占位，实际价格要问经纪人",
+      "不知道是哪个协会：负债、利率风险、维修计划、财务状况都不知道，实际价格算不出来",
+      "月费低的原因不清楚：可能不含暖气或水，也可能是协会负债低；不能直接当成便宜",
+      "底层：私密性、安全和采光通常不如高层；能源等级和建成年份也没写",
+      "107 m²，比 Morkullagatan（110）、Våtmarksvägen（111.5）、Dammtorps（116）、Fridensborgsv. 111（130）都小，只比 Fridensborgsv. 131（106）大"
+    ],
+    verify: [
+      "协会名称和年报（årsredovisning）：负债每 m²、利率、贷款到期日、维修计划",
+      "预期价格；什么时候上 Hemnet 和看房",
+      "月费包含什么（暖气、水、宽带电视）；电费和热水每年多少",
+      "露台朝向、面积，外面是什么（路、公共通道还是内院）；BV 是否高于地面",
+      "能源等级、建成年份；车位排队要多久、多少钱"
+    ]
   }
 ];
 

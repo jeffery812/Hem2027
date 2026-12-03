@@ -39,7 +39,7 @@ window.GLOSSARY = [
         body: `<p>买 bostadsrätt 时，你不是只付了挂牌价：协会（BRF）自己也有银行贷款，这些贷款由所有住户通过月费一起还。按面积算，本户「间接背」的那部分就是债务分摊：</p>
 <p class="f">债务分摊 = 协会负债每 m² × 本户面积</p>
 <p>这笔钱不出现在挂牌价里，但会体现在月费里，利率上涨时月费也会跟着涨。比较两套房时，应该把它加回去看。</p>`,
-        example: (H, u) => H.map(h => `${h.short}：${u.nf(h.brf.debtPerSqm)} × ${u.nf(h.size, 1)} ≈ ${u.kr(h.debtShare)}`).join('<br>'),
+        example: (H, u) => H.filter(h => h.debtShare != null).map(h => `${h.short}：${u.nf(h.brf.debtPerSqm)} × ${u.nf(h.size, 1)} ≈ ${u.kr(h.debtShare)}`).join('<br>'),
       },
       {
         id: 'eff-price', term: '实际价格 / 实际单价', sv: 'Pris inklusive andel av skulden',
@@ -47,7 +47,7 @@ window.GLOSSARY = [
         short: '价格 + 协会债务分摊；更公平地比较不同协会的房子。',
         body: `<p class="f">实际价格 = 价格 + 协会债务分摊<br>实际单价 = 实际价格 ÷ 面积</p>
 <p>两套挂牌价一样的房子，如果一套的协会负债高得多，它实际上更贵：多出来的负债要通过月费慢慢还。实际单价把这一点算进去，是本页比较价格时最主要的指标。</p>`,
-        example: (H, u) => H.map(h => `${h.short}：${u.kr(h.price)} + ${u.kr(h.debtShare)} = ${u.kr(h.effPrice)}，即 ${u.nf(h.effPpsqm)} kr/m²`).join('<br>'),
+        example: (H, u) => H.filter(h => h.debtShare != null).map(h => `${h.short}：${u.kr(h.price)} + ${u.kr(h.debtShare)} = ${u.kr(h.effPrice)}，即 ${u.nf(h.effPpsqm)} kr/m²`).join('<br>'),
       },
       {
         id: 'estimate', term: '估价', sv: 'Uppskattat värde',
@@ -71,7 +71,7 @@ window.GLOSSARY = [
 </tbody></table>
 <p>5,000 和 15,000 是瑞典常用的经验线（各家说法略有不同）；中间三档是本页为了判断方向自己划的，不是官方标准。比如「负债中等（9,000–11,000）」的意思是：协会负债处在这一档，和一般协会差不多，估价不需要明显往上或往下调。</p>
 <p><b>调整幅度怎么估</b>：协会负债每差 1,000 kr/m²，本户就多（或少）背「面积 × 1,000 kr」。如果将来知道区域平均负债，就可以用 (本户负债 − 平均负债) × 面积 算出具体调整金额。</p>`,
-        example: (H, u) => H.map(h => `${h.short}：${u.nf(h.brf.debtPerSqm)} kr/m² → ${h.debtDir}；每 1,000 kr/m² ≈ ${u.kr(h.size * 1000)}`).join('<br>'),
+        example: (H, u) => H.filter(h => h.debtDir != null).map(h => `${h.short}：${u.nf(h.brf.debtPerSqm)} kr/m² → ${h.debtDir}；每 1,000 kr/m² ≈ ${u.kr(h.size * 1000)}`).join('<br>'),
       },
     ],
   },
@@ -122,7 +122,7 @@ window.GLOSSARY = [
 <p>所以在瑞典买房，相当于背了两份贷款。<b>个人房贷</b>：自己选银行、利率和固定期限。<b>协会贷款里属于本户的那一份</b>：你没法选，利率由协会理事会去谈，利率上涨时协会会提高月费，所有住户一起承担。这就是本页要把「协会债务分摊」加到价格上（见「实际价格」），也要读协会年报的原因。</p>
 <p><b>这种设计的利弊</b>。好处：挂牌价更低，首付门槛更低；楼的维修费由协会统一安排和存钱。坏处：两份债都要承担利率风险，其中协会那份你控制不了；开发商可以把挂牌价做低、协会负债做高，让房子看起来便宜；邻居欠月费、商铺空置这类问题，最后由全体住户分担。</p>
 <p>瑞典也有和中国类似的独立产权公寓（ägarlägenhet）和独栋房子（villa），这两种都只有个人房贷，没有协会负债；但在斯德哥尔摩，公寓绝大多数是 bostadsrätt。</p>`,
-        example: (H, u) => H.map(h => `${h.short}：${h.priceKind}价 ${u.mkr(h.price)}（你直接付）+ 协会债务分摊 ${u.mkr(h.debtShare)}（通过月费还）= 实际 ${u.mkr(h.effPrice)}`).join('<br>'),
+        example: (H, u) => H.filter(h => h.debtShare != null).map(h => `${h.short}：${h.priceKind}价 ${u.mkr(h.price)}（你直接付）+ 协会债务分摊 ${u.mkr(h.debtShare)}（通过月费还）= 实际 ${u.mkr(h.effPrice)}`).join('<br>'),
       },
       {
         id: 'akta', term: '真协会', sv: 'Äkta bostadsrättsförening',
@@ -151,7 +151,7 @@ window.GLOSSARY = [
         labels: ['拥有土地'],
         short: '协会是否自己拥有楼下的土地；不拥有时要每年付地租。',
         body: `<p>协会拥有土地（äganderätt）最好。如果是 tomträtt，土地属于市政府，协会每年要付地租（tomträttsavgäld），地租会定期重新谈判，可能大幅上涨，最后体现在月费里。</p>`,
-        example: (H) => H.map(h => `${h.short}：${h.brf.ownsLand ? '协会拥有土地' : 'tomträtt（地租）'}`).join('<br>'),
+        example: (H) => H.map(h => `${h.short}：${h.brf.ownsLand == null ? '协会未确认' : h.brf.ownsLand ? '协会拥有土地' : 'tomträtt（地租）'}`).join('<br>'),
       },
       {
         id: 'debt', term: '协会负债', sv: 'Föreningens lån / belåning per kvm',
@@ -163,7 +163,7 @@ window.GLOSSARY = [
 <p>按每 m² 表示，是为了方便比较大小不同的协会，也方便算出本户的那一份（见「协会债务分摊」）。</p>
 <p><b>高低怎么看</b>：常见的经验是低于 5,000 kr/m² 很好，超过 15,000 偏高（不同来源的界线略有不同）。新建的协会通常负债较高，因为楼是借钱建的，之后再慢慢摊还；老协会经过多年摊还，负债往往更低。本页对估价的方向判断用了更细的分档，见「考虑协会负债后」。</p>
 <p><b>为什么重要</b>：负债越高，协会利息支出越大，对利率越敏感（见「利率敏感度」），月费上涨的空间也越大。买家在出价时一般会把它考虑进去。</p>`,
-        example: (H, u) => H.map(h => `${h.short}（${h.brf.name}）：${u.nf(h.brf.debtPerSqm)} kr/m²${h.report ? `，总负债 ${u.nf(h.report.debt / 1e6, 1)} Mkr` : ''}`).join('<br>'),
+        example: (H, u) => H.filter(h => h.brf.debtPerSqm != null).map(h => `${h.short}（${h.brf.name}）：${u.nf(h.brf.debtPerSqm)} kr/m²${h.report ? `，总负债 ${u.nf(h.report.debt / 1e6, 1)} Mkr` : ''}`).join('<br>'),
       },
       {
         id: 'avg-rate', term: '平均利率与贷款到期', sv: 'Genomsnittlig ränta / villkorsändringsdag',
@@ -185,7 +185,7 @@ window.GLOSSARY = [
         short: '协会利率涨 1 个百分点，本户月费大约多出多少。',
         body: `<p class="f">本户每月多付 ≈ 协会债务分摊 × 1% ÷ 12</p>
 <p>假设协会把多出来的利息全部转嫁到月费。这是本页自己算的，用来把「利率敏感度」换成本户每个月的金额。</p>`,
-        example: (H, u) => H.map(h => `${h.short}：${u.kr(h.debtShare)} × 1% ÷ 12 ≈ +${u.kr(h.debtShare * 0.01 / 12)}/月`).join('<br>'),
+        example: (H, u) => H.filter(h => h.debtShare != null).map(h => `${h.short}：${u.kr(h.debtShare)} × 1% ÷ 12 ≈ +${u.kr(h.debtShare * 0.01 / 12)}/月`).join('<br>'),
       },
       {
         id: 'amort-brf', term: '协会摊还', sv: 'Amortering',

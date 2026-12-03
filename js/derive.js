@@ -8,14 +8,15 @@ const mkr = n => (n/1e6).toLocaleString('sv-SE',{minimumFractionDigits:2,maximum
 // 派生指标
 H.forEach(h => {
   h.ppsqm = h.price / h.size;
-  h.debtShare = h.brf.debtPerSqm * h.size;
-  h.effPrice = h.price + h.debtShare;
-  h.effPpsqm = h.effPrice / h.size;
+  // 还不知道是哪个协会时 debtPerSqm 为 null：这些值也是 null（显示「待补充」），不能按 0 算
+  h.debtShare = h.brf.debtPerSqm == null ? null : h.brf.debtPerSqm * h.size;
+  h.effPrice = h.debtShare == null ? null : h.price + h.debtShare;
+  h.effPpsqm = h.effPrice == null ? null : h.effPrice / h.size;
   h.feeSqmYear = h.fee * 12 / h.size;
   h.opMonth = h.opCostYear != null ? h.opCostYear / 12 : null;
   h.priceKind = h.status === 'sold' ? '成交' : h.priceGuess ? '推测' : '起拍';
   h.vsArea = (h.ppsqm / REF.avgPricePerSqm - 1) * 100;
-  h.brfAge = 2026 - h.brf.registered;
+  h.brfAge = h.brf.registered == null ? null : 2026 - h.brf.registered;
 });
 
 // 估价：区域均价 × 本户面积（区域均价不含协会负债信息）
@@ -34,7 +35,9 @@ const DEBT_BANDS = [
   [Infinity, '↓ 应低于估价', '负债高（超过 15,000）'],
 ];
 H.forEach(h => {
-  const d = h.brf.debtPerSqm, b = DEBT_BANDS.find(x => d < x[0]);
+  const d = h.brf.debtPerSqm;
+  if (d == null) { h.debtDir = null; h.debtWhy = '协会还没确认，负债未知'; return; }
+  const b = DEBT_BANDS.find(x => d < x[0]);
   h.debtDir = b[1];
   h.debtWhy = `${b[2]}，本户 ${nf(d)} kr/m²；每 1,000 kr/m² 负债差 ≈ ${nf(h.size * 1000 / 1e4, 1)} 万`;
 });
