@@ -185,6 +185,38 @@ td.tbd{color:var(--ink-3);font-style:italic}
 .rec-t{width:100%;table-layout:fixed;margin-top:26px}
 .rec-t thead th:first-child,.rec-t tbody th{width:280px}
 .rec-n{font-size:13px;color:var(--ink-3);margin:12px 0 0}
+/* 09 按我的条件：用户偏好 + 据此的推荐 */
+.fit{border-top:2px solid var(--ink);margin-bottom:56px}
+.fit-h{display:flex;align-items:baseline;gap:14px;padding:16px 0 4px}
+.fit-h h3{font:500 22px/1.25 var(--serif);margin:0}
+.fit-h span{font:11px var(--mono);letter-spacing:.12em;color:var(--ink-3)}
+.prefs{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:0;margin:14px 0 22px;border:1px solid var(--rule);background:var(--card)}
+.pref{padding:12px 14px;border-right:1px solid var(--rule)}
+.pref:last-child{border-right:0}
+.pref .k{font:10.5px var(--mono);letter-spacing:.14em;color:var(--ink-3);margin-bottom:6px}
+.pref .v{font:500 16px/1.3 var(--serif);color:var(--pine)}
+.pref .s{font-size:12px;color:var(--ink-2);margin-top:4px;line-height:1.5}
+.fit-t{width:100%;table-layout:fixed}
+.fit-t thead th:first-child,.fit-t tbody th{width:230px}
+.fit-t td{font-size:13.5px;line-height:1.55}
+.fit-t .y::before{content:'✓ ';color:var(--pine-2);font-weight:600}
+.fit-t .n::before{content:'✗ ';color:var(--clay);font-weight:600}
+.fit-t .m::before{content:'△ ';color:var(--sun);font-weight:600}
+.fit-t .q::before{content:'? ';color:var(--ink-3);font-weight:600}
+.fit-t .n{color:var(--ink-2)}
+.fit-t tr.verdict-row td{font-weight:500}
+.fit-body{display:grid;grid-template-columns:1.25fr 1fr;gap:0;margin-top:26px;border-top:1px solid var(--rule)}
+.fit-body>div{padding:20px 22px 6px 0}
+.fit-body>div+div{padding-left:26px;border-left:1px solid var(--rule)}
+.fit-body h4{font:500 17px var(--serif);margin:0 0 10px}
+.fit-body p,.fit-body li{font-size:14.5px;line-height:1.75}
+.fit-body p{margin:0 0 10px}
+.fit-body ol{margin:0 0 12px;padding-left:20px}
+.fit-body .pick{display:inline-block;font:500 11px var(--mono);letter-spacing:.16em;padding:3px 8px;background:var(--pine);color:var(--paper);margin-bottom:10px}
+.fit-body .pick.b{background:var(--paper-2);color:var(--ink-2)}
+.fit-body .l,.fit-t .l{font:500 12px var(--mono);color:var(--clay);margin:0 5px 0 2px}
+.rec-sub{font:500 22px/1.25 var(--serif);margin:0 0 4px}
+.rec-sub+p{font-size:13px;color:var(--ink-3);margin:0 0 14px}
 /* 私人房源开关（页脚） */
 footer{position:relative}
 .pv{position:absolute;right:0;bottom:0}
@@ -349,7 +381,58 @@ footer{margin-top:80px;padding-top:16px;border-top:1px solid var(--ink);font:12p
   </section>
 
   <section id="rec">
-    <div class="sec-h"><span class="no">09</span><h2>推荐</h2><p>在已公布价格的四套之间排名，假设 Fridensborgsvägen 111 能谈到 700 万；Fridensborgsvägen 131 和 Fridensborgsvägen 60 价格未公布，单列在最后：131 给出划算的价格线，60 连协会都还不知道。手写于 2026-12-03（加入 Fridensborgsvägen 60 后更新），数据变了要重写。</p></div>
+    <div class="sec-h"><span class="no">09</span><h2>推荐</h2><p>上半部分「按我的条件」根据 2026-12-03 问答里的偏好（预算、楼层、新楼、卫生间等）给出个人推荐；下半部分「纯按数据的排名」在已公布价格的四套之间排名，假设 Fridensborgsvägen 111 能谈到 700 万；Fridensborgsvägen 131 和 Fridensborgsvägen 60 价格未公布，单列在最后：131 给出划算的价格线，60 连协会都还不知道。手写于 2026-12-03（加入 Fridensborgsvägen 60 后更新），数据变了要重写。</p></div>
+    <div class="fit">
+      <div class="fit-h"><h3>按我的条件</h3><span>2026-12-03 问答 · 偏好变了要重写</span></div>
+      <div class="prefs">
+        <div class="pref"><div class="k">预算</div><div class="v">约 650 万</div><div class="s">成交价，不含协会债务；竞价超过就放手</div></div>
+        <div class="pref"><div class="k">楼层</div><div class="v">偏好高楼层</div><div class="s">底层可以接受，但要扣分</div></div>
+        <div class="pref"><div class="k">入住</div><div class="v">2027 年 3–4 月</div><div class="s">所有房源时间上都可行</div></div>
+        <div class="pref"><div class="k">月费风险</div><div class="v">中等可接受</div><div class="s">新协会、中等负债不直接排除</div></div>
+        <div class="pref"><div class="k">必须有</div><div class="v">2 个卫生间</div><div class="s">硬性条件</div></div>
+        <div class="pref"><div class="k">强烈偏好</div><div class="v">2016 年后的楼</div><div class="s">不是硬性：旧一点但更划算也可以</div></div>
+      </div>
+      <div class="tbl-wrap"><table class="fit-t">
+        <thead><tr><th></th><th><span class="l" data-letter="fridensborgsvagen-131">E</span>Fridensborgsv. 131</th><th><span class="l" data-letter="morkullagatan-6">C</span>Morkullagatan 6</th><th><span class="l" data-letter="vatmarksvagen-33">A</span>Våtmarksvägen 33</th><th><span class="l" data-letter="dammtorps-alle-4">D</span>Dammtorps allé 4</th><th><span class="l" data-letter="fridensborgsvagen-60">F</span>Fridensborgsv. 60</th><th><span class="l" data-letter="fridensborgsvagen-111">B</span>Fridensborgsv. 111</th></tr></thead>
+        <tbody>
+          <tr><th>650 万预算</th><td class="y">价格未公布；Försprång 可以在上市前直接谈</td><td class="y">649.5 万；卖方是转让预售合同的个人，竞争可能少</td><td class="m">起拍价就是上限，一竞价就超</td><td class="n">2022 年 680 万成交过、浏览量 964，很可能被抬过 650 万</td><td class="q">价格未公布</td><td class="n">起拍 799.5 万</td></tr>
+          <tr><th>高楼层</th><td class="y">顶层 5/5</td><td class="y">5/6</td><td class="m">3/5</td><td class="n">推测底层</td><td class="n">底层（BV）</td><td class="y">5/6</td></tr>
+          <tr><th>2016 年后的楼</th><td class="y">2018</td><td class="y">2027 新楼</td><td class="n">2014</td><td class="n">2013</td><td class="q">没写</td><td class="y">2024</td></tr>
+          <tr><th>2 个卫生间（必须）</th><td class="q">不知道，没有平面图</td><td class="y">有</td><td class="y">有</td><td class="y">有</td><td class="y">有（平面图）</td><td class="q">没写</td></tr>
+          <tr><th>中等月费风险</th><td class="y">负债 11,640 kr/m²；äkta，有 8 年运营记录</td><td class="m">负债约 15,497 kr/m²；oäkta、JM 指定理事会、月费只是预算</td><td class="y">负债 10,057，最稳之一</td><td class="y">负债 8,041，最低</td><td class="q">协会未知</td><td class="n">负债 16,790，最高</td></tr>
+          <tr class="verdict-row"><th>结论</th><td>首选，先确认两件事</td><td>备选</td><td>只在没人竞价时考虑</td><td>不花精力</td><td>等协会和价格；底层扣分</td><td>超预算</td></tr>
+        </tbody>
+      </table></div>
+      <div class="fit-body">
+        <div>
+          <span class="pick">首选</span>
+          <h4><span class="l" data-letter="fridensborgsvagen-131">E</span>Fridensborgsvägen 131：同样满足条件，比 Morkullagatan 更省钱</h4>
+          <p>两套都满足高楼层、新楼、入住时间，差别在钱和确定性：</p>
+          <ol>
+            <li>本户分摊的协会贷款 123 万 vs 170 万，少约 47 万。同样 649.5 万的价格，含债务的实际单价 72,915 vs 74,542 kr/m²；价格在约 <b>667 万</b>以下，它都比 Morkullagatan 便宜。</li>
+            <li>650 万时，每月利息（抵税后）加月费约 16,200 kr，Morkullagatan 约 16,530 kr（首付 100 万、房贷 3%，都含强制 Telia）。协会利率 +2%，本户每月多付 2,060 vs 2,840 kr。</li>
+            <li>äkta 协会、有 8 年运营和年报，储蓄 257 kr/m² 是有年报的协会里最高；Morkullagatan 是 oäkta、JM 控制理事会、月费只是成本计算书的预算。</li>
+          </ol>
+          <p>代价：面积 106 m²，比 Morkullagatan 小 4 m²；没有全新房的感觉，也没有 14.7 万的 JM 选配。</p>
+          <p><b>先确认两件事</b>：① 有没有 2 个卫生间（没有就出局，改选 Morkullagatan）；② 价格——低于约 600 万很划算，600–650 万仍比 Morkullagatan 好，高于 650 万超预算。</p>
+        </div>
+        <div>
+          <span class="pick b">备选</span>
+          <h4><span class="l" data-letter="morkullagatan-6">C</span>Morkullagatan 6</h4>
+          <p>新楼、5/6 楼、2 个卫生间、2027-03-17 交房正好对上入住时间，价格就在预算上。风险是新协会：负债高、月费只是预算、目前是 oäkta，你能接受中等风险，所以留作备选。</p>
+          <h4 style="margin-top:14px">其他几套</h4>
+          <p><span class="l" data-letter="vatmarksvagen-33">A</span>Våtmarksvägen 数据稳妥，但楼是 2014 年的，3 楼，预算没有竞价空间。<span class="l" data-letter="dammtorps-alle-4">D</span>Dammtorps 按数据最好，按你的条件最不合适：可能超预算、底层、2013 年的楼。<span class="l" data-letter="fridensborgsvagen-60">F</span>Fridensborgsvägen 60 月费最低、有两个卫生间，但是底层，协会和建成年份都不知道，等资料再看。<span class="l" data-letter="fridensborgsvagen-111">B</span>Fridensborgsvägen 111 超预算。</p>
+          <h4 style="margin-top:14px">下一步</h4>
+          <ol>
+            <li>这周联系 Länsförsäkringar：价格、平面图（卫生间、露台朝向）、看房时间，说明想在上市前出价。</li>
+            <li>保留 Morkullagatan：等 Erik Olsson 回复利率假设、卖出套数和 äkta 时间。</li>
+            <li>问 Mäklarhuset：Fridensborgsvägen 60 的协会名称、价格和建成年份。</li>
+          </ol>
+        </div>
+      </div>
+    </div>
+    <h3 class="rec-sub">纯按数据的排名</h3>
+    <p>不考虑个人偏好，只看含债务的价格、协会负债和利率风险。</p>
     <div class="rec">
       <div class="rec-ranks">
         <article class="rk rk-1"><div class="rk-k">最推荐 · 先看房</div><h3><span class="l" data-letter="dammtorps-alle-4">D</span>Dammtorps allé 4</h3>
