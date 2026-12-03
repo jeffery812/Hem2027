@@ -190,7 +190,7 @@ td.tbd{color:var(--ink-3);font-style:italic}
 .fit-h{display:flex;align-items:baseline;gap:14px;padding:16px 0 4px}
 .fit-h h3{font:500 22px/1.25 var(--serif);margin:0}
 .fit-h span{font:11px var(--mono);letter-spacing:.12em;color:var(--ink-3)}
-.prefs{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:0;margin:14px 0 22px;border:1px solid var(--rule);background:var(--card)}
+.prefs{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:0;margin:14px 0 22px;border:1px solid var(--rule);background:var(--card)}
 .pref{padding:12px 14px;border-right:1px solid var(--rule)}
 .pref:last-child{border-right:0}
 .pref .k{font:10.5px var(--mono);letter-spacing:.14em;color:var(--ink-3);margin-bottom:6px}
@@ -199,6 +199,7 @@ td.tbd{color:var(--ink-3);font-style:italic}
 .fit-t{width:100%;table-layout:fixed}
 .fit-t thead th:first-child,.fit-t tbody th{width:230px}
 .fit-t td{font-size:13.5px;line-height:1.55}
+.fit-t tbody th small{display:block;font-size:11.5px;color:var(--ink-3);font-weight:normal}
 .fit-t .y::before{content:'✓ ';color:var(--pine-2);font-weight:600}
 .fit-t .n::before{content:'✗ ';color:var(--clay);font-weight:600}
 .fit-t .m::before{content:'△ ';color:var(--sun);font-weight:600}
@@ -391,42 +392,46 @@ footer{margin-top:80px;padding-top:16px;border-top:1px solid var(--ink);font:12p
         <div class="pref"><div class="k">月费风险</div><div class="v">中等可接受</div><div class="s">新协会、中等负债不直接排除</div></div>
         <div class="pref"><div class="k">必须有</div><div class="v">2 个卫生间</div><div class="s">硬性条件</div></div>
         <div class="pref"><div class="k">强烈偏好</div><div class="v">2016 年后的楼</div><div class="s">不是硬性：旧一点但更划算也可以</div></div>
+        <div class="pref"><div class="k">居住品质</div><div class="v">位置和空间</div><div class="s">新房、朝向、近车站、楼下公园、附近学校、层高</div></div>
       </div>
       <div class="tbl-wrap"><table class="fit-t">
-        <thead><tr><th></th><th><span class="l" data-letter="fridensborgsvagen-131">E</span>Fridensborgsv. 131</th><th><span class="l" data-letter="morkullagatan-6">C</span>Morkullagatan 6</th><th><span class="l" data-letter="vatmarksvagen-33">A</span>Våtmarksvägen 33</th><th><span class="l" data-letter="dammtorps-alle-4">D</span>Dammtorps allé 4</th><th><span class="l" data-letter="fridensborgsvagen-60">F</span>Fridensborgsv. 60</th><th><span class="l" data-letter="fridensborgsvagen-111">B</span>Fridensborgsv. 111</th></tr></thead>
+        <thead><tr><th></th><th><span class="l" data-letter="morkullagatan-6">C</span>Morkullagatan 6</th><th><span class="l" data-letter="fridensborgsvagen-131">E</span>Fridensborgsv. 131</th><th><span class="l" data-letter="vatmarksvagen-33">A</span>Våtmarksvägen 33</th><th><span class="l" data-letter="dammtorps-alle-4">D</span>Dammtorps allé 4</th><th><span class="l" data-letter="fridensborgsvagen-60">F</span>Fridensborgsv. 60</th><th><span class="l" data-letter="fridensborgsvagen-111">B</span>Fridensborgsv. 111</th></tr></thead>
         <tbody>
-          <tr><th>650 万预算</th><td class="y">价格未公布；Försprång 可以在上市前直接谈</td><td class="y">649.5 万；卖方是转让预售合同的个人，竞争可能少</td><td class="m">起拍价就是上限，一竞价就超</td><td class="n">2022 年 680 万成交过、浏览量 964，很可能被抬过 650 万</td><td class="q">价格未公布</td><td class="n">起拍 799.5 万</td></tr>
-          <tr><th>高楼层</th><td class="y">顶层 5/5</td><td class="y">5/6</td><td class="m">3/5</td><td class="n">推测底层</td><td class="n">底层（BV）</td><td class="y">5/6</td></tr>
-          <tr><th>2016 年后的楼</th><td class="y">2018</td><td class="y">2027 新楼</td><td class="n">2014</td><td class="n">2013</td><td class="q">没写</td><td class="y">2024</td></tr>
-          <tr><th>2 个卫生间（必须）</th><td class="q">不知道，没有平面图</td><td class="y">有</td><td class="y">有</td><td class="y">有</td><td class="y">有（平面图）</td><td class="q">没写</td></tr>
-          <tr><th>中等月费风险</th><td class="y">负债 11,640 kr/m²；äkta，有 8 年运营记录</td><td class="m">负债约 15,497 kr/m²；至少一年内 oäkta、JM 指定理事会、月费只是预算；72/78 已售</td><td class="y">负债 10,057，最稳之一</td><td class="y">负债 8,041，最低</td><td class="q">协会未知</td><td class="n">负债 16,790，最高</td></tr>
-          <tr class="verdict-row"><th>结论</th><td>首选，先确认两件事</td><td>备选</td><td>只在没人竞价时考虑</td><td>不花精力</td><td>等协会和价格；底层扣分</td><td>超预算</td></tr>
+          <tr><th>650 万预算</th><td class="y">649.5 万；卖方是转让预售合同的个人，竞争可能少</td><td class="y">价格未公布；Försprång 可以在上市前直接谈</td><td class="m">起拍价就是上限，一竞价就超</td><td class="n">2022 年 680 万成交过、浏览量 964，很可能被抬过 650 万</td><td class="q">价格未公布</td><td class="n">起拍 799.5 万</td></tr>
+          <tr><th>高楼层</th><td class="y">5/6</td><td class="y">顶层 5/5</td><td class="m">3/5</td><td class="n">推测底层</td><td class="n">底层（BV）</td><td class="y">5/6</td></tr>
+          <tr><th>2016 年后的楼</th><td class="y">2027 全新</td><td class="y">2018</td><td class="n">2014</td><td class="n">2013</td><td class="q">没写</td><td class="y">2024</td></tr>
+          <tr><th>2 个卫生间（必须）</th><td class="y">有</td><td class="q">不知道，没有平面图</td><td class="y">有</td><td class="y">有</td><td class="y">有（平面图）</td><td class="q">没写</td></tr>
+          <tr><th>中等月费风险</th><td class="m">负债约 15,497 kr/m²；至少一年内 oäkta、JM 指定理事会、月费只是预算；72/78 已售</td><td class="y">负债 11,640 kr/m²；äkta，有 8 年运营记录</td><td class="y">负债 10,057，最稳之一</td><td class="y">负债 8,041，最低</td><td class="q">协会未知</td><td class="n">负债 16,790，最高</td></tr>
+          <tr><th>层高</th><td class="y">卧室、客厅 2.85 m（待书面核实）</td><td class="q">没写，顶层看房时量</td><td class="q">没写（多半约 2.5 m）</td><td class="y">3 m（广告）</td><td class="q">没写</td><td class="y">部分 2.85 m</td></tr>
+          <tr><th>位置和朝向<small>你实地了解的</small></th><td class="y">朝向好（大阳台朝西、对内院）、离车站近、楼下公园绿地、前后都是学校</td><td class="m">内院和 Ursvik 方向；露台朝向待查</td><td class="q">—</td><td class="q">—</td><td class="q">—</td><td class="q">—</td></tr>
+          <tr class="verdict-row"><th>结论</th><td>首选</td><td>备选 · 价格参照</td><td>只在没人竞价时考虑</td><td>不花精力</td><td>等协会和价格；底层扣分</td><td>超预算</td></tr>
         </tbody>
       </table></div>
       <div class="fit-body">
         <div>
           <span class="pick">首选</span>
-          <h4><span class="l" data-letter="fridensborgsvagen-131">E</span>Fridensborgsvägen 131：同样满足条件，比 Morkullagatan 更省钱</h4>
-          <p>两套都满足高楼层、新楼、入住时间，差别在钱和确定性：</p>
+          <h4><span class="l" data-letter="morkullagatan-6">C</span>Morkullagatan 6：居住品质最好，多付的钱不多</h4>
+          <p>不考虑价格时你最想要这套：全新、朝向好、离车站近、楼下是公园绿地、前后都是学校，卧室和客厅层高 2.85 m。这些量化不了，但每天都用得上。按同价 649.5 万和 <span class="l" data-letter="fridensborgsvagen-131">E</span>Fridensborgsvägen 131 比，为这些要多付的是：</p>
           <ol>
-            <li>本户分摊的协会贷款 123 万 vs 170 万，少约 47 万。同样 649.5 万的价格，含债务的实际单价 72,915 vs 74,542 kr/m²；价格在约 <b>667 万</b>以下，它都比 Morkullagatan 便宜。</li>
-            <li>650 万时，每月利息（抵税后）加月费约 16,200 kr，Morkullagatan 约 16,530 kr（首付 100 万、房贷 3%，都含强制 Telia）。协会利率 +2%，本户每月多付 2,060 vs 2,840 kr。</li>
-            <li>äkta 协会、有 8 年运营和年报，储蓄 257 kr/m² 是有年报的协会里最高；Morkullagatan 是 oäkta、JM 控制理事会、月费只是成本计算书的预算。</li>
+            <li>每月利息（抵税后）加月费多约 <b>330 kr</b>（16,530 vs 16,200 kr，首付 100 万、房贷 3%，都含强制 Telia），一年约 4,000 kr。</li>
+            <li>oäkta：卖旧房的收益可能不能延期交税（uppskov），那笔税要提前交；按利息算每年约 2,000 kr 量级（见术语表「真协会」）。</li>
+            <li>风险：协会利率 +2% 时，本户每月多付 2,840 vs 2,060 kr；本户分摊的协会贷款多约 47 万（已体现在月费和利率风险里，不重复计算）。</li>
           </ol>
-          <p>代价：面积 106 m²，比 Morkullagatan 小 4 m²；没有全新房的感觉，也没有 14.7 万的 JM 选配。</p>
-          <p><b>先确认两件事</b>：① 有没有 2 个卫生间（没有就出局，改选 Morkullagatan）；② 价格——低于约 600 万很划算，600–650 万仍比 Morkullagatan 好，高于 650 万超预算。</p>
+          <p>正常情况下每年约多 6,000 kr，加上更高的加息风险。为这些居住品质，这个代价是合理的。如果 <span class="l" data-letter="fridensborgsvagen-131">E</span>Fridensborgsvägen 131 报价明显低于 649.5 万（每低 10 万，每月利息约少 175 kr），差距会拉大，到时再比。</p>
+          <p><b>要盯住三件事</b>：① 成本计算书假设的贷款利率具体是多少——月费跟着利率走，假设越低，交房后上调空间越大；② 问 Skatteverket，oäkta 判断看买入、交房还是评税年度；③ 转让合同写明 JM 同意、交房时不再向 JM 另付任何款项，开发商回购剩余 6 套的承诺要书面依据。另外核实层高 2.85 m（平面图或经纪人书面）。</p>
+          <p style="font-size:13px;color:var(--clay)">更正（2026-12-03）：这里之前写的首选是 Fridensborgsvägen 131、备选 Morkullagatan 6，只按钱和协会确定性排。之后你补充了 Morkullagatan 6 的位置、朝向、层高等优点，算过代价后改成以它为首选。</p>
         </div>
         <div>
-          <span class="pick b">备选</span>
-          <h4><span class="l" data-letter="morkullagatan-6">C</span>Morkullagatan 6</h4>
-          <p>新楼、5/6 楼、2 个卫生间、2027-03-17 交房正好对上入住时间，价格就在预算上。风险是新协会：负债高、月费只是预算并会跟着利率走、至少未来一年仍是 oäkta，你能接受中等风险，所以留作备选。销售风险基本解除：78 套只剩 6 套，卖不出由开发商回购（经纪人 2026-12-03）。</p>
+          <span class="pick b">备选 · 价格参照</span>
+          <h4><span class="l" data-letter="fridensborgsvagen-131">E</span>Fridensborgsvägen 131</h4>
+          <p>顶层、2018 年楼、äkta 协会、储蓄最高、月费更低，财务上比 Morkullagatan 稳。它的作用是价格参照，以及 Morkullagatan 谈不成时的后路；前提仍是有 2 个卫生间、价格不超过 650 万。面积 106 m²，比 Morkullagatan 小 4 m²。</p>
           <h4 style="margin-top:14px">其他几套</h4>
-          <p><span class="l" data-letter="vatmarksvagen-33">A</span>Våtmarksvägen 数据稳妥，但楼是 2014 年的，3 楼，预算没有竞价空间。<span class="l" data-letter="dammtorps-alle-4">D</span>Dammtorps 按数据最好，按你的条件最不合适：可能超预算、底层、2013 年的楼。<span class="l" data-letter="fridensborgsvagen-60">F</span>Fridensborgsvägen 60 月费最低、有两个卫生间，但是底层，协会和建成年份都不知道，等资料再看。<span class="l" data-letter="fridensborgsvagen-111">B</span>Fridensborgsvägen 111 超预算。</p>
+          <p><span class="l" data-letter="vatmarksvagen-33">A</span>Våtmarksvägen 数据稳妥，但楼是 2014 年的，3 楼，预算没有竞价空间。<span class="l" data-letter="dammtorps-alle-4">D</span>Dammtorps 按数据最好，层高 3 m，但按你的条件最不合适：可能超预算、底层、2013 年的楼。<span class="l" data-letter="fridensborgsvagen-60">F</span>Fridensborgsvägen 60 月费最低、有两个卫生间，但是底层，协会和建成年份都不知道。<span class="l" data-letter="fridensborgsvagen-111">B</span>Fridensborgsvägen 111 超预算。</p>
           <h4 style="margin-top:14px">下一步</h4>
           <ol>
-            <li>这周联系 Länsförsäkringar：价格、平面图（卫生间、露台朝向）、看房时间，说明想在上市前出价。</li>
-            <li>保留 Morkullagatan：经纪人已回复（78 套只剩 6 套、卖不出由开发商回购；未来一年仍是 oäkta；利率不涨月费不会大涨）。还要假设利率的具体数字，oäkta 期间的税务影响问 Skatteverket。</li>
-            <li>问 Mäklarhuset：Fridensborgsvägen 60 的协会名称、价格和建成年份。</li>
+            <li>Morkullagatan：向 Erik Olsson 要假设利率的数字和层高、回购承诺的书面依据；问 Skatteverket oäkta 的判断时点；准备出价，合同条款见左边。</li>
+            <li>Fridensborgsvägen 131：仍然问 Länsförsäkringar 价格和平面图，作参照。</li>
+            <li>Fridensborgsvägen 60：有空再问 Mäklarhuset 协会名称和价格。</li>
           </ol>
         </div>
       </div>
