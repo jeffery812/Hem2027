@@ -122,7 +122,7 @@ window.HOMES = [
   {
     id: "fridensborgsvagen-111",
     geo: [59.38306, 17.986233],   // Google Geocoding（ROOFTOP），tools/geocode.html 查于 2026-12-03
-    short: "Fridensborgsv. 111",
+    short: "Fridensborgsv. 111 · 5 tr",
     address: "Fridensborgsvägen 111, 5 tr",
     area: "Järvastaden, Solna",
     url: "https://www.hemnet.se/bostad/lagenhet-5rum-jarvastaden-solna-kommun-fridensborgsvagen-111,-5tr-21906808",
@@ -230,6 +230,71 @@ window.HOMES = [
     ]
   },
   {
+    id: "fridensborgsvagen-111-4tr",
+    geo: [59.38306, 17.986233],   // 和 Fridensborgsv. 111 · 5 tr 同一个门牌（同一栋楼），坐标相同，地图上两个标记重叠
+    short: "Fridensborgsv. 111 · 4 tr",
+    address: "Fridensborgsvägen 111, 4 tr",
+    area: "Järvastaden, Solna",
+    url: "https://www.lansfast.se/till-salu/bostadsratt/stockholm/solna/solna/fridensborgsvagen-111/obj5qd24sh2l4sbb7v3b9/?intake=true",
+    urlLabel: "Länsförsäkringar",  // 价格未公布，链接是经纪公司的房源页
+    source: "docs/Fridensborgsvägen 111.pdf",
+    photo: "assets/fridensborgsvagen-111-4tr.jpg",   // 广告第一张：带玻璃的阳台
+    tenure: "Bostadsrätt（äkta förening）",
+    rooms: 6,
+    size: 119,
+    price: 6580700,
+    priceGuess: true,              // 「Price not specified」：占位价 = Brotorp 均价 55,300 × 119 m²
+    priceNote: "未公布价格（Länsförsäkringar）；占位价 = Brotorp 均价 × 119 m²，仅供估算。同楼 5 tr 起拍 61,500 kr/m²，按此约 732 万",
+    fee: 7346,
+    // 月费含暖气和冷水；另有强制宽带 230 kr/月（Telia Triple Play）。电费自己签。
+    opCostYear: null,
+    floor: 4, floors: 6, elevator: true,
+    balconies: "带玻璃的阳台（inglasad，照片）；朝向和面积没写",
+    orientation: null,
+    bathrooms: null,               // 6 室 119 m²，但广告没有平面图，卫生间数量没写
+    storage: "地下室有每户的储藏室；另有可租的额外储藏室",
+    parking: "共用车库（与 Ängsviolen 共有）：普通车位 1,100 kr/月（有空位），充电车位 1,600 kr/月（排队 3 人）",
+    energyClass: "C（59 kWh/m²·年）",
+    built: "2024（JM 新建）",
+    brf: { name: "BRF Strandviolen", units: 72, registered: 2021, ownsLand: true, feePerSqmYear: 820, debtPerSqm: 16790, report: "2025" },
+    visits: null,                  // 不是 Hemnet 页面，没有浏览量
+    viewing: "2026-12-06（周日）12:50–13:10，要预约",
+    broker: "Länsförsäkringar Fastighetsförmedling Solna · Mike Chammas",
+    // report：和 Fridensborgsv. 111 · 5 tr 同一个协会（Strandviolen 2025 年报），在数组后面复制过来
+
+    analysis: [
+      ["同一个协会", "和 Fridensborgsv. 111 · 5 tr 在同一栋楼、同一个协会（Strandviolen），年报、负债、利率风险完全一样；区别只在本户：4 楼、119 m²、6 室，比 5 tr 那套小 11 m²、多一个房间、低一层。"],
+      ["实际价格", "价格未公布，页面上的 658 万是占位价（Brotorp 均价 × 119 m²）。本户分摊协会贷款约 200 万（16,790 × 119；广告写的间接净负债是 189 万，按协会现在的负债和本户份额 1.796% 算，比年报年底的数字低一些）。要让含债务的实际单价不高于 Dammtorps allé（64,032），价格要在约 562 万以下；不高于 Våtmarksvägen（68,308），约 613 万以下；不高于 Morkullagatan（74,542），约 687 万以下。"],
+      ["可能的报价", "同楼 5 tr 起拍 799.5 万，折合 61,500 kr/m²；按同样单价，这套约 732 万，超出 650 万预算约 80 万。4 楼通常比 5 楼便宜一点，但也很难到 650 万。"],
+      ["利率风险", "协会利率敏感度 20.5%，是所有协会里最高的之一。协会利率每涨 1 个百分点，本户每月约多 1,665 kr；涨 2 个百分点约多 3,330 kr。协会现金只有约 105 万，缓冲小。第一笔 2,688 万贷款 2026-10-30 已经重新定息，新利率要问。"],
+      ["月费", "7,346 kr，折合 741 kr/m²·年，比 5 tr 那套（711）高：月费按份额分摊，这户份额 1.796%，面积却小 11 m²。另加强制宽带 230 kr/月；电费自己签合同。"],
+      ["生活", "2024 年 JM 新楼，能源等级 C（59 kWh/m²·年）；6 室，适合需要多一个房间的家庭。阳台带玻璃（照片）。没有平面图，卫生间数量、朝向、层高（5 tr 那套写了部分 2.85 m）都要看房时确认。"],
+      ["下一步", "12 月 6 日（周日）12:50–13:10 看房，要先预约。问经纪人：预期价格、卫生间数量、平面图、阳台朝向、层高；2026-10-30 重新定息后的协会贷款利率。"]
+    ],
+
+    pros: [
+      "2024 年 JM 新楼，äkta 协会，房产费免征到 2039 年；能源等级 C（59 kWh/m²·年）",
+      "6 室、119 m²，房间数是所有房源里最多的",
+      "4 楼（共 6 层），有电梯；阳台带玻璃",
+      "和 5 tr 那套同一个协会：贷款都已是市场利率（约 2.9%），分 4 年错开到期",
+      "看房时间已定（12 月 6 日），可以很快拿到平面图和报价"
+    ],
+    cons: [
+      "协会负债 16,790 kr/m²（和 5 tr 那套并列最高），本户分摊约 200 万；利率敏感度 20.5%，利率每涨 1%，约多 1,665 kr/月",
+      "协会现金只有约 105 万，维修基金几乎为零；商铺租约 2027–29 年陆续到期",
+      "价格未公布；按同楼 5 tr 的单价约 732 万，很可能超预算",
+      "月费 741 kr/m²·年，比同楼 5 tr（711）高",
+      "没有平面图：卫生间数量、朝向、层高都不知道"
+    ],
+    verify: [
+      "预期价格（同楼 5 tr 起拍 61,500 kr/m²）",
+      "卫生间数量和平面图（必须有 2 个卫生间）",
+      "阳台朝向、面积；层高是否和 5 tr 一样部分 2.85 m",
+      "2026-10-30 重新定息的 2,688 万贷款的新利率；2027 年月费计划",
+      "车位：普通车位有空位（1,100 kr/月），充电车位排队"
+    ]
+  },
+  {
     id: "morkullagatan-6",
     geo: [59.382597, 17.988084],   // Google Geocoding（ROOFTOP），tools/geocode.html 查于 2026-12-03
     short: "Morkullagatan",
@@ -312,7 +377,7 @@ window.HOMES = [
     },
 
     analysis: [
-      ["实际价格", "起拍 649.5 万，110 m²，单价约 59,045 kr/m²。加上本户分摊的协会计划贷款约 170 万，实际约 820 万，实际单价约 74,542 kr/m²：比 Våtmarksvägen（68,308）高约 9%，比 Fridensborgsvägen 111（78,290）低约 5%。"],
+      ["实际价格", "起拍 649.5 万，110 m²，单价约 59,045 kr/m²。加上本户分摊的协会计划贷款约 170 万，实际约 820 万，实际单价约 74,542 kr/m²：比 Våtmarksvägen（68,308）高约 9%，比 Fridensborgsvägen 111 · 5 tr（78,290）低约 5%。"],
       ["和 Våtmarksvägen 比", "两套起拍价一样，都是 649.5 万，面积也差不多（110 和 111.5 m²）。但这套协会计划负债约 15,497 kr/m²，Våtmarksvägen 约 10,057，本户多分摊约 58 万。月费这套低 262 kr，新楼也省去近期维修；代价是协会负债和利率风险更高，而且没有运营历史。"],
       ["利率风险", "协会还没有长期贷款，利率和期限未知。本户分摊约 170 万，协会利率每涨 1%，每月约多 1,421 kr；利率敏感度推算约 20%，接近在售房源的协会里最高的 Strandviolen。"],
       ["新建房的不确定性", "没有运营历史；年报说没有维修计划，经纪人说有；目前是 oäkta 协会；理事会由 JM 指定。月费 6,686 kr 是首年预算，另加强制 Telia 230 kr/月，热水按用量另付。"],
@@ -325,7 +390,7 @@ window.HOMES = [
 
     pros: [
       "起拍 649.5 万，和 Våtmarksvägen 一样，单价约 59,045 kr/m²，已公布价格的四套里第三低",
-      "实际单价约 74,542 kr/m²，比 Fridensborgsvägen 111 低约 5%",
+      "实际单价约 74,542 kr/m²，比 Fridensborgsvägen 111 · 5 tr 低约 5%",
       "110 m²，5 室，两个卫生间，步入式衣帽间，地下室储藏间",
       "卧室和客厅层高 2.85 m（用户提供，待平面图或经纪人书面核实），比常见的约 2.5 m 高",
       "位置（用户实地了解）：离车站近，楼下是公园绿地，前后都是学校",
@@ -553,7 +618,7 @@ window.HOMES = [
 
     analysis: [
       ["价格未公布", "这是 Länsförsäkringar 的 Försprång 预售房源，还没上 Hemnet，广告写「Price not specified」。页面上的 586 万是占位价（Brotorp 均价 55,300 × 106 m²），不是卖方报价；凡是用到价格的行都不参与比较。月供计算里可以输入经纪人给的价格。"],
-      ["多少钱才划算", "本户分摊的协会贷款约 123 万。要让实际单价不高于 Dammtorps allé（64,032 kr/m²），价格要在约 555 万以下；不高于 Våtmarksvägen（68,308），要在约 601 万以下。如果和同街 Fridensborgsvägen 111 一样按约 61,500 kr/m² 报价（约 652 万），实际单价约 73,140，比 Morkullagatan 还贵。"],
+      ["多少钱才划算", "本户分摊的协会贷款约 123 万。要让实际单价不高于 Dammtorps allé（64,032 kr/m²），价格要在约 555 万以下；不高于 Våtmarksvägen（68,308），要在约 601 万以下。如果和同街 Fridensborgsvägen 111 · 5 tr 一样按约 61,500 kr/m² 报价（约 652 万），实际单价约 73,140，比 Morkullagatan 还贵。"],
       ["利率风险", "协会利率敏感度 14.01%。本户分摊约 123 万，协会利率每涨 1%，每月多约 1,028 kr，比 Dammtorps（约 777）多。2026-03 重新定息的 3,606 万原来是 2.03%，新利率会让 2026–2027 年的月费有上涨压力。"],
       ["月费", "6,432 kr，加 Telia 150 kr 共 6,582 kr，在售房源里第二低（更正：之前写「在售五套里最低」；2026-12-03 加入的 Fridensborgsv. 60 月费 5,100 kr 更低）；折合 728 kr/m²·年，低于协会平均 831，大户型分摊比例偏低。热水另付约 470 kr/月（估）。"],
       ["生活", "顶层（5/5），有电梯，照片里是一个很大的转角露台，朝内院和 Ursvik 方向。2018 年建成，比 Dammtorps（2013）新。协会有两间客房、车库有空位、充电桩 38 个。"],
@@ -629,7 +694,7 @@ window.HOMES = [
     ],
 
     pros: [
-      "月费 5,100 kr，折合 572 kr/m²·年，在售房源里最低（第二低是 Fridensborgsv. 111 的 711）",
+      "月费 5,100 kr，折合 572 kr/m²·年，在售房源里最低（第二低是 Fridensborgsv. 111 · 5 tr 的 711）",
       "两个露台 + 一个小阳台，室外空间可能是在售房源里最多的（面积广告没写）",
       "5 室，平面图上 4 个卧室；两个卫生间，其中一个带浴缸",
       "洗衣机、烘干机在浴室里，楼内也有洗衣房；有车库和车位（排队）",
@@ -641,7 +706,7 @@ window.HOMES = [
       "不知道是哪个协会：负债、利率风险、维修计划、财务状况都不知道，实际价格算不出来",
       "月费低的原因不清楚：可能不含暖气或水，也可能是协会负债低；不能直接当成便宜",
       "底层：私密性、安全和采光通常不如高层；能源等级和建成年份也没写",
-      "107 m²，比 Morkullagatan（110）、Våtmarksvägen（111.5）、Dammtorps（116）、Fridensborgsv. 111（130）都小，只比 Fridensborgsv. 131（106）大"
+      "107 m²，比 Morkullagatan（110）、Våtmarksvägen（111.5）、Dammtorps（116）、Fridensborgsv. 111 · 5 tr（130）都小，只比 Fridensborgsv. 131（106）大"
     ],
     verify: [
       "协会名称和年报（årsredovisning）：负债每 m²、利率、贷款到期日、维修计划",
@@ -652,6 +717,16 @@ window.HOMES = [
     ]
   }
 ];
+
+/* Fridensborgsv. 111 · 4 tr 和 5 tr 是同一个协会，共用年报；只把 5 tr 专属的数字换掉 */
+(function () {
+  const b = window.HOMES.find(h => h.id === "fridensborgsvagen-111");
+  const g = window.HOMES.find(h => h.id === "fridensborgsvagen-111-4tr");
+  g.report = Object.assign({}, b.report, {
+    file: "docs/Brf-Strandviolen.pdf",   // 同一份 2025 年报的文字版（随这套房的资料一起提供）
+    findings: b.report.findings.map(([lv, t]) => [lv, t.replace("对这一户来说约多 1,800 kr/月", "对这一户来说约多 1,665 kr/月")])
+  });
+})();
 
 /* 区域参考：Hemnet「Prisutveckling i Brotorp」，全部面积公寓 */
 window.AREA_REF = { name: "Brotorp", avgPricePerSqm: 55300, change12m: "+5.9%" };
