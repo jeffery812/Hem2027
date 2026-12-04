@@ -64,7 +64,7 @@ section{margin-top:72px}
 .fact .s{font:12px var(--mono);color:var(--ink-2);margin-top:4px}
 
 /* ---------- home cards ---------- */
-.homes .home{margin:0 6px}
+.homes .home{margin:0 6px;display:flex;flex-direction:column}  /* 列里的卡片等高；看房框用 margin-top:auto 贴底，各卡片底部对齐 */
 .home{background:var(--card);border:1px solid var(--rule);position:relative;opacity:0;transform:translateY(18px);animation:rise .8s cubic-bezier(.2,.7,.2,1) forwards}
 .home:nth-child(2){animation-delay:.12s}.home:nth-child(3){animation-delay:.24s}.home:nth-child(4){animation-delay:.36s}
 @keyframes rise{to{opacity:1;transform:none}}
@@ -74,13 +74,19 @@ section{margin-top:72px}
 .home .letter{position:absolute;left:14px;top:10px;font:700 48px/1 var(--serif);color:var(--paper);text-shadow:0 0 2px rgba(0,0,0,.55),0 2px 18px rgba(0,0,0,.35)}  /* 细边：浅色封面（如平面图）上字母也看得清 */
 .home .price{position:absolute;right:0;bottom:0;background:var(--ink);color:var(--paper);padding:8px 12px;font:500 17px var(--mono);white-space:nowrap}
 .home .price small{font-size:11px;opacity:.7;margin-left:6px}
-.home .body{padding:16px 16px 18px}
+.home .body{padding:16px 16px 18px;flex:1;display:flex;flex-direction:column}
 .home h3{font:500 20px/1.25 var(--serif);margin:0}
 .home .where{color:var(--ink-3);font-size:13px}
 .home .chips{display:flex;flex-wrap:wrap;gap:6px;margin:14px 0 0}
 .chip{font:12px var(--mono);border:1px solid var(--rule);padding:3px 8px;color:var(--ink-2)}
 .chip.warn{border-color:var(--clay);color:var(--clay);background:var(--clay-soft)}
-.home .links{margin-top:14px;display:flex;flex-wrap:wrap;gap:4px 16px;font:12px var(--mono)}
+.home .view{margin-top:auto;box-sizing:border-box;min-height:calc(3em + 14px);padding:7px 10px;border-left:3px solid var(--pine-2);background:rgba(47,106,85,.07);font:12px/1.5 var(--mono);color:var(--ink)}
+.home .view b{font-weight:600;color:var(--pine)}
+.home .view.done{border-left-color:var(--ink-3);background:var(--paper-2);color:var(--ink-2)}
+.home .view.done b{color:var(--ink-2)}
+.home .view.done b::before{content:"✓ "}
+.home .view.none{border-left-color:var(--rule);background:none;color:var(--ink-3)}
+.home .links{margin:14px 0 16px;display:flex;flex-wrap:wrap;gap:4px 16px;font:12px var(--mono)}
 .home .links a{color:var(--pine-2)}
 
 /* ---------- table ---------- */
@@ -430,7 +436,7 @@ footer{margin-top:80px;padding-top:16px;border-top:1px solid var(--ink);font:12p
           <h4 style="margin-top:14px">下一步</h4>
           <ol>
             <li>Morkullagatan：向 Erik Olsson 要假设利率的数字和层高、回购承诺的书面依据；问 Skatteverket oäkta 的判断时点；准备出价，合同条款见左边。</li>
-            <li>Fridensborgsvägen 131：仍然问 Länsförsäkringar 价格和平面图，作参照。</li>
+            <li>Fridensborgsvägen 131：12 月 6 日 12:20–12:45 看房（先预约），问价格和平面图（卫生间数量），作参照。紧接着 12:50 是 Fridensborgsvägen 111 · 4 tr，同一家经纪公司，可以连着看。</li>
             <li>Fridensborgsvägen 60：有空再问 Mäklarhuset 协会名称和价格。</li>
             <li>Fridensborgsvägen 111 · 4 tr：12 月 6 日 12:50 看房（先预约），要平面图、卫生间数量和预期价格。</li>
           </ol>
@@ -487,12 +493,12 @@ footer{margin-top:80px;padding-top:16px;border-top:1px solid var(--ink);font:12p
   </footer>
 </main>
 
-<script src="data/homes.js?v=2026-12-04a"></script>
-<script src="data/private.enc.js?v=2026-12-04a"></script>
-<script src="js/private.js?v=2026-12-04a"></script>
-<script src="data/glossary.js?v=2026-12-04a"></script>
-<script src="js/derive.js?v=2026-12-04a"></script>
-<script defer src="js/map.js?v=2026-12-04a"></script>
+<script src="data/homes.js?v=2026-12-04d"></script>
+<script src="data/private.enc.js?v=2026-12-04d"></script>
+<script src="js/private.js?v=2026-12-04d"></script>
+<script src="data/glossary.js?v=2026-12-04d"></script>
+<script src="js/derive.js?v=2026-12-04d"></script>
+<script defer src="js/map.js?v=2026-12-04d"></script>
 <script>
 document.documentElement.style.setProperty('--n', H.length);
 
@@ -537,6 +543,7 @@ document.getElementById('homeCards').innerHTML = H.map((h,i) => `
         ${h.energyClass == null ? `<span class="chip warn">能源等级待补充</span>` : `<span class="chip">能源 ${h.energyClass}</span>`}
       </div>
       <div class="links">${h.url ? `<a href="${h.url}" target="_blank" rel="noopener">${h.urlLabel || 'Hemnet'} ↗</a>` : ''}${gmapUrl(h) ? `<a href="${gmapUrl(h)}" target="_blank" rel="noopener">Google Maps ↗</a>` : ''}<a href="${encodeURI(h.source)}" target="_blank">PDF 存档 ↗</a>${(h.extraPages || []).map(p => `<a href="${p.href}">${p.label} →</a>`).join('')}</div>
+      ${h.own || h.status === 'sold' ? '' : h.viewing ? `<div class="view${h.viewingDone ? ' done' : ''}"><b>${h.viewingDone ? '已看房' : '看房'}</b> ${h.viewing}</div>` : `<div class="view none">看房时间未定</div>`}
     </div>
   </article>`).join('');
 
@@ -553,7 +560,7 @@ const SV = {
   '月费': 'Månadsavgift', '月费折算': 'Avgift per kvm och år', '运营费': 'Driftkostnad',
   '名称': 'Föreningens namn', '拥有土地': 'Äger marken', '户数': 'Antal lägenheter', '注册年份': 'Registreringsår',
   '协会负债 / m²': 'Föreningens lån per kvm', '协会平均年费 / m²': 'Årsavgift per kvm', '利率 +1% 对本户影响': 'Räntehöjning +1 %, din andel',
-  'Hemnet 浏览量': 'Antal visningar på Hemnet', '看房时间': 'Visning', '经纪人': 'Mäklare',
+  'Hemnet 浏览量': 'Antal visningar på Hemnet', '经纪人': 'Mäklare',
 };
 const ROWS = [
   ['grp','基本信息'],
@@ -598,7 +605,6 @@ const ROWS = [
   ['利率 +1% 对本户影响', h => h.debtShare == null ? null : '+' + kr(h.debtShare*0.01/12) + '/月', 'low', h => h.debtShare, '假设协会全部转嫁到月费'],
   ['grp','市场与看房'],
   ['Hemnet 浏览量', h => nf(h.visits), 'low', h => h.visits, '越低，竞价可能越少'],
-  ['看房时间', h => h.viewing],
   ['经纪人', h => `<span style="font-family:var(--sans);font-size:13px">${h.broker}</span>`],
 ];
 const thead = `<thead><tr><th></th>${H.map((h,i)=>`<th><span class="l">${L(i)}</span>${h.short}</th>`).join('')}</tr></thead>`;

@@ -4,6 +4,7 @@
  * analysis 是第 08 节「分析」里这套房自己那一栏的段落：[标题, 正文]。
  * status: "sold" 表示已售，price 是实际成交价。feeNote 说明月费是怎么得来的（推算时必填）。
  * bathrooms 用 1.5 表示「1 个完整卫生间 + 1 个 WC」。
+ * viewing 显示在第 02 节卡片底部；已经看过房时加 viewingDone: true，卡片显示「✓ 已看房」。
  * 金额单位：kr；面积：m²。
  */
 window.HOMES = [
@@ -258,7 +259,7 @@ window.HOMES = [
     built: "2024（JM 新建）",
     brf: { name: "BRF Strandviolen", units: 72, registered: 2021, ownsLand: true, feePerSqmYear: 820, debtPerSqm: 16790, report: "2025" },
     visits: null,                  // 不是 Hemnet 页面，没有浏览量
-    viewing: "2026-12-06（周日）12:50–13:10，要预约",
+    viewing: "周日 12/6 12:50–13:10（要预约）",
     broker: "Länsförsäkringar Fastighetsförmedling Solna · Mike Chammas",
     // report：和 Fridensborgsv. 111 · 5 tr 同一个协会（Strandviolen 2025 年报），在数组后面复制过来
 
@@ -320,7 +321,8 @@ window.HOMES = [
     built: "JM 新建，计划 2027 年第 1 季度起入住；本户 2027-03-17 交房",
     brf: { name: "Brf Kattfoten", units: 78, registered: 2025, ownsLand: true, feePerSqmYear: 773, debtPerSqm: 15497, report: "2025" },
     visits: null,
-    viewing: "周三 12/9（需向经纪人预约）",
+    viewing: "周四 12/3 16:00",
+    viewingDone: true,            // 已经看过房（用户 2026-12-04 告知）；广告上另有 12/9 的看房场次
     broker: "Erik Olsson · Patrick Haataja",
     extraPages: [
       { href: "morkullagatan-6-tillval.html", label: "选配清单 147,060 kr" },
@@ -426,7 +428,7 @@ window.HOMES = [
     short: "Dammtorps allé",
     address: "Dammtorps allé 4",
     area: "Järvastaden, Solna",
-    url: null,
+    url: "https://www.hemnet.se/bostad/lagenhet-5rum-jarvastaden-solna-kommun-dammtorps-alle-4-22077996",
     source: "docs/Dammtorps allé 4 in Järvastaden, Solna municipality - apartment for sale - Hemnet.pdf",
     photo: "assets/dammtorps-alle-4.jpg",
     tenure: "Bostadsrätt（äkta förening）",
@@ -533,7 +535,7 @@ window.HOMES = [
       "2026-06-30 重新定息的 560 万贷款新利率；2026、2027 年月费计划",
       "维修计划里 2026–2030 年的大项目和预计费用",
       "能源申报；平面图；储藏室；车库车位排队和月租",
-      "看房时间；Hemnet 房源链接（PDF 里没有）"
+      "看房时间（Hemnet 链接已补上，PDF 里没有）"
     ]
   },
 
@@ -567,7 +569,7 @@ window.HOMES = [
     priceHistory: null,
     brf: { name: "Brf Blåbärsskogen", units: 130, registered: 2015, ownsLand: true, feePerSqmYear: 831, debtPerSqm: 11640, report: "2025" },
     visits: null,                  // Försprång：还没上 Hemnet，没有浏览量
-    viewing: null,
+    viewing: "周日 12/6 12:20–12:45（要预约）",
     broker: "Länsförsäkringar Fastighetsförmedling（Försprång 预售，未上市）",
 
     report: {
@@ -622,7 +624,7 @@ window.HOMES = [
       ["利率风险", "协会利率敏感度 14.01%。本户分摊约 123 万，协会利率每涨 1%，每月多约 1,028 kr，比 Dammtorps（约 777）多。2026-03 重新定息的 3,606 万原来是 2.03%，新利率会让 2026–2027 年的月费有上涨压力。"],
       ["月费", "6,432 kr，加 Telia 150 kr 共 6,582 kr，在售房源里第二低（更正：之前写「在售五套里最低」；2026-12-03 加入的 Fridensborgsv. 60 月费 5,100 kr 更低）；折合 728 kr/m²·年，低于协会平均 831，大户型分摊比例偏低。热水另付约 470 kr/月（估）。"],
       ["生活", "顶层（5/5），有电梯，照片里是一个很大的转角露台，朝内院和 Ursvik 方向。2018 年建成，比 Dammtorps（2013）新。协会有两间客房、车库有空位、充电桩 38 个。"],
-      ["下一步", "问经纪人：预期价格、平面图（卫生间数量、露台面积和朝向）、什么时候上市和看房；问协会：2026-03 重新定息后的利率、2027 年月费计划。"]
+      ["下一步", "问经纪人：12 月 6 日（周日）12:20–12:45 看房，要先预约。问经纪人：预期价格、平面图（卫生间数量、露台面积和朝向）、什么时候上市；问协会：2026-03 重新定息后的利率、2027 年月费计划。"]
     ],
 
     pros: [
@@ -646,7 +648,7 @@ window.HOMES = [
       "平面图：卫生间数量、露台面积和朝向、储藏室",
       "2026-03 重新定息的 3,606 万新利率；2027 年月费计划",
       "运营费：电费和热水每年多少",
-      "看房时间；Hemnet 房源链接（目前没有）"
+      "Hemnet 房源链接（目前没有）；看房定在 12 月 6 日 12:20"
     ]
 
   },
