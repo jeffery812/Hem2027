@@ -82,4 +82,6 @@ docs/             原始资料：Hemnet 房源页 PDF、协会年报 PDF
 - Fridensborgsvägen 131 没有挂牌价：`priceGuess: true` 的房源用占位价，价格相关的行显示为灰色斜体，不参与绿点和结论区比较；拿到报价后改 `price` 并删掉 `priceGuess`、`priceNote`。能源等级 C 是从广告页的小图标读的。
 - Fridensborgsvägen 60 还不知道属于哪个协会：`brf` 里的字段都是 `null`，页面上和协会负债有关的格子（债务分摊、实际价格、负债分档、利率 +1% 影响）都显示「待补充」，不按 0 计算。拿到协会名称和年报后填 `brf` 和 `report`。广告没有照片，卡片封面用的是平面图；英文页把 upplåtelseform 机翻成「Tenancy agreement」，瑞典语页写的是 Bostadsrätt。
 - Fridensborgsvägen 111 · 4 tr 和 B（5 tr）是同一个协会：`homes.js` 末尾把 B 的 `report` 复制给它，只替换年报发现里「本户每月多付」的数字。两套在地图上是同一个门牌，标记重叠。`docs/Brf-Strandviolen.pdf` 是 Strandviolen 2025 年报的文字版，内容和 `Strandviolen-2025.pdf` 相同。
+- 第 05 节「利息占月费收入」「摊还占月费收入」用 `report.interestCost`（损益表 Räntekostnader）、`report.feeRevenue`（附注 Nettoomsättning 里的 Årsavgifter bostäder）和 `report.amortYear`。新加年报时要填这两个字段；建设期协会填 `null`。
+- 第 09 节「卖旧房的税和 oäkta 的实际影响」：旧房的买卖数字只在私人数据里（`private/own-homes.json` 的 `sale`，加密后进 `data/private.enc.js`），解锁后由 `index.html` 计算显示；公开页面只有一行提示。改了 `sale` 要重新运行 `node tools/encrypt-private.mjs`。住房福利的市场租金假设（`MKT_RENT`、`RENT_FACTOR`、`OAKTA_MONTHS`）在 `index.html` 里。
 - Dammtorps allé 4 的 Hemnet PDF 只有摘要页：楼层、运营费、阳台、储藏室、看房时间都没有，「底层」是按封面照片和广告措辞推测的。Torghusen 1 年报扫描件的文字层缺 2025 年那一栏，数字按页面图像读取，并和合计核对过（贷款 4 笔合计 2,176 万 ÷ 2,706 m² = 8,041 kr/m²）。

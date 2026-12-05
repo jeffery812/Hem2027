@@ -56,6 +56,8 @@ window.HOMES = [
       maintAlloc: 610392,
       maintPlan: "2015 年制定，2025 年更新，到 2051 年",
       amortYear: 500000,            // 正常年摊还（2025 年另有 190 万一次性提前还款）
+      interestCost: 3338277,        // 2025 Räntekostnader och liknande resultatposter（Not 11）
+      feeRevenue: 8984800,          // 2025 Årsavgifter bostäder 7,750,080 + Årsavgift bostäder, kap tillsk 1,234,720（Not 2）
       debtIn5y: 115925000,
       result: -324448,
       opCashFlow: 2384129,
@@ -168,6 +170,8 @@ window.HOMES = [
       maintAlloc: 189840,
       maintPlan: "2024 年制定，到 2074 年",
       amortYear: 1253000,
+      interestCost: 3155596,        // 2025 Räntekostnader och liknande resultatposter（Not 10）
+      feeRevenue: 4934523,          // 2025 Årsavgifter bostäder（Not 2）
       debtIn5y: 99982000,
       result: -1805967,
       opCashFlow: 1616220,
@@ -351,6 +355,7 @@ window.HOMES = [
       maintAlloc: null,
       maintPlan: "年报：没有维修计划（Föreningen har ingen aktuell underhållsplan）；经纪人说已有从 2028 年起的 50 年维修计划，待核实",
       amortYear: null,
+      interestCost: null, feeRevenue: null,   // 建设期，还没有运营年度
       debtIn5y: null,
       result: 0,
       opCashFlow: null,
@@ -386,7 +391,7 @@ window.HOMES = [
       ["生活", "5/6 楼，有电梯；4 间卧室（一间带步入式衣帽间）加开放式客厅厨房，两个卫生间（大的带洗衣区），西向大阳台对着内院，地下室有储藏间。到 Ulriksdal 通勤火车站步行约 10 分钟。"],
       ["卖方和选配", "卖方是个人：已经和 JM 签了预售合同，交房前转让（据用户 2026-12-02 了解）。147,060 kr 的 JM 选配已含在 649.5 万里，所以和 Våtmarksvägen 比，这套已经带了约 15 万的升级。转让预售合同需要 JM / 协会同意，交房日也不应再有付给 JM 的额外款项——都要写进合同。"],
       ["经纪人回复（2026-12-03）", "① 利率不涨的话月费不会大幅上涨（没给假设利率，月费没有保证）；② 78 套只剩 6 套未售，卖不出去由开发商回购；③ 未来一年仍是 oäkta，之后可能转 äkta，没有明确时间。销售风险基本解除；月费和 oäkta 两项仍不确定。"],
-      ["oäkta 的影响", "至少未来一年仍是 oäkta（一般规则，以 Skatteverket 为准）：① 卖旧房有收益、想延期交税（uppskov）的买家，买 oäkta 的公寓可能不能算替代住房，旧房收益的税要当年交，判断看买入、交房还是评税年度要问 Skatteverket；② oäkta 期间卖掉这套，收益一般按 30% 全额计税（äkta 实际约 22%），且不能 uppskov；③ 居住期间原则上可能有「居住利益」的申报问题，实际影响通常很小。房贷利息照样抵税。对长住、不需要 uppskov 的买家影响有限。详见术语表「真协会」。"],
+      ["oäkta 的影响", "至少未来一年仍是 oäkta（一般规则，以 Skatteverket 为准）：① 住进去之后要申报住房福利（bostadsförmån）：年费低于同类出租公寓的市场租金，差额按 25% 交税；按 Solna 新楼租金 2,300–2,600 kr/m²·年的 90% 估算，本户每年约 3.7–4.4 万，按约 10 个月 oäkta 算共约 3.1–3.7 万，这是最大的一项；② 卖旧房有收益的买家，这套不能作 uppskov 的替代住房，旧房收益的税（22%）要先交；③ oäkta 期间再卖出，收益税 25%（äkta 22%），不能 uppskov。房贷利息照样抵税。更正（2026-12-05）：之前这里写居住期间的影响「通常很小」、oäkta 卖出「按 30% 计税」，都不对。"],
       ["下一步", "要成本计算书里假设利率的具体数字（书面）；oäkta 期间的税务影响问 Skatteverket 或税务顾问；要 JM 回购承诺的书面依据、维修计划、能源等级。"]
     ],
 
@@ -404,7 +409,7 @@ window.HOMES = [
     cons: [
       "协会计划负债约 15,497 kr/m²，比 Våtmarksvägen 高约 5,440；本户比它多分摊约 58 万",
       "利率敏感度推算约 20%，接近最高；协会利率 +1% 本户每月约多 1,421 kr",
-      "目前是 oäkta förening，税务处理要先问清楚",
+      "目前是 oäkta förening：住进去后到转 äkta 之前要交住房福利税，估算每年约 3.7–4.4 万；卖旧房的税不能延期",
       "没有运营历史和储蓄；月费是预算；年报说没有维修计划",
       "理事会由 JM 指定；年报时一套都还没卖",
       "Telia 230 kr/月强制；热水按用量另付；运营费 1,310 kr/月是经纪人按 5 人家庭估算，口径和其他房源不同",
@@ -412,7 +417,7 @@ window.HOMES = [
     ],
     verify: [
       "卖方是个人（已签预售合同、交房前转让）：JM 和协会是否已同意转让？合同里写明交房日买方不再向 JM 另付任何款项（包括选配尾款）",
-      "oäkta 期间（经纪人说至少还有一年，之后转 äkta 没有明确时间）的税务影响：问 Skatteverket，买这套能不能作为卖旧房延期交税（uppskov）的替代住房、判断看哪个时点",
+      "oäkta 期间（经纪人说至少还有一年，之后转 äkta 没有明确时间）的税务影响：问 Skatteverket 2027 年按 äkta 还是 oäkta 认定、住房福利的市场租金怎么定；要协会或 JM 书面说明转 äkta 的时间和条件",
       "成本计算书里假设的长期贷款利率具体是多少（经纪人只说「利率不涨月费不会大幅上涨」）？",
       "剩下 6 套未售由开发商回购（经纪人口头）：要书面依据（köpåtagande）",
       "层高 2.85 m：平面图或经纪人书面确认",
@@ -472,6 +477,8 @@ window.HOMES = [
       maintAlloc: 217608,
       maintPlan: "2023 年制定，2025 年更新，到 2043 年",
       amortYear: 300000,            // 按「5 年后 2,026 万」推算；2025 年实际还了 69 万（含 35 万提前还款）
+      interestCost: 681351,         // 2025 Räntekostnader（扫描件，按页面图像读）
+      feeRevenue: 2177988,          // 2025 Årsavgifter bostäder（Not 2，按页面图像读；= 2024 年 2,135,256 × 1.02）
       debtIn5y: 20260000,
       result: -286899,
       opCashFlow: 526667,
@@ -592,6 +599,8 @@ window.HOMES = [
       maintAlloc: 3059000,
       maintPlan: "2025 年制定，50 年，到 2074 年",
       amortYear: 1525372,           // 按「5 年后 1.137 亿」推算；2025 年实际还了 253 万，2026-03 又提前还 150 万
+      interestCost: 3280120,        // 2025 Räntekostnader och liknande resultatposter（Not 11）
+      feeRevenue: 7849728,          // 2025 Årsavgifter bostäder（Not 2）
       debtIn5y: 113729842,
       result: -296786,
       opCashFlow: 3543264,

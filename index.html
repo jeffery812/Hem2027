@@ -222,6 +222,28 @@ td.tbd{color:var(--ink-3);font-style:italic}
 .fit-body .pick{display:inline-block;font:500 11px var(--mono);letter-spacing:.16em;padding:3px 8px;background:var(--pine);color:var(--paper);margin-bottom:10px}
 .fit-body .pick.b{background:var(--paper-2);color:var(--ink-2)}
 .fit-body .l,.fit-t .l{font:500 12px var(--mono);color:var(--clay);margin:0 5px 0 2px}
+/* 第 09 节：卖旧房的税和 oäkta（私人数据，解锁后才有数字） */
+.tax{border:1px solid var(--rule);background:var(--card);padding:18px 22px 10px;margin:-30px 0 56px}
+.tax.locked{border-style:dashed;background:none;padding:10px 16px;font-size:12.5px;color:var(--ink-3)}
+.tax-h{display:flex;align-items:baseline;gap:14px;margin-bottom:10px}
+.tax-h h3{font:500 20px/1.25 var(--serif);margin:0}
+.tax-h span{font:11px var(--mono);letter-spacing:.12em;color:var(--clay)}
+.tax p,.tax li{font-size:14px;line-height:1.7}
+.tax p{margin:0 0 10px}
+.tax ol{margin:0 0 12px;padding-left:20px}
+.tax-g{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));border:1px solid var(--rule);margin:4px 0 16px}
+.tax-g>div{padding:10px 14px;border-right:1px solid var(--rule)}.tax-g>div:last-child{border-right:0}
+.tax-g .k{font:10.5px var(--mono);letter-spacing:.12em;color:var(--ink-3)}
+.tax-g .v{font:500 18px/1.4 var(--mono);color:var(--ink)}
+.tax-g .s{font-size:11.5px;color:var(--ink-3)}
+.tax table{width:100%;border-collapse:collapse;margin:0 0 14px;font-size:13.5px}
+.tax th,.tax td{text-align:left;padding:7px 10px 7px 0;border-bottom:1px solid var(--rule);vertical-align:top}
+.tax thead th{font:11px var(--mono);letter-spacing:.08em;color:var(--ink-3);font-weight:normal}
+.tax td.num{font-family:var(--mono)}
+.tax td.bad{color:var(--clay);font-weight:600}
+.tax td.ok{color:var(--pine-2)}
+.tax td.g{color:var(--ink-3);font-style:italic}
+.tax .sum{border-left:3px solid var(--clay);padding:8px 12px;background:var(--clay-soft);margin:0 0 12px;font-size:14px}
 .rec-sub{font:500 22px/1.25 var(--serif);margin:0 0 4px}
 .rec-sub+p{font-size:13px;color:var(--ink-3);margin:0 0 14px}
 /* 私人房源开关（页脚） */
@@ -347,7 +369,7 @@ footer{margin-top:80px;padding-top:16px;border-top:1px solid var(--ink);font:12p
   </section>
 
   <section id="brf">
-    <div class="sec-h"><span class="no">05</span><h2>协会年报</h2><p>数据来自各协会的年报（docs/ 下的年报 PDF），表头标了年份。Hemnet 英文页把 Strandviolen 机翻成了「Beachviolet」；Erik Olsson 英文页把 Kattfoten 机翻成了「Cat's Foot」。Kattfoten 还在建设期，2025 年报没有运营数据，表里很多项是「待补充」。Torghusen 1 的年报扫描件文字层缺了 2025 年那一栏，数字是按页面图像读的。Länsförsäkringar 英文页把 Blåbärsskogen 机翻成了「Blueberry Forest」。Fridensborgsvägen 111 的 4 tr 和 5 tr 是同一个协会，用同一份 Strandviolen 年报（docs/Brf-Strandviolen.pdf 是同一份年报的文字版，用来核对了贷款表和利率敏感度）。</p></div>
+    <div class="sec-h"><span class="no">05</span><h2>协会年报</h2><p>数据来自各协会的年报（docs/ 下的年报 PDF），表头标了年份。Hemnet 英文页把 Strandviolen 机翻成了「Beachviolet」；Erik Olsson 英文页把 Kattfoten 机翻成了「Cat's Foot」。Kattfoten 还在建设期，2025 年报没有运营数据，表里很多项是「待补充」。Torghusen 1 的年报扫描件文字层缺了 2025 年那一栏，数字是按页面图像读的。Länsförsäkringar 英文页把 Blåbärsskogen 机翻成了「Blueberry Forest」。Fridensborgsvägen 111 的 4 tr 和 5 tr 是同一个协会，用同一份 Strandviolen 年报（docs/Brf-Strandviolen.pdf 是同一份年报的文字版，用来核对了贷款表和利率敏感度）。「利息 / 摊还占月费收入」两行（2026-12-04 加）：分母是附注里的 Årsavgifter bostäder，Liljekonvaljen 含「kap tillsk」那部分；摊还用正常年摊还，不含一次性提前还款；Torghusen 1 的数字按扫描页面图像读。</p></div>
     <div class="tbl-wrap"><table id="brfTbl"></table></div>
     <h3 class="sub-h">贷款到期时间表</h3>
     <p class="sub-p">方块大小按金额，颜色按利率。利率越低（越红），到期重新定息时的冲击越大。虚线是今天（2026-12-02）；虚线左边的贷款已经重新定息，新利率要问协会。</p>
@@ -416,16 +438,17 @@ footer{margin-top:80px;padding-top:16px;border-top:1px solid var(--ink);font:12p
       <div class="fit-body">
         <div>
           <span class="pick">首选</span>
-          <h4><span class="l" data-letter="morkullagatan-6">D</span>Morkullagatan 6：居住品质最好，多付的钱不多</h4>
+          <h4><span class="l" data-letter="morkullagatan-6">D</span>Morkullagatan 6：居住品质最好，但 oäkta 那段时间要多付约 3–4 万</h4>
           <p>不考虑价格时你最想要这套：全新、朝向好、离车站近、楼下是公园绿地、前后都是学校，卧室和客厅层高 2.85 m。这些量化不了，但每天都用得上。按同价 649.5 万和 <span class="l" data-letter="fridensborgsvagen-131">F</span>Fridensborgsvägen 131 比，为这些要多付的是：</p>
           <ol>
             <li>每月利息（抵税后）加月费多约 <b>330 kr</b>（16,530 vs 16,200 kr，首付 100 万、房贷 3%，都含强制 Telia），一年约 4,000 kr。</li>
-            <li>oäkta：卖旧房的收益可能不能延期交税（uppskov），那笔税要提前交；按利息算每年约 2,000 kr 量级（见术语表「真协会」）。</li>
+            <li>oäkta（经纪人说至少还要一年）：① 住进去之后要申报<b>住房福利</b>（bostadsförmån）：月费低于同类出租公寓的市场租金，差额按 25% 交税。按 Solna 新楼租金 2,300–2,600 kr/m²·年的 90% 估算，本户每年约 <b>3.7–4.4 万</b>（每月约 3,100–3,700 kr）；按 2027-03 交房、2027 年底转 äkta，约 10 个月，共约 <b>3.1–3.7 万</b>。② 卖旧房的收益不能延期交税（uppskov），税要先交，具体金额见下面的私人部分（解锁后显示）。③ oäkta 期间再卖出，收益税 25%（äkta 22%）。见术语表「真协会」。</li>
             <li>风险：协会利率 +2% 时，本户每月多付 2,840 vs 2,060 kr；本户分摊的协会贷款多约 47 万（已体现在月费和利率风险里，不重复计算）。</li>
           </ol>
-          <p>正常情况下每年约多 6,000 kr，加上更高的加息风险。为这些居住品质，这个代价是合理的。如果 <span class="l" data-letter="fridensborgsvagen-131">F</span>Fridensborgsvägen 131 报价明显低于 649.5 万（每低 10 万，每月利息约少 175 kr），差距会拉大，到时再比。</p>
-          <p><b>要盯住三件事</b>：① 成本计算书假设的贷款利率具体是多少——月费跟着利率走，假设越低，交房后上调空间越大；② 问 Skatteverket，oäkta 判断看买入、交房还是评税年度；③ 转让合同写明 JM 同意、交房时不再向 JM 另付任何款项，开发商回购剩余 6 套的承诺要书面依据。另外核实层高 2.85 m（平面图或经纪人书面）。</p>
+          <p>转 äkta 之前（约 10 个月）大约多付 <b>3.5–4 万</b>（主要是住房福利税），再加旧房那笔税要提前交；转 äkta 之后每年约多 4,000 kr，加上更高的加息风险。转 äkta 每推迟一年，再多约 3.7–4.4 万。居住品质值不值这个钱由你判断；建议把这笔钱算进出价（比如出价时少 4 万），并要协会或 JM 书面说明转 äkta 的时间和条件。如果 <span class="l" data-letter="fridensborgsvagen-131">F</span>Fridensborgsvägen 131 报价明显低于 649.5 万（每低 10 万，每月利息约少 175 kr），差距会拉大，到时再比。</p>
+          <p><b>要盯住三件事</b>：① 成本计算书假设的贷款利率具体是多少——月费跟着利率走，假设越低，交房后上调空间越大；② 问 Skatteverket：2027 年这个协会按 äkta 还是 oäkta 认定、住房福利的市场租金怎么定、能不能作 uppskov 的替代住房；③ 转让合同写明 JM 同意、交房时不再向 JM 另付任何款项，开发商回购剩余 6 套的承诺要书面依据。另外核实层高 2.85 m（平面图或经纪人书面）。</p>
           <p style="font-size:13px;color:var(--clay)">更正（2026-12-03）：这里之前写的首选是 Fridensborgsvägen 131、备选 Morkullagatan 6，只按钱和协会确定性排。之后你补充了 Morkullagatan 6 的位置、朝向、层高等优点，算过代价后改成以它为首选。</p>
+          <p style="font-size:13px;color:var(--clay)">更正（2026-12-05）：之前这里写 oäkta 的代价是「每年约 2,000 kr 量级」、「正常情况下每年约多 6,000 kr」，只算了旧房的税提前交的利息。漏了住在 oäkta 协会期间要交的住房福利税（Skatteverket 要求在 K9 表申报），估算约 3.7–4.4 万/年，是 oäkta 最大的代价。另外 oäkta 期间卖出的税率是 25%，不是之前写的 30%。</p>
         </div>
         <div>
           <span class="pick b">备选 · 价格参照</span>
@@ -435,7 +458,7 @@ footer{margin-top:80px;padding-top:16px;border-top:1px solid var(--ink);font:12p
           <p><span class="l" data-letter="vatmarksvagen-33">A</span>Våtmarksvägen 数据稳妥，但楼是 2014 年的，3 楼，预算没有竞价空间。<span class="l" data-letter="dammtorps-alle-4">E</span>Dammtorps 按数据最好，层高 3 m，但按你的条件最不合适：可能超预算、底层、2013 年的楼。<span class="l" data-letter="fridensborgsvagen-60">G</span>Fridensborgsvägen 60 月费最低、有两个卫生间，但是底层，协会和建成年份都不知道。<span class="l" data-letter="fridensborgsvagen-111">B</span>Fridensborgsvägen 111 · 5 tr 超预算。<span class="l" data-letter="fridensborgsvagen-111-4tr">C</span>Fridensborgsvägen 111 · 4 tr 是同一栋楼的 4 楼、6 室，2024 年楼、楼层都符合，但协会负债和利率风险是所有协会里最高的，卫生间数量和价格都不知道；12 月 6 日看房时问清楚，价格不到约 687 万，含债务的实际单价才比 Morkullagatan 低。</p>
           <h4 style="margin-top:14px">下一步</h4>
           <ol>
-            <li>Morkullagatan：向 Erik Olsson 要假设利率的数字和层高、回购承诺的书面依据；问 Skatteverket oäkta 的判断时点；准备出价，合同条款见左边。</li>
+            <li>Morkullagatan：向 Erik Olsson 要假设利率的数字和层高、回购承诺的书面依据，以及转 äkta 的时间和条件（书面）；问 Skatteverket oäkta 的认定时点和住房福利怎么算；准备出价，合同条款见左边。</li>
             <li>Fridensborgsvägen 131：12 月 6 日 12:20–12:45 看房（先预约），问价格和平面图（卫生间数量），作参照。紧接着 12:50 是 Fridensborgsvägen 111 · 4 tr，同一家经纪公司，可以连着看。</li>
             <li>Fridensborgsvägen 60：有空再问 Mäklarhuset 协会名称和价格。</li>
             <li>Fridensborgsvägen 111 · 4 tr：12 月 6 日 12:50 看房（先预约），要平面图、卫生间数量和预期价格。</li>
@@ -443,6 +466,7 @@ footer{margin-top:80px;padding-top:16px;border-top:1px solid var(--ink);font:12p
         </div>
       </div>
     </div>
+    <div id="taxPriv"></div>
     <h3 class="rec-sub">纯按数据的排名</h3>
     <p>不考虑个人偏好，只看含债务的价格、协会负债和利率风险。</p>
     <div class="rec">
@@ -493,12 +517,12 @@ footer{margin-top:80px;padding-top:16px;border-top:1px solid var(--ink);font:12p
   </footer>
 </main>
 
-<script src="data/homes.js?v=2026-12-04d"></script>
-<script src="data/private.enc.js?v=2026-12-04d"></script>
-<script src="js/private.js?v=2026-12-04d"></script>
-<script src="data/glossary.js?v=2026-12-04d"></script>
-<script src="js/derive.js?v=2026-12-04d"></script>
-<script defer src="js/map.js?v=2026-12-04d"></script>
+<script src="data/homes.js?v=2026-12-05a"></script>
+<script src="data/private.enc.js?v=2026-12-05a"></script>
+<script src="js/private.js?v=2026-12-05a"></script>
+<script src="data/glossary.js?v=2026-12-05a"></script>
+<script src="js/derive.js?v=2026-12-05a"></script>
+<script defer src="js/map.js?v=2026-12-05a"></script>
 <script>
 document.documentElement.style.setProperty('--n', H.length);
 
@@ -696,6 +720,8 @@ document.getElementById('bars').innerHTML = [
     ['本户：利率 +1%', h => h.debtShare == null ? null : '+' + kr(h.debtShare*0.01/12) + '/月', 'low', h => h.debtShare],
     ['年摊还', h => nn(h.report.amortYear, v => `${kr(v)}（${nf(v/h.report.debt*100,1)}%）`), 'high', h => h.report.amortYear == null ? null : h.report.amortYear/h.report.debt],
     ['5 年后负债', h => nn(h.report.debtIn5y, mio)],
+    ['利息占月费收入', h => h.report.interestCost == null || h.report.feeRevenue == null ? null : `${pct(h.report.interestCost/h.report.feeRevenue*100)} <small style="font-size:11.5px;color:var(--ink-3)">（${nf(h.report.interestCost/1e6,1)} ÷ ${nf(h.report.feeRevenue/1e6,1)} 百万）</small>`, 'low', h => h.report.interestCost == null || h.report.feeRevenue == null ? null : h.report.interestCost/h.report.feeRevenue, '年利息 ÷ 住宅月费收入（Årsavgifter bostäder）'],
+    ['摊还占月费收入', h => h.report.amortYear == null || h.report.feeRevenue == null ? null : `${pct(h.report.amortYear/h.report.feeRevenue*100)} <small style="font-size:11.5px;color:var(--ink-3)">（${nf(h.report.amortYear/1e6,1)} ÷ ${nf(h.report.feeRevenue/1e6,1)} 百万）</small>`, null, null, '正常年摊还 ÷ 住宅月费收入；不分好坏，多还本金负债降得快，但占用月费'],
     ['grp','储蓄与流动性'],
     ['每 m² 储蓄', h => nn(h.report.savingsPerSqm, v => nf(v) + ' kr'), 'high', h => h.report.savingsPerSqm, 'sparande；新楼约 150 以上算合理'],
     ['现金 + 短期投资', h => nn(h.report.liquidity, kr), 'high', h => h.report.liquidity == null ? null : h.report.liquidity/h.report.totalArea],
@@ -855,6 +881,59 @@ document.getElementById('pcCards').innerHTML = H.map((h,i) => `
   </div>`).join('');
 
 // 第 09 节手写文字里的房源字母跟着数据走（私人房源显示与否会改变字母）
+/* 第 09 节：卖旧房的税、uppskov 和 oäkta 的影响。
+   旧房的数字只在私人数据里（window.PRIVATE_SALE，解锁后才有），公开页面只显示一行提示。
+   规则（以 Skatteverket 为准）：收益 = 卖价 − 中介费 − 买价 − 改良支出；äkta 的收益税 22%；
+   替代住房比「卖价 − 中介费」便宜时，可延期金额按比例减少（收益 × 新房价 ÷ (卖价 − 中介费)），低于 5 万不能延期；
+   oäkta 的公寓不能作替代住房；oäkta 期间卖出税率 25%（5/6 × 30%）；住在 oäkta 期间要申报住房福利（市场租金 − 年费，按 25% 交税）。 */
+const MKT_RENT = [2300, 2600];   // 新建出租公寓的市场租金估计，kr/m²·年（SCB 2025 全国新建 2,565；斯德哥尔摩新楼常见 2,300 以上）
+const RENT_FACTOR = 0.9;         // Skatteverket 旧指引 SKVA 2008:25：住户自己负责内部维修时按 90%
+const OAKTA_MONTHS = 10;         // 按 2027-03 交房、2027 年底转 äkta 估算的 oäkta 居住月数
+const akta = h => /待确认/.test(h.tenure) ? null : /目前是 oäkta/.test(h.tenure) ? false : true;
+const formanTax = h => MKT_RENT.map(r => Math.max(0, h.size * r * RENT_FACTOR - h.fee * 12) * 5/6 * 0.30);
+(function taxBlock() {
+  const el = document.getElementById('taxPriv');
+  const S = window.PRIVATE_SALE;
+  if (!S) { el.className = 'tax locked'; el.textContent = '卖旧房的税、延期交税（uppskov）和 oäkta 的实际金额属于私人数据：在页脚「·」输入密码后，这里用你自己的数字计算。'; return; }
+  const gain = S.sell - S.brokerFee - S.buy - (S.improvements || 0);
+  const net = S.sell - S.brokerFee;
+  const tax = gain > 0 ? gain * 0.22 : 0;
+  const uppskov = p => { if (gain <= 0) return 0; const u = gain * Math.min(1, p / net); return u < 50000 ? 0 : u; };
+  const rows = CH.filter(h => h.status !== 'sold').map(h => {
+    const a = akta(h), u = a === false ? 0 : uppskov(h.price), now = (gain - u) * 0.22;
+    const g = h.priceGuess ? ' class="num g"' : ' class="num"';
+    return `<tr><td><span class="l" style="font:500 12px var(--mono);color:var(--clay);margin-right:5px">${L(H.indexOf(h))}</span>${h.short}</td>
+      <td${g}>${kr(h.price)}${h.priceGuess ? '（推测）' : ''}</td>
+      <td>${a === false ? 'oäkta' : a == null ? '未知（按 äkta 算）' : 'äkta'}</td>
+      <td${g}>${kr(u)}</td>
+      <td class="num ${now > 1 ? 'bad' : 'ok'}">${now > 1 ? kr(now) : '0（全部延期）'}</td></tr>`;
+  }).join('');
+  const m = H.find(h => h.id === 'morkullagatan-6');
+  const fm = m ? formanTax(m) : [0, 0];
+  const fund = tax * 0.03 * 0.7;
+  const fmPeriod = fm.map(v => v * OAKTA_MONTHS / 12);
+  const k = v => nf(Math.round(v / 1000) / 10, 1) + ' 万';
+  el.className = 'tax';
+  el.innerHTML = `
+    <div class="tax-h"><h3>卖旧房的税和 oäkta 的实际影响</h3><span>私人数据 · 只在本机解锁后显示</span></div>
+    <div class="tax-g">
+      <div><div class="k">买入价</div><div class="v">${kr(S.buy)}</div></div>
+      <div><div class="k">卖出价</div><div class="v">${kr(S.sell)}</div></div>
+      <div><div class="k">中介费</div><div class="v">${kr(S.brokerFee)}</div><div class="s">改良支出按 ${kr(S.improvements || 0)}</div></div>
+      <div><div class="k">应税收益</div><div class="v">${kr(gain)}</div><div class="s">卖价 − 中介费 − 买价</div></div>
+      <div><div class="k">收益税 22%</div><div class="v">${kr(tax)}</div><div class="s">收益 × 22/30 × 30%</div></div>
+    </div>
+    <p>买 äkta 协会的公寓作替代住房，可以申请延期交税（uppskov）；2021 年起延期<b>不再收利息</b>，可以一直推到以后卖房又不再买的时候。替代住房价格至少 <b>${kr(net)}</b>（卖价 − 中介费）才能全部延期；更便宜时按比例减少，算出来低于 5 万就不能延期。oäkta 协会的公寓不能作替代住房。</p>
+    <table><thead><tr><th>房源</th><th>价格</th><th>协会</th><th>可延期的收益</th><th>报税后要交的税</th></tr></thead><tbody>${rows}</tbody></table>
+    <h4 style="font:500 17px var(--serif);margin:6px 0 8px">Morkullagatan 6（oäkta）多出来的代价</h4>
+    <ol>
+      <li><b>旧房的税不能延期：${kr(tax)}</b>，卖房次年报税后就要交（金额超过 3 万，想避免成本利息要在卖房次年 2 月 12 日前预缴）。这不是额外的税，只是提前交；但这笔钱少了，要多借或少付首付。按房贷 3%、利息抵税 30% 算，资金成本约 <b>${kr(fund)}/年</b>。如果买的是 äkta 的公寓，这笔税可以无息推迟很多年。</li>
+      <li><b>住房福利税</b>：住在 oäkta 协会期间，月费低于同类出租公寓的市场租金，差额要在 K9 表上申报，按 25% 交税。按 Solna 新楼租金 ${nf(MKT_RENT[0])}–${nf(MKT_RENT[1])} kr/m²·年的 90%、本户 ${nf(m ? m.size : 0)} m²、年费 ${kr(m ? m.fee * 12 : 0)} 估算，每年约 <b>${k(fm[0])}–${k(fm[1])}</b>（每月 ${kr(fm[0]/12)}–${kr(fm[1]/12)}）。按 2027-03 交房、2027 年底转 äkta 约 ${OAKTA_MONTHS} 个月，共约 <b>${k(fmPeriod[0])}–${k(fmPeriod[1])}</b>。市场租金怎么认定要问 Skatteverket，这是最大的不确定项。</li>
+      <li><b>oäkta 期间再卖出</b>：收益税 25%（äkta 22%），而且不能 uppskov。不在 oäkta 期间卖就没有这一项。</li>
+    </ol>
+    <div class="sum">合计：转 äkta 之前（约 ${OAKTA_MONTHS} 个月）大约多付 <b>${k(fmPeriod[0] + fund)}–${k(fmPeriod[1] + fund)}</b>，主要是住房福利税；另外 ${k(tax)} 的税要提前交。转 äkta 每推迟一年，再多约 ${k(fm[0])}–${k(fm[1])}。</div>
+    <p style="font-size:12.5px;color:var(--ink-3)">一般规则的估算，不是税务意见：市场租金、协会哪天算转成 äkta、2027 年按 äkta 还是 oäkta 认定，都以 Skatteverket 为准。旧房的数字来自私人数据，公开页面不显示。</p>`;
+})();
 document.querySelectorAll('[data-letter]').forEach(e => { const i = H.findIndex(h => h.id === e.dataset.letter); if (i >= 0) e.textContent = L(i); });
 if (window.privateControl) window.privateControl(document.getElementById('pv'));
 </script>

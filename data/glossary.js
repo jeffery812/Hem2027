@@ -131,12 +131,13 @@ window.GLOSSARY = [
         body: `<p>如果协会的房产主要用于会员自己居住（按收入、面积或评税值，大约 60% 以上；而不是商铺、出租等），它就是「äkta」协会，在税法上算 privatbostadsföretag。买家可以正常享受利息抵税，卖房时按普通的 bostadsrätt 规则缴资本利得税。新建协会在建设期常常是「oäkta」，住满后再转成 äkta。</p>
 <p>「oäkta」协会的公寓不算 privatbostad，对会员的主要影响（一般规则，具体以 Skatteverket 为准）：</p>
 <ul>
-<li><b>卖旧房的延期交税（uppskov）</b>：卖掉自住房有收益时，买了替代住房可以把税推迟到将来，但替代住房要是 privatbostad。买 oäkta 协会的公寓，可能不能作为替代住房，旧房收益的税要当年交。判断看哪个时点（买入、交房还是评税年度）要问 Skatteverket。</li>
-<li><b>oäkta 期间卖房</b>：äkta 的收益按 22/30 计税，实际约 22%；oäkta 一般按全部收益的 30% 计税，也不能再 uppskov。长住、等转成 äkta 后再卖，就没有这个问题。</li>
-<li><b>居住期间</b>：原则上，以低于市场租金的成本居住的利益可能被当作收入，实际中很少执行，影响通常很小。</li>
+<li><b>卖旧房的延期交税（uppskov）</b>：卖掉自住房有收益时，买了替代住房可以把税推迟到将来（2021 年起延期不收利息），但替代住房要是 privatbostad。oäkta 协会的公寓不能作为替代住房，旧房收益的税（22%）要在卖房次年报税后交。替代住房比「旧房卖价 − 中介费」便宜时，可延期的金额按比例减少，低于 5 万就不能延期。</li>
+<li><b>oäkta 期间卖房</b>：äkta 的收益按 22/30 × 30% 计税，实际 22%；oäkta 按 5/6 × 30% 计税，实际 25%，也不能 uppskov。等转成 äkta 后再卖，就没有这个问题。</li>
+<li><b>居住期间：住房福利（bostadsförmån）</b>：年费低于同类出租公寓的市场租金时，差额算作协会给你的「分红」，每年在 K9 表申报，按 5/6 × 30% = 25% 交税。新楼年费低、市场租金高，这一项可能是 oäkta 最大的代价；市场租金怎么认定以 Skatteverket 为准（旧指引 SKVA 2008:25：住户自己负责内部维修时按市场租金的 90%）。</li>
 <li><b>不受影响</b>：房贷利息照样抵税；月费、所有权、转让流程一样。协会自己要按公司为盈余交所得税，新协会前几年折旧大、账面亏损，一般交不了多少。</li>
-</ul>`,
-        example: (H) => H.map(h => `${h.short}：${h.tenure}`).join('<br>'),
+</ul>
+<p style="font-size:13px;color:#b5532f">更正（2026-12-05）：这里之前写 oäkta 期间卖房「按全部收益的 30% 计税」，应为 5/6 × 30% = 25%；之前写居住期间的利益「实际中很少执行，影响通常很小」，不对：Skatteverket 要求每年在 K9 表申报住房福利。</p>`,
+        example: (H, u) => H.map(h => `${h.short}：${h.tenure}`).join('<br>') + H.filter(h => /目前是 oäkta/.test(h.tenure)).map(h => { const t = [2300, 2600].map(r => Math.max(0, h.size * r * 0.9 - h.fee * 12) * 5 / 6 * 0.3); return `<br><br>住房福利估算（${h.short}）：市场租金按 2,300–2,600 kr/m²·年 × 90% × ${u.nf(h.size)} m²，减去年费 ${u.kr(h.fee * 12)}，差额 × 25% ≈ 每年 ${u.kr(t[0])}–${u.kr(t[1])}。`; }).join(''),
       },
       {
         id: 'kalkyl', term: '成本计算书 / 经济计划', sv: 'Kostnadskalkyl / ekonomisk plan',
@@ -198,6 +199,16 @@ window.GLOSSARY = [
         labels: ['年摊还', '5 年后负债'],
         short: '协会每年还掉的贷款本金。',
         body: `<p>协会每年还掉一部分本金，负债就逐年下降，利率风险也跟着变小。年摊还比例越高越好，但也意味着更多月费用于还本金。</p>`,
+      },
+      {
+        id: 'interest-share', term: '利息和摊还占月费收入', sv: 'Räntekostnader och amortering / årsavgifter',
+        labels: ['利息占月费收入', '摊还占月费收入'],
+        short: '住户交的月费里，大约有多少用来付协会贷款的利息、多少用来还本金。',
+        body: `<p class="f">利息占比 = 年利息（Räntekostnader）÷ 住宅月费收入（Årsavgifter bostäder）<br>摊还占比 = 年摊还（Amortering av lån）÷ 住宅月费收入</p>
+<p>月费里没有单独一项叫「还贷款」，协会把所有收入放在一起，付利息、摊还、运营和维修。这两个比例把年报里的数字放在一起看：利息在损益表（Resultaträkning）的「Räntekostnader och liknande resultatposter」，摊还在现金流量表（Kassaflödesanalys）的「Amortering av lån」，月费收入在附注「Nettoomsättning」的「Årsavgifter bostäder」。</p>
+<p>利息占比越高，月费越受利率影响，也越少钱留给运营和维修；它和利率敏感度是同一个问题的两面。摊还占比不分好坏：多还本金负债降得快，但也占用月费。协会还有商铺、车库等收入，所以两项加起来可以超过一半甚至接近 100%，并不表示运营没钱。</p>
+<p>注意：这里的摊还用的是「正常年摊还」，不含一次性提前还款；新建协会还没有运营年度，显示「待补充」。</p>`,
+        example: (H, u) => { const seen = new Set(); return H.filter(h => h.report && h.report.interestCost != null && h.report.feeRevenue != null && !seen.has(h.brf.name) && seen.add(h.brf.name)).map(h => `${h.brf.name}：利息 ${u.kr(h.report.interestCost)} ÷ 月费 ${u.kr(h.report.feeRevenue)} ≈ ${u.nf(h.report.interestCost / h.report.feeRevenue * 100, 1)}%；摊还 ${u.kr(h.report.amortYear)} ≈ ${u.nf(h.report.amortYear / h.report.feeRevenue * 100, 1)}%`).join('<br>'); },
       },
       {
         id: 'sparande', term: '每 m² 储蓄', sv: 'Sparande per kvm',

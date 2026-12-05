@@ -10,6 +10,8 @@
     window.HOMES.splice(at < 0 ? window.HOMES.length : at + 1, 0, ...saved.homes);
   }
   const unlocked = !!saved;
+  // 卖旧房的数字（用于第 09 节 uppskov / oäkta 计算）；只在解锁后有值
+  window.PRIVATE_SALE = saved && saved.sale ? saved.sale : null;
 
   async function decrypt(pw) {
     const E = window.PRIVATE_ENC, d = s => Uint8Array.from(atob(s), c => c.charCodeAt(0));
