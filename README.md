@@ -12,17 +12,16 @@
 
 | | 地址 | 面积 | 起拍价 | 协会 |
 |---|---|---|---|---|
-| A | Våtmarksvägen 33, Järvastaden | 111.5 m² · 5 室 · 3/5 楼 | 6,495,000 kr | BRF Liljekonvaljen i Järvastaden |
-| B | Fridensborgsvägen 111, 5 tr, Järvastaden | 130 m² · 5 室 · 5/6 楼 | 7,995,000 kr | BRF Strandviolen |
-| C | Fridensborgsvägen 111, 4 tr, Järvastaden（Länsförsäkringar，未公布价格） | 119 m² · 6 室 · 4/6 楼 | 未公布（页面用占位价 6,580,700 = 区域均价 × 面积） | BRF Strandviolen（和 B 同一个协会，同一份年报） |
-| D | Morkullagatan 6, Järvastaden（JM 新建，在建协会） | 110 m² · 5 室 · 5/6 楼 | 6,495,000 kr | Brf Kattfoten（2025 年报，建设期） |
-| E | Dammtorps allé 4, Järvastaden | 116 m² · 5 室 · 推测底层 | 6,495,000 kr | Brf Torghusen 1（2025 年报） |
-| F | Fridensborgsvägen 131, 5 tr, Järvastaden（Länsförsäkringar Försprång，未上 Hemnet） | 106 m² · 5 室 · 5/5 楼 | 未公布（页面用占位价 5,860,000 = 区域均价 × 面积） | Brf Blåbärsskogen（2025 年报） |
-| G | Fridensborgsvägen 60, BV, Järvastaden（Mäklarhuset 即将出售，未上 Hemnet） | 107 m² · 5 室 · 底层，2 个露台 | 未公布（页面用占位价 5,917,100 = 区域均价 × 面积） | 待确认（广告没写协会名称，没有年报） |
+| A | Fridensborgsvägen 111, 5 tr, Järvastaden | 130 m² · 5 室 · 5/6 楼 | 7,995,000 kr | BRF Strandviolen |
+| B | Fridensborgsvägen 111, 4 tr, Järvastaden（Länsförsäkringar，未公布价格） | 119 m² · 6 室 · 4/6 楼 | 未公布（页面用占位价 6,580,700 = 区域均价 × 面积） | BRF Strandviolen（和 B 同一个协会，同一份年报） |
+| C | Morkullagatan 6, Järvastaden（JM 新建，在建协会） | 110 m² · 5 室 · 5/6 楼 | 6,495,000 kr | Brf Kattfoten（2025 年报，建设期） |
+| D | Dammtorps allé 4, Järvastaden | 116 m² · 5 室 · 推测底层 | 6,495,000 kr | Brf Torghusen 1（2025 年报） |
+| E | Fridensborgsvägen 131, 5 tr, Järvastaden（Länsförsäkringar Försprång，未上 Hemnet） | 106 m² · 5 室 · 5/5 楼 | 未公布（页面用占位价 5,860,000 = 区域均价 × 面积） | Brf Blåbärsskogen（2025 年报） |
+| F | Fridensborgsvägen 60, BV, Järvastaden（Mäklarhuset 即将出售，未上 Hemnet） | 107 m² · 5 室 · 底层，2 个露台 | 未公布（页面用占位价 5,917,100 = 区域均价 × 面积） | 待确认（广告没写协会名称，没有年报） |
 
-已排除：Lekparksgatan 13（99 m²，起拍 829 万，单价太高）。原始资料仍在 `docs/`。
+已排除：Lekparksgatan 13（99 m²，起拍 829 万，单价太高）；Våtmarksvägen 33（2026-12-06 用户决定不考虑：2014 年楼、3 楼）。原始资料仍在 `docs/`。
 
-数据日期：2026-12-04。
+数据日期：2026-12-06。
 
 ## 页面内容
 
