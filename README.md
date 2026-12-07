@@ -14,7 +14,7 @@
 |---|---|---|---|---|
 | A | Fridensborgsvägen 111, 5 tr, Järvastaden | 130 m² · 5 室 · 5/6 楼 | 7,995,000 kr | BRF Strandviolen |
 | B | Fridensborgsvägen 111, 4 tr, Järvastaden（Länsförsäkringar，未公布价格） | 119 m² · 6 室 · 4/6 楼 | 未公布（页面用占位价 6,580,700 = 区域均价 × 面积） | BRF Strandviolen（和 B 同一个协会，同一份年报） |
-| C | Morkullagatan 6, Järvastaden（JM 新建，在建协会） | 110 m² · 5 室 · 5/6 楼 | 6,495,000 kr | Brf Kattfoten（2025 年报，建设期） |
+| C | Morkullagatan 6, Järvastaden（JM 新建，在建协会） | 110 m² · 5 室 · 5/6 楼 | 6,650,000 kr（议定，不竞价，2026-12-07 未签约；起拍 6,495,000） | Brf Kattfoten（2025 年报，建设期） |
 | D | Dammtorps allé 4, Järvastaden | 116 m² · 5 室 · 推测底层 | 6,495,000 kr | Brf Torghusen 1（2025 年报） |
 | E | Fridensborgsvägen 131, 5 tr, Järvastaden（Länsförsäkringar Försprång，未上 Hemnet） | 106 m² · 5 室 · 5/5 楼 | 未公布（页面用占位价 5,860,000 = 区域均价 × 面积） | Brf Blåbärsskogen（2025 年报） |
 | F | Fridensborgsvägen 60, BV, Järvastaden（Mäklarhuset 即将出售，未上 Hemnet） | 107 m² · 5 室 · 底层，2 个露台 | 未公布（页面用占位价 5,917,100 = 区域均价 × 面积） | 待确认（广告没写协会名称，没有年报） |
@@ -38,7 +38,7 @@
 
 **私人房源**：自己的房子不公开。它的明文只在本机的 `private/`（不进 git），仓库里只有用密码加密的 `data/private.enc.js`。页面默认不显示；点页脚右下角的「·」输入密码后显示（这台设备会记住，点「隐藏私人房源」清除）。私人房源标 `own: true`，显示时也不参与任何比较。修改私人房源后运行 `node tools/encrypt-private.mjs` 重新加密（macOS 对话框输入密码）。
 
-另有子页面 **Morkullagatan 6 选配清单**（`morkullagatan-6-tillval.html`）：卖方向 JM 订的室内选配（tillval），按房间列出加价和中文翻译，从该房源卡片的「选配清单」链接进入。另有 **Kattfoten 协会章程要点**（`morkullagatan-6-stadgar.html`）：JM 在建成初期的控制权、收费上限、住户和协会的维修分工、逐条概要。
+另有子页面 **Morkullagatan 6 选配清单**（`morkullagatan-6-tillval.html`）：卖方向 JM 订的室内选配（tillval），按房间列出加价和中文翻译，从该房源卡片的「选配清单」链接进入。另有 **Kattfoten 协会章程要点**（`morkullagatan-6-stadgar.html`）：JM 在建成初期的控制权、收费上限、住户和协会的维修分工、逐条概要。2026-12-07 起房源卡片上不再链接这个页面（用户要求删掉链接），文件保留。
 
 另有子页面 **术语表**（`glossary.html`）：解释协会负债、利率敏感度、估价分档等术语，每条附上用本页房源算出的例子。比较页表格里行标题旁的「?」会跳到对应条目。
 
@@ -48,7 +48,7 @@
 index.html        比较页（样式和渲染逻辑）
 glossary.html     术语表子页面
 morkullagatan-6-tillval.html  Morkullagatan 6 的 JM 选配清单（147,060 kr），从该房源卡片链接
-morkullagatan-6-stadgar.html  Morkullagatan 6 所属协会（Kattfoten）的章程要点，从该房源卡片链接
+morkullagatan-6-stadgar.html  Morkullagatan 6 所属协会（Kattfoten）的章程要点（卡片上已不再链接）
 data/homes.js     房源数据，新增房子只改这里
 data/glossary.js  术语表内容，新增术语只改这里
 js/derive.js      两个页面共用的格式化函数和派生指标（单价、债务分摊、估价等）
