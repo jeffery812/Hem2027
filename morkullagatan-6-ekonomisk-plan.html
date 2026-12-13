@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<!-- 和 index.html 一样：手机上使用电脑排版，可缩放和自由滚动 -->
+<meta name="viewport" content="width=1240">
+<title>Hem 2027 · Morkullagatan 6 协会经济计划</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,500;1,9..144,400&family=IBM+Plex+Mono:wght@400;500&family=Noto+Sans+SC:wght@400;500;700&family=Noto+Serif+SC:wght@500;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --paper:#f2ede3; --paper-2:#e9e2d4; --card:#fbf8f2;
+  --ink:#1d2a24; --ink-2:#4b5a52; --ink-3:#7f8a83; --rule:#cfc6b4;
+  --pine:#21463a; --pine-2:#2f6a55; --moss:#8fae8f;
+  --clay:#b5532f; --clay-soft:#f3ddd2;
+  --serif:"Fraunces","Noto Serif SC",Georgia,serif;
+  --sans:"Noto Sans SC","PingFang SC",system-ui,sans-serif;
+  --mono:"IBM Plex Mono",ui-monospace,monospace;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:24px;-webkit-text-size-adjust:100%;text-size-adjust:100%}
+body{min-width:1240px;margin:0;background:var(--paper);color:var(--ink);font:15px/1.75 var(--sans);-webkit-font-smoothing:antialiased}
+body::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:0;opacity:.35;mix-blend-mode:multiply;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .35 0 0 0 0 .3 0 0 0 0 .22 0 0 0 .18 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+main{position:relative;z-index:1;max-width:1180px;margin:0 auto;padding:0 28px 120px}
+a{color:var(--clay);text-decoration:none}a:hover{text-decoration:underline}
+
+.mast{display:grid;grid-template-columns:1fr auto;align-items:end;gap:24px;padding:56px 0 22px;border-bottom:2px solid var(--ink)}
+.mast .kicker{font:500 12px/1 var(--mono);letter-spacing:.18em;text-transform:uppercase;color:var(--clay)}
+.mast h1{font:300 84px/.92 var(--serif);margin:14px 0 0;letter-spacing:-.02em;font-variation-settings:"opsz" 144}
+.mast h1 em{font-style:italic;font-weight:400;color:var(--pine)}
+.mast .meta{text-align:right;font:12px/1.7 var(--mono);color:var(--ink-2)}
+
+/* 关键数字 */
+.kpis{display:grid;grid-template-columns:repeat(4,1fr);margin-top:40px;border:1px solid var(--ink);background:var(--card)}
+.kpi{padding:22px 24px 20px;border-right:1px solid var(--rule)}
+.kpi:last-child{border-right:0}
+.kpi .k{font:500 10.5px var(--mono);letter-spacing:.14em;color:var(--clay);text-transform:uppercase}
+.kpi .v{font:300 44px/1.05 var(--serif);margin:10px 0 4px;letter-spacing:-.02em}
+.kpi .v small{font:400 15px var(--mono);color:var(--ink-3);margin-left:4px}
+.kpi p{margin:6px 0 0;font-size:12.5px;line-height:1.6;color:var(--ink-2)}
+
+.sec-h{display:flex;align-items:baseline;gap:14px;margin:64px 0 0;padding-bottom:10px;border-bottom:1px solid var(--ink)}
+.sec-h .no{font:500 13px var(--mono);color:var(--clay)}
+.sec-h h2{font:500 30px/1.2 var(--serif);margin:0}
+.sec-h p{margin:0 0 0 auto;font-size:13px;color:var(--ink-3);max-width:560px;text-align:right}
+
+/* 给银行的要点 */
+.bank{display:grid;grid-template-columns:repeat(4,1fr);border-bottom:1px solid var(--rule)}
+.bank > div{padding:22px 22px 24px;border-right:1px solid var(--rule)}
+.bank > div:first-child{padding-left:0}.bank > div:last-child{border-right:0}
+.bank .n{font:500 12px var(--mono);color:var(--clay)}
+.bank h3{font:500 18px/1.35 var(--serif);margin:6px 0 10px}
+.bank p{margin:0 0 8px;font-size:13.5px;color:var(--ink-2)}
+.bank blockquote{margin:10px 0 0;padding:8px 12px;border-left:2px solid var(--pine);background:var(--paper-2);font:italic 13px/1.55 var(--serif);color:var(--ink-2)}
+.bank blockquote cite{display:block;font:normal 11px var(--mono);color:var(--ink-3);margin-top:4px}
+.bank .open h3{color:var(--clay)}
+
+/* 表格 */
+table{width:100%;border-collapse:collapse;margin-top:18px;font-size:13.5px}
+th,td{padding:8px 12px;border-bottom:1px solid var(--rule);text-align:right;font-family:var(--mono);font-size:13px}
+th:first-child,td:first-child{text-align:left;font-family:var(--sans);font-size:13.5px}
+thead th{font:500 11px var(--mono);letter-spacing:.08em;color:var(--ink-3);text-transform:uppercase;border-bottom:1px solid var(--ink)}
+tbody tr:hover{background:rgba(33,70,58,.05)}
+tr.sum td{font-weight:500;border-top:1px solid var(--ink)}
+tr.base td{background:rgba(33,70,58,.07)}
+td.up{color:var(--clay)}td.dn{color:var(--pine-2)}
+td small,th small{display:block;font:11.5px/1.5 var(--sans);color:var(--ink-3);text-transform:none;letter-spacing:0}
+.tnote{font-size:12.5px;color:var(--ink-3);margin:10px 0 0}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:0 48px}
+.two h3{font:500 19px var(--serif);margin:26px 0 0}
+
+/* 条款 */
+.terms{display:grid;grid-template-columns:1fr 1fr;gap:0 48px;margin-top:6px}
+.term{padding:18px 0;border-bottom:1px solid var(--rule)}
+.term h3{font:500 17px/1.4 var(--serif);margin:0 0 6px;display:flex;gap:10px;align-items:baseline}
+.term h3 .pg{margin-left:auto;font:11px var(--mono);color:var(--ink-3)}
+.term p{margin:0;font-size:13.5px;color:var(--ink-2)}
+.dot{display:inline-block;width:9px;height:9px;border-radius:50%;background:var(--pine-2);flex:none;transform:translateY(-1px)}
+.dot.w{background:#c89a3a}.dot.b{background:var(--clay)}
+
+.corr{margin-top:22px;padding:16px 20px;border:1px solid var(--clay);background:var(--clay-soft);font-size:13.5px}
+.corr h3{font:500 16px var(--serif);margin:0 0 6px;color:var(--clay)}
+.corr ul{margin:0;padding-left:18px}
+
+footer{margin-top:80px;padding-top:16px;border-top:1px solid var(--ink);font:12px/1.7 var(--mono);color:var(--ink-3)}
+</style>
+</head>
+<body>
+<main>
+  <header class="mast">
+    <div>
+      <div class="kicker">Hem 2027 · Ekonomisk plan · Brf Kattfoten</div>
+      <h1>协会 <em>经济计划</em></h1>
+    </div>
+    <div class="meta"><a href="index.html#homes">← 回到比较页</a><br>Morkullagatan 6 所属协会 · 2026-09-01 在 Bolagsverket 登记<br>2026-08-26 签署 · 中介 2026-12-08 提供</div>
+  </header>
+
+  <section class="kpis">
+    <div class="kpi"><div class="k">长期贷款 · Lån</div><div class="v">9,780<small>万 kr</small></div><p>4 笔各 2,445 万，固定期 1–4 年，<b>Handelsbanken</b>。年报上的 1.815 亿是建设贷款，交房后用入住款还掉。</p></div>
+    <div class="kpi"><div class="k">贷款占造价 · Belåningsgrad</div><div class="v">21<small>%</small></div><p>总造价 4.6948 亿，其中入住款 3.717 亿（insatser 2.240 亿 + upplåtelseavgifter 1.477 亿）。</p></div>
+    <div class="kpi"><div class="k">假设利率 · Kalkylränta</div><div class="v">3.60<small>%</small></div><p>2026-08-11 Handelsbanken 的参考利率平均 3.34%，计划里多留了 0.26 个百分点的储备。</p></div>
+    <div class="kpi"><div class="k">年费 · Årsavgift år 1</div><div class="v">773<small>kr/m²</small></div><p>不含宽带、热水和家庭用电；含这些是 888 kr/m²。本户 6,686 kr/月，折合约 729 kr/m²。</p></div>
+  </section>
+
+  <div class="sec-h"><span class="no">01</span><h2>回答银行的问题</h2><p>Handelsbanken 2026-12-07 电话里问的三件事；页码是计划里的「Sida」编号。</p></div>
+  <div class="bank">
+    <div>
+      <div class="n">① 协会总负债</div>
+      <h3>交房后约 9,780 万长期贷款</h3>
+      <p>2025 年报年底的 181,496,340 kr 是建设贷款（byggnadskreditiv），额度 3.55 亿。交房时住户付清入住款，约 3.717 亿用来还建设贷款，剩下 9,780 万转成长期贷款。</p>
+      <blockquote>S:a lån 97 800 000 · Insatser 223 971 000 · Upplåtelseavgifter 147 709 000 · S:a finansiering 469 480 000<cite>Sida 7 · D. Finansieringsplan</cite></blockquote>
+    </div>
+    <div>
+      <div class="n">② 贷款银行</div>
+      <h3>就是 Handelsbanken</h3>
+      <p>协会和 Handelsbanken 签长期贷款协议；鉴定人审核过 Handelsbanken 2025-12-12 的贷款报价和 2026-08-11 的参考利率。你的银行内部可以直接查到这笔贷款。</p>
+      <blockquote>Föreningen tecknar avtal med Handelsbanken avseende de långfristiga lån som beräknas upptas för föreningens finansiering.<cite>Sida 2 · A. Allmänna förutsättningar</cite></blockquote>
+    </div>
+    <div>
+      <div class="n">③ 本户间接净负债 1,608,200</div>
+      <h3>和 9,780 万对得上</h3>
+      <p>1,608,200 ÷ 97,800,000 ≈ 1.644%；本户年费 80,232 ÷ 协会年费 4,879,365 ≈ 1.644%。两者吻合，说明中介是按 9,780 万算的。按 1.815 亿算，份额只有 0.886%，对不上。</p>
+      <p style="font-size:12.5px;color:var(--ink-3)">计划原本第 10–12 页的各户份额表（Lägenhetstabell）不在这份文件里，所以本户份额是用年费倒推的。</p>
+    </div>
+    <div class="open">
+      <div class="n">④ 什么时候转 äkta</div>
+      <h3>计划里没有写时间</h3>
+      <p>只写了「打算成为 äkta 协会」，和年报一样。按税法，住户付的年费等收入占协会收入约 60% 以上才算 äkta；入住前收入主要来自开发商，所以现在是 oäkta。时间要等中介或协会书面回答。</p>
+      <blockquote>Föreningen har för avsikt att bli en äkta bostadsrättsförening i enlighet med inkomstskattelagen.<cite>Sida 2</cite></blockquote>
+    </div>
+  </div>
+
+  <div class="sec-h"><span class="no">02</span><h2>贷款和第一年的收支</h2><p>Sida 7–9。第一年 = 2027 年。</p></div>
+  <div class="two">
+    <div>
+      <h3>四笔贷款</h3>
+      <table>
+        <thead><tr><th>贷款</th><th>金额</th><th>固定期</th><th>假设利率</th><th>年利息</th></tr></thead>
+        <tbody>
+          <tr><td>Bottenlån 1</td><td>24,450,000</td><td>1 年</td><td>3.30%</td><td>806,850</td></tr>
+          <tr><td>Bottenlån 2</td><td>24,450,000</td><td>2 年</td><td>3.60%</td><td>880,200</td></tr>
+          <tr><td>Bottenlån 3</td><td>24,450,000</td><td>3 年</td><td>3.70%</td><td>904,650</td></tr>
+          <tr><td>Bottenlån 4</td><td>24,450,000</td><td>4 年</td><td>3.80%</td><td>929,100</td></tr>
+          <tr class="sum"><td>合计</td><td>97,800,000</td><td></td><td>3.60%</td><td>3,520,800</td></tr>
+        </tbody>
+      </table>
+      <p class="tnote">按 50 年还清；第一年摊还 587,000（约 0.6%），之后递增：第 2 年 643,000、第 3 年 699,000。固定期的组合在最终放款时可能会变。计划写明：如果最终利率比假设低，省下的钱主要用来多还贷款，而不是降低月费。</p>
+    </div>
+    <div>
+      <h3>第一年收支（kr）</h3>
+      <table>
+        <thead><tr><th>项目</th><th>金额</th></tr></thead>
+        <tbody>
+          <tr><td>住户年费<small>6,311 m²，平均 773 kr/m²</small></td><td>4,879,365</td></tr>
+          <tr><td>宽带、热水、家庭用电<small>按用量或按户收取</small></td><td>725,170</td></tr>
+          <tr><td>商铺租金<small>219 m² × 2,100 kr；开发商保证两年</small></td><td>459,900</td></tr>
+          <tr><td>车库和储藏室租金<small>60 个车位、30 m² 储藏室</small></td><td>980,760</td></tr>
+          <tr><td>其他</td><td>44,000</td></tr>
+          <tr class="sum"><td>收入合计</td><td>7,089,195</td></tr>
+          <tr><td>利息 + 摊还</td><td>4,107,800</td></tr>
+          <tr><td>运营费<small>暖气、水、电、物业管理、保洁等</small></td><td>2,670,495</td></tr>
+          <tr><td>维修基金存入<small>30 kr/m²</small></td><td>195,900</td></tr>
+          <tr><td>房产税（车库和商铺）</td><td>115,000</td></tr>
+          <tr class="sum"><td>支出合计</td><td>7,089,195</td></tr>
+        </tbody>
+      </table>
+      <p class="tnote">住户年费占总收入约 79%（Sida 15）。收支正好打平：年费是按刚好覆盖支出定的，第一年几乎没有余量。</p>
+    </div>
+  </div>
+
+  <div class="sec-h"><span class="no">03</span><h2>利率变了，年费会怎样</h2><p>Sida 13–14 的预测和敏感度分析；平均年费含宽带、热水、家庭用电，单位 kr/m²·年。</p></div>
+  <div class="two">
+    <div>
+      <h3>按利率</h3>
+      <table>
+        <thead><tr><th>利率</th><th>2027</th><th>2028</th><th>2029</th><th>2036</th><th>2046</th><th>本户每月差<small>按 110 m²，第一年</small></th></tr></thead>
+        <tbody>
+          <tr><td>2.60%（−1）</td><td>733</td><td>752</td><td>771</td><td>918</td><td>1,172</td><td class="dn">−1,420</td></tr>
+          <tr class="base"><td>3.60%（计划）</td><td>888</td><td>906</td><td>924</td><td>1,062</td><td>1,294</td><td>—</td></tr>
+          <tr><td>4.60%（+1）</td><td>1,043</td><td>1,060</td><td>1,077</td><td>1,205</td><td>1,416</td><td class="up">+1,420</td></tr>
+          <tr><td>5.60%（+2）</td><td>1,198</td><td>1,214</td><td>1,230</td><td>1,348</td><td>1,538</td><td class="up">+2,840</td></tr>
+        </tbody>
+      </table>
+      <p class="tnote">本户每月差 = 每 m² 差额 × 110 ÷ 12，按面积算。本户年费单价比平均低（729 vs 773），按月费份额算会略少，+1% 约 +1,340 kr/月。</p>
+    </div>
+    <div>
+      <h3>按通胀（利率 3.60%）</h3>
+      <table>
+        <thead><tr><th>通胀</th><th>2027</th><th>2028</th><th>2029</th><th>2036</th><th>2046</th></tr></thead>
+        <tbody>
+          <tr><td>1%</td><td>888</td><td>900</td><td>913</td><td>1,005</td><td>1,149</td></tr>
+          <tr class="base"><td>2%（计划）</td><td>888</td><td>906</td><td>924</td><td>1,062</td><td>1,294</td></tr>
+          <tr><td>3%</td><td>888</td><td>911</td><td>935</td><td>1,122</td><td>1,465</td></tr>
+          <tr><td>4%</td><td>888</td><td>917</td><td>947</td><td>1,188</td><td>1,670</td></tr>
+        </tbody>
+      </table>
+      <p class="tnote">计划本身就假设年费<b>每年涨 2%</b>：2036 年平均 1,062 kr/m²，比第一年高约 20%。本户月费按此约从 6,686 涨到 2036 年的约 8,000 kr。协会现金从第一年的约 20 万慢慢积累，2036 年约 427 万，2046 年约 1,560 万。</p>
+    </div>
+  </div>
+
+  <div class="sec-h"><span class="no">04</span><h2>其他值得知道的条款</h2><p>绿点 = 对买家有利，黄点 = 要留意，红点 = 风险。</p></div>
+  <div class="terms">
+    <div class="term"><h3><span class="dot"></span>没卖出去的房子由 JM 按计划价买下<span class="pg">Sida 2、6</span></h3><p>写在总包合同里，最晚在结算日（协会接手财务那天）买下；这项承诺和施工合同一起由 GarBo 的履约保险担保。入住款不会因为空置而少收。</p></div>
+    <div class="term"><h3><span class="dot"></span>商铺租金开发商保证两年<span class="pg">Sida 9</span></h3><p>从结算日起两年内，开发商保证商铺租金总收入 459,900 kr/年。两年后要看实际租出去的情况。</p></div>
+    <div class="term"><h3><span class="dot"></span>已有 50 年维修计划<span class="pg">附件 1</span></h3><p>Sustend 2026-02-18 做的，从 2028-01-01 开始，覆盖地面、外墙、屋顶、公共区域和设备。年报说「没有维修计划」，指的是 2025 年底；经纪人说的「从 2028 年起的 50 年计划」就是这份。</p></div>
+    <div class="term"><h3><span class="dot"></span>房产费免 15 年；保修 5 年<span class="pg">Sida 6、8</span></h3><p>住宅房产费从定下的建成年份起免征 15 年，按 2027 年算到约 2042 年。施工保修期 5 年（家电、墙面油漆 2 年），责任期 10 年（ABT 06）。电梯在保修期内的保养由开发商承担。</p></div>
+    <div class="term"><h3><span class="dot w"></span>维修基金存得少<span class="pg">Sida 8、15</span></h3><p>每年只存 30 kr/m²（19.6 万），而维修计划 50 年平均每年要 217 kr/m²。计划说靠基金加摊还保证长期维修，但实际上要靠年费逐年上涨来补；每 m² 储蓄（sparande）只有 108 kr。</p></div>
+    <div class="term"><h3><span class="dot w"></span>第一年几乎没有缓冲<span class="pg">Sida 13</span></h3><p>收支打平后第一年只剩约 19.6 万现金。如果最终利率高于 3.60%，或者运营费超预算，只能马上提高年费。中介也说了：明年年中利率高于 3.60% 的话要调年费。</p></div>
+    <div class="term"><h3><span class="dot w"></span>潜在税负约 1,770 万<span class="pg">Sida 2</span></h3><p>协会通过买公司的方式买下物业，产生约 1,770 万的潜在税负，账面记为 0。只有协会将来出售物业时才会发生，正常情况不影响住户。（年报写的是约 1,900 万，这份计划更新为 1,770 万。）</p></div>
+    <div class="term"><h3><span class="dot w"></span>入住期 2027 年第 1 到第 2 季度<span class="pg">Sida 2</span></h3><p>全楼入住从 2027 年第 1 季度开始，到第 2 季度结束。本户合同交房日是 2027-03-17；在全楼入住完成之前，周边和楼内可能还有施工，计划写明住户不能因此要求赔偿。</p></div>
+    <div class="term"><h3><span class="dot"></span>按户计量和强制宽带<span class="pg">Sida 4、8</span></h3><p>热水和家庭用电按户计量（IMD），通过年费账单收取；宽带、电话和电视由 Telia 提供（全楼合同，每户一个电视盒）。车位：38 个普通 1,200 kr/月、17 个带充电 1,650 kr/月、5 个摩托车位 500 kr/月。</p></div>
+    <div class="term"><h3><span class="dot"></span>独立鉴定：依据可靠<span class="pg">鉴定书</span></h3><p>两名鉴定人（律师和工程师，Boverket 认可）审核后认为计划「vilar på tillförlitliga grunder」，即依据可靠，并判断计划可持续（hållbar）。</p></div>
+  </div>
+
+  <div class="corr">
+    <h3>和比较页上之前的数字不一致的地方</h3>
+    <ul>
+      <li>总造价：年报写 4.7577 亿，这份计划是 4.6948 亿。计划贷款都是 9,780 万，比较页上的负债每 m²（15,497）不变。</li>
+      <li>维修计划：比较页之前按年报写「没有维修计划」。实际上已有 2028 年起的 50 年计划，问题是基金存入少（见上）。</li>
+      <li>假设利率：比较页之前写「待问」。计划里是 3.60%，含 0.26 个百分点储备，2026-08 的实际参考利率是 3.34%。</li>
+    </ul>
+  </div>
+
+  <footer>
+    来源：docs/Ekonomisk plan Kattfoten EXTRA.pdf（74 页扫描件：经济计划 17 页、Sustend 维修计划 54 页、Boverket 决定 3 页），中介 2026-12-08 提供。文字用 tesseract OCR 读出，关键数字和合计交叉核对过，原文以 PDF 为准。<br>
+    文件里原本第 10–12 页的「Lägenhetstabell」（各户份额、入住款、年费）不在这份文件里。
+  </footer>
+</main>
+</body>
+</html>

@@ -13,7 +13,7 @@
 | | 地址 | 面积 | 起拍价 | 协会 |
 |---|---|---|---|---|
 | A | Fridensborgsvägen 111, 5 tr, Järvastaden | 130 m² · 5 室 · 5/6 楼 | 7,995,000 kr | BRF Strandviolen |
-| B | Fridensborgsvägen 111, 4 tr, Järvastaden（Länsförsäkringar，未公布价格） | 119 m² · 6 室 · 4/6 楼 | 未公布（页面用占位价 6,580,700 = 区域均价 × 面积） | BRF Strandviolen（和 B 同一个协会，同一份年报） |
+| B | Fridensborgsvägen 111, 4 tr, Järvastaden（Länsförsäkringar，未公布价格） | 119 m² · 6 室 · 4/6 楼 | 6,700,000 kr（中介建议，2026-12-07；网上未公布） | BRF Strandviolen（和 A 同一个协会，同一份年报） |
 | C | Morkullagatan 6, Järvastaden（JM 新建，在建协会） | 110 m² · 5 室 · 5/6 楼 | 6,650,000 kr（议定，不竞价，2026-12-07 未签约；起拍 6,495,000） | Brf Kattfoten（2025 年报，建设期） |
 | D | Dammtorps allé 4, Järvastaden | 116 m² · 5 室 · 推测底层 | 6,495,000 kr | Brf Torghusen 1（2025 年报） |
 | E | Fridensborgsvägen 131, 5 tr, Järvastaden（Länsförsäkringar Försprång，未上 Hemnet） | 106 m² · 5 室 · 5/5 楼 | 未公布（页面用占位价 5,860,000 = 区域均价 × 面积） | Brf Blåbärsskogen（2025 年报） |
@@ -34,7 +34,7 @@
 6. **月供计算**：默认按 Hemnet 起拍价计算，每套房可以输入自己的成交价，也可以用滑块统一加价；首付款是一个固定金额，所有房源共用，因此贷款比例随房价不同。房贷利率、协会利率上涨幅度也可以调整。首付不足房价 10% 时会显示警告。设置保存在本机浏览器（localStorage）里。按现行规则计算：最低首付 10%；贷款占房价 70% 以上每年摊还 2%，50–70% 摊还 1%；利息按 30% 抵税。
 7. **优缺点 · 待核实**：每套房的优点、缺点和看房前要问的问题。
 8. **分析**：每套房一栏的文字分析（`data/homes.js` 的 `analysis` 字段）。
-9. **推荐**：在售房源里最推荐、不推荐哪套及理由（手写，目前假设 Fridensborgsvägen 谈到 700 万；2026-12-02 加入 Dammtorps allé 4 后改为最推荐它；Fridensborgsvägen 131 价格未公布，单列「待定」，给出划算的价格线；2026-12-03 加入的 Fridensborgsvägen 60 价格和协会都未知，也单列「待定」；2026-12-04 加入的 Fridensborgsvägen 111 · 4 tr 价格未公布，单列「待定」并给出价格线）。
+9. **推荐**：在售房源里最推荐、不推荐哪套及理由（手写，目前假设 Fridensborgsvägen 谈到 700 万；2026-12-02 加入 Dammtorps allé 4 后改为最推荐它；Fridensborgsvägen 131 价格未公布，单列「待定」，给出划算的价格线；2026-12-03 加入的 Fridensborgsvägen 60 价格和协会都未知，也单列「待定」；2026-12-04 加入的 Fridensborgsvägen 111 · 4 tr 单列「待定」并给出价格线，2026-12-07 起按中介建议价 670 万计算）。
 
 **私人房源**：自己的房子不公开。它的明文只在本机的 `private/`（不进 git），仓库里只有用密码加密的 `data/private.enc.js`。页面默认不显示；点页脚右下角的「·」输入密码后显示（这台设备会记住，点「隐藏私人房源」清除）。私人房源标 `own: true`，显示时也不参与任何比较。修改私人房源后运行 `node tools/encrypt-private.mjs` 重新加密（macOS 对话框输入密码）。
 
@@ -48,6 +48,7 @@
 index.html        比较页（样式和渲染逻辑）
 glossary.html     术语表子页面
 morkullagatan-6-tillval.html  Morkullagatan 6 的 JM 选配清单（147,060 kr），从该房源卡片链接
+morkullagatan-6-ekonomisk-plan.html  Kattfoten 协会经济计划（ekonomisk plan）的中文摘要：贷款、利率假设、年费预测和敏感度，从该房源卡片链接
 morkullagatan-6-stadgar.html  Morkullagatan 6 所属协会（Kattfoten）的章程要点（卡片上已不再链接）
 data/homes.js     房源数据，新增房子只改这里
 data/glossary.js  术语表内容，新增术语只改这里
